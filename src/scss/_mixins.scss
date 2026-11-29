@@ -1,0 +1,90 @@
+// NightCSS — Sass mixins.
+//
+// The legacy flex-grid mixins (`container`/`row`/`col`/`offset`/`order`) are
+// intentionally gone: NightCSS uses native CSS Grid via the layout primitives
+// instead. What remains are the small, framework-agnostic helpers, modernized
+// (no `!important`, `@use`/`@forward`, logical, reduced-motion friendly).
+
+@use 'sass:map';
+@use 'tokens';
+
+// --- Breakpoint helpers ---------------------------------------------------
+
+// Legacy `$sm-up` / `$sm-md` media strings, rebuilt as content mixins.
+//   @include nc-media-up('md') { … }
+@mixin nc-media-up($breakpoint) {
+  $value: map.get(tokens.$nc-breakpoints, $breakpoint);
+  @if $value == null {
+    @error 'Unknown breakpoint "#{$breakpoint}".';
+  }
+  @media (min-width: #{$value}) {
+    @content;
+  }
+}
+
+@mixin nc-media-down($breakpoint) {
+  $value: map.get(tokens.$nc-breakpoints, $breakpoint);
+  @if $value == null {
+    @error 'Unknown breakpoint "#{$breakpoint}".';
+  }
+  @media (max-width: #{$value}) {
+    @content;
+  }
+}
+
+@mixin nc-media-between($min, $max) {
+  $min-value: map.get(tokens.$nc-breakpoints, $min);
+  $max-value: map.get(tokens.$nc-breakpoints, $max);
+  @if $min-value == null or $max-value == null {
+    @error 'Unknown breakpoint in "#{$min}" / "#{$max}".';
+  }
+  @media (min-width: #{$min-value}) and (max-width: #{$max-value}) {
+    @content;
+  }
+}
+
+// --- Typography -----------------------------------------------------------
+
+// Load a font with a modern, self-hosted stack (woff2 + woff, font-display: swap).
+//   @include font-face('Roboto', 'roboto-regular', 400, normal, '../fonts/roboto/');
+@mixin font-face($name, $file, $weight: normal, $style: normal, $path: '../assets/fonts/') {
+  @font-face {
+    font-family: $name;
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('#{$path}#{$file}.woff2') format('woff2'),
+      url('#{$path}#{$file}.woff') format('woff');
+  }
+}
+
+// --- Sizing ---------------------------------------------------------------
+
+// Fix an element (typically an SVG icon) to exact dimensions, immune to flex
+// compression/stretching. Same as the legacy mixin, minus the `!important`.
+//   @include icon-size(24px);      // square
+//   @include icon-size(18px, 34px);
+@mixin icon-size($width, $height: null) {
+  @if $height == null {
+    $height: $width;
+  }
+
+  width: $width;
+  min-width: $width;
+  max-width: $width;
+  height: $height;
+  min-height: $height;
+  max-height: $height;
+}
+
+// --- Text ----------------------------------------------------------------
+
+// Truncate a single line of text with an ellipsis.
+//   @include text-truncate(240px);
+@mixin text-truncate($max-width) {
+  display: inline-block;
+  max-width: $max-width;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

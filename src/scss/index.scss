@@ -1,0 +1,21 @@
+// NightCSS — Sass subpackage entry point.
+//
+// Usage (Dart Sass, module system):
+//
+//   @use 'nightcss/scss' as nc;
+//
+//   .card {
+//     padding: nc.nc-space(4);
+//     border-radius: nc.nc-radius('md');
+//     box-shadow: nc.nc-shadow('md');
+//     color: nc.nc-color('text');
+//     background: nc.nc-tint(nc.nc-color('accent'), 92%);
+//   }
+//
+// The token maps are re-exported too, for compile-time access and math:
+//
+//   map.get(nc.$nc-space, 4)  // -> 1rem
+
+@forward 'tokens';
+@forward 'functions';
+@forward 'mixins';

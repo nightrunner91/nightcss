@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.1.0-blue?style=for-the-badge" alt="Версия">
+  <img src="https://img.shields.io/badge/Version-0.1.0--alpha.0-blue?style=for-the-badge" alt="Версия">
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="Лицензия">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-6da55f?style=for-the-badge&logo=node.js" alt="Версия Node">
 </p>
@@ -41,7 +41,7 @@ NightCSS — это подключаемый CSS-фундамент. Подкл�
 Он занимает место между голым сбросом и полноценным фреймворком — больше, чем сброс (есть токены и темизация), и меньше, чем Bootstrap (нет компонентов и JavaScript). NightCSS — это переосмысление предыдущих проектов автора, [NightVue](https://github.com/nightrunner91/nightvue) и [NightPack](https://github.com/nightrunner91/nightpack), под современный CSS в 2026-2027 году.
 
 > [!NOTE]
-> NightCSS находится на стадии предрелиза (`0.1.0`). Текущая версия включает токены, сброс, базовые стили, темизацию, утилиты и layout-примитивы. Следующий этап — сайт документации.
+> NightCSS находится на стадии предрелиза (`0.1.0-alpha.0`). Текущая версия включает токены, сброс, базовые стили, темизацию, утилиты, layout-примитивы и опциональный Sass-сабпак. Следующий этап — сайт документации.
 
 ## Возможности
 
@@ -169,6 +169,24 @@ npm install nightcss
 @import "nightcss/utilities";
 ```
 
+### Sass-сабпак
+
+NightCSS также поставляет опциональный Sass-сабпак (`nightcss/scss`) для проектов на SCSS: карты токенов, функции-аксессоры `var(--nc-*)`, цветовые хелперы на `color-mix(in oklch)` и несколько небольших миксинов — всё на современной модульной системе (`@use`/`@forward`, `sass:map`, без `!important`, без `@import`).
+
+```scss
+@use "nightcss/scss" as nc;
+
+.card {
+  padding: nc.nc-space(4);
+  border-radius: nc.nc-radius("md");
+  box-shadow: nc.nc-shadow("md");
+  color: nc.nc-color("text");
+  background: nc.nc-tint(nc.nc-color("accent"), 92%);
+}
+```
+
+Карты токенов тоже реэкспортируются для доступа на этапе компиляции: `map.get(nc.$nc-space, 4)` → `1rem`.
+
 Это всё — NightCSS не требует ни JavaScript, ни настройки бандлера.
 
 ## Конфигурация
@@ -229,7 +247,7 @@ NightCSS настраивается исключительно через CSS cu
 
 ## План развития
 
-- **`0.1.0` (текущая)** — токены, сброс, базовые стили, темизация, утилиты и layout-примитивы.
+- **`0.1.0-alpha.0` (текущая)** — токены, сброс, базовые стили, темизация, утилиты, layout-примитивы и Sass-сабпак.
 - **Далее** — сайт документации и гайды по нативным паттернам (`<dialog>`, `popover`, `<details>`, `:has()`).
 - **Позже** — заморозка API в `1.0.0` и публикация.
 
@@ -241,9 +259,10 @@ NightCSS настраивается исключительно через CSS cu
 |---|---|
 | `npm run build` | Собрать и минифицировать CSS в `dist/` |
 | `npm run lint` | Проверить исходный CSS через Stylelint |
-| `npm test` | Запустить тесты размера и порядка слоёв |
+| `npm test` | Запустить тесты размера, порядка слоёв и Sass |
 | `npm run test:size` | Проверить бюджет размера в gzip |
 | `npm run test:layers` | Проверить порядок слоёв, отсутствие `!important` и дублей селекторов |
+| `npm run test:scss` | Скомпилировать Sass-сабпак и убедиться, что он осовременен |
 
 ### Запуск тестов
 

@@ -17,3 +17,4 @@ All notable changes to this project will be documented in this file.
 - Layout primitives: `container`, `grid`, `stack`, `cluster`, `sidebar`, `switcher`, `cover`, and `frame`.
 - `dist/layout.css` and `dist/utilities.css` module bundles with `nightcss/layout` and `nightcss/utilities` exports.
 - Stylelint configuration and `npm run lint` script.
+- Optional Sass subpackage (`nightcss/scss`): token maps, `var(--nc-*)` accessor functions, `color-mix(in oklch)` color helpers, and breakpoint/typography/sizing mixins — all on the modern module system (`@use`/`@forward`, `sass:map`, no `!important`, no `@import`).

@@ -1,0 +1,136 @@
+// NightCSS — Sass functions.
+//
+// Token accessors emit `var(--nc-*, <fallback>)`: the fallback (the literal
+// value from `_tokens.scss`) keeps the output valid on its own, while the
+// custom property keeps it themeable at runtime. Color helpers emit
+// `color-mix(in oklch, ...)` instead of a precomputed shade matrix.
+
+@use 'sass:list';
+@use 'sass:map';
+@use 'tokens';
+
+// Wrap a token name and its fallback into a runtime reference.
+// `$token` is everything after `--nc-`, e.g. `space-4` or `accent`.
+@function _nc-var($token, $fallback) {
+  @return var(--nc-#{$token}, #{$fallback});
+}
+
+// Look a key up in a token map and fail loudly on typos.
+@function _nc-get($map, $key, $label) {
+  $value: map.get($map, $key);
+  @if $value == null {
+    @error 'Unknown #{$label} token "#{$key}".';
+  }
+  @return $value;
+}
+
+// --- Spacing -------------------------------------------------------------
+
+// One to four space tokens, space-separated (mirrors the classic `spacer()`):
+//   padding: nc-space(4);        // -> var(--nc-space-4, 1rem)
+//   margin:  nc-space(4, 8);     // -> var(--nc-space-4, 1rem) var(--nc-space-8, 2rem)
+@function nc-space($keys...) {
+  $result: ();
+  @each $key in $keys {
+    $value: _nc-get(tokens.$nc-space, $key, 'space');
+    $result: list.append($result, _nc-var('space-#{$key}', $value), $separator: space);
+  }
+  @return $result;
+}
+
+// --- Typography ----------------------------------------------------------
+
+@function nc-text($key) {
+  $value: _nc-get(tokens.$nc-text, $key, 'text');
+  @return _nc-var('text-#{$key}', $value);
+}
+
+@function nc-leading($key) {
+  $value: _nc-get(tokens.$nc-leading, $key, 'leading');
+  @return _nc-var('leading-#{$key}', $value);
+}
+
+@function nc-tracking($key) {
+  $value: _nc-get(tokens.$nc-tracking, $key, 'tracking');
+  @return _nc-var('tracking-#{$key}', $value);
+}
+
+@function nc-weight($key) {
+  $value: _nc-get(tokens.$nc-weight, $key, 'weight');
+  @return _nc-var('weight-#{$key}', $value);
+}
+
+@function nc-font($key) {
+  $value: _nc-get(tokens.$nc-font, $key, 'font');
+  @return _nc-var('font-#{$key}', $value);
+}
+
+// --- Surfaces & effects ---------------------------------------------------
+
+@function nc-radius($key) {
+  $value: _nc-get(tokens.$nc-radius, $key, 'radius');
+  @return _nc-var('radius-#{$key}', $value);
+}
+
+@function nc-shadow($key) {
+  $value: _nc-get(tokens.$nc-shadow, $key, 'shadow');
+  @return _nc-var('shadow-#{$key}', $value);
+}
+
+@function nc-z($key) {
+  $value: _nc-get(tokens.$nc-z, $key, 'z-index');
+  @return _nc-var('z-#{$key}', $value);
+}
+
+// --- Motion ---------------------------------------------------------------
+
+@function nc-duration($key) {
+  $value: _nc-get(tokens.$nc-duration, $key, 'duration');
+  @return _nc-var('duration-#{$key}', $value);
+}
+
+@function nc-ease($key) {
+  $value: _nc-get(tokens.$nc-ease, $key, 'ease');
+  @return _nc-var('ease-#{$key}', $value);
+}
+
+// Compose a full transition from motion tokens:
+//   transition: nc-transition(transform, base, emphasized);
+@function nc-transition($property, $duration: 'base', $ease: 'standard', $delay: null) {
+  $duration-value: _nc-get(tokens.$nc-duration, $duration, 'duration');
+  $ease-value: _nc-get(tokens.$nc-ease, $ease, 'ease');
+
+  $result: #{$property} var(--nc-duration-#{$duration}, #{$duration-value}) var(--nc-ease-#{$ease}, #{$ease-value});
+  @if $delay {
+    $result: #{$result} #{$delay};
+  }
+  @return $result;
+}
+
+// --- Color ----------------------------------------------------------------
+
+@function nc-color($key) {
+  $value: _nc-get(tokens.$nc-color, $key, 'color');
+  @return _nc-var('#{$key}', $value);
+}
+
+// Mix two colors in oklch at runtime — replaces a precomputed light/dark/sat/
+// desat matrix with a single `color-mix()` call.
+@function nc-mix($color-a, $color-b, $weight: 50%) {
+  @return color-mix(in oklch, #{$color-a} #{$weight}, #{$color-b});
+}
+
+@function nc-tint($color, $weight: 10%) {
+  @return nc-mix($color, white, $weight);
+}
+
+@function nc-shade($color, $weight: 10%) {
+  @return nc-mix($color, black, $weight);
+}
+
+// --- Breakpoints ----------------------------------------------------------
+
+// Media queries cannot use custom properties, so return the literal value.
+@function nc-breakpoint($key) {
+  @return _nc-get(tokens.$nc-breakpoints, $key, 'breakpoint');
+}

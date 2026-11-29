@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.1.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.1.0--alpha.0-blue?style=for-the-badge" alt="Version">
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-6da55f?style=for-the-badge&logo=node.js" alt="Node Version">
 </p>
@@ -41,7 +41,7 @@ NightCSS is a drop-in CSS foundation. Link one stylesheet and your page gets a m
 It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript. NightCSS is a reimagining of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and [NightPack](https://github.com/nightrunner91/nightpack) projects for modern web development in 2026-2027.
 
 > [!NOTE]
-> NightCSS is pre-release (`0.1.0`). The current version ships tokens, the reset, base styles, theming, utility classes, and layout primitives. The documentation site is the next milestone.
+> NightCSS is pre-release (`0.1.0-alpha.0`). The current version ships tokens, the reset, base styles, theming, utility classes, layout primitives, and the optional Sass subpackage. The documentation site is the next milestone.
 
 ## Features
 
@@ -169,6 +169,24 @@ Individual modules are exported too:
 @import "nightcss/utilities";
 ```
 
+### Sass subpackage
+
+NightCSS also ships an optional Sass subpackage (`nightcss/scss`) for projects that write SCSS: token maps, `var(--nc-*)` accessor functions, `color-mix(in oklch)` color helpers, and a few small mixins — all on the modern module system (`@use`/`@forward`, `sass:map`, no `!important`, no `@import`).
+
+```scss
+@use "nightcss/scss" as nc;
+
+.card {
+  padding: nc.nc-space(4);
+  border-radius: nc.nc-radius("md");
+  box-shadow: nc.nc-shadow("md");
+  color: nc.nc-color("text");
+  background: nc.nc-tint(nc.nc-color("accent"), 92%);
+}
+```
+
+The token maps are re-exported too, for compile-time access and math: `map.get(nc.$nc-space, 4)` → `1rem`.
+
 That is all there is to it — NightCSS needs no JavaScript and no bundler configuration.
 
 ## Configuration
@@ -229,7 +247,7 @@ The theme follows the operating system's `color-scheme` automatically via `light
 
 ## Roadmap
 
-- **`0.1.0` (current)** — tokens, reset, base styles, theming, utility classes, and layout primitives.
+- **`0.1.0-alpha.0` (current)** — tokens, reset, base styles, theming, utility classes, layout primitives, and the Sass subpackage.
 - **Next** — documentation site and native-pattern guides (`<dialog>`, `popover`, `<details>`, `:has()`).
 - **Later** — the `1.0.0` API freeze and publication.
 
@@ -241,9 +259,10 @@ The theme follows the operating system's `color-scheme` automatically via `light
 |---|---|
 | `npm run build` | Bundle and minify the CSS into `dist/` |
 | `npm run lint` | Lint the source CSS with Stylelint |
-| `npm test` | Run the size and layer-order tests |
+| `npm test` | Run the size, layer-order, and Sass tests |
 | `npm run test:size` | Check the gzip size budget |
 | `npm run test:layers` | Verify layer order, `!important`-freedom, and no duplicate selectors |
+| `npm run test:scss` | Compile the Sass subpackage and verify it is modernized |
 
 ### Running Tests
 

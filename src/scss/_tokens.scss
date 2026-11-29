@@ -1,0 +1,148 @@
+// NightCSS — Sass design tokens.
+//
+// These maps mirror the `--nc-*` custom properties emitted in `dist/tokens.css`
+// and are the compile-time view of the same design scales. Every map is marked
+// `!default` so a project can override values before `@use`:
+//
+//   @use 'nightcss/scss' with (
+//     $nc-space: map.merge(nightcss.$nc-space, (4: 1.25rem)),
+//   );
+//
+// The accessor functions in `_functions.scss` read these maps and emit
+// `var(--nc-*, <fallback>)`, so CSS produced through them stays runtime-
+// themeable while remaining valid on its own.
+
+// Breakpoints — media queries cannot read custom properties, so these are the
+// single source of truth for the layout primitives and `nc-media-*` mixins.
+$nc-breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px,
+) !default;
+
+// Spacing — 0..24, 4px steps.
+$nc-space: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 0.75rem,
+  4: 1rem,
+  5: 1.25rem,
+  6: 1.5rem,
+  7: 1.75rem,
+  8: 2rem,
+  9: 2.25rem,
+  10: 2.5rem,
+  11: 2.75rem,
+  12: 3rem,
+  13: 3.25rem,
+  14: 3.5rem,
+  15: 3.75rem,
+  16: 4rem,
+  17: 4.25rem,
+  18: 4.5rem,
+  19: 4.75rem,
+  20: 5rem,
+  21: 5.25rem,
+  22: 5.5rem,
+  23: 5.75rem,
+  24: 6rem,
+) !default;
+
+// Font families.
+$nc-font: (
+  'sans': 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  'mono': 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
+) !default;
+
+// Type scale — fluid `clamp()` so it scales with the viewport.
+$nc-text: (
+  'xs': 'clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem)',
+  'sm': 'clamp(0.875rem, 0.83rem + 0.2vw, 0.9375rem)',
+  'base': 'clamp(1rem, 0.95rem + 0.25vw, 1.0625rem)',
+  'lg': 'clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)',
+  'xl': 'clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem)',
+  '2xl': 'clamp(1.5rem, 1.25rem + 1.25vw, 1.875rem)',
+  '3xl': 'clamp(1.875rem, 1.5rem + 1.9vw, 2.5rem)',
+  '4xl': 'clamp(2.25rem, 1.7rem + 2.75vw, 3.25rem)',
+) !default;
+
+$nc-leading: (
+  'none': 1,
+  'tight': 1.25,
+  'snug': 1.375,
+  'normal': 1.5,
+  'relaxed': 1.625,
+  'loose': 2,
+) !default;
+
+$nc-tracking: (
+  'tighter': -0.05em,
+  'tight': -0.025em,
+  'normal': 0,
+  'wide': 0.025em,
+  'wider': 0.05em,
+  'widest': 0.1em,
+) !default;
+
+$nc-weight: (
+  'normal': 400,
+  'medium': 500,
+  'semibold': 600,
+  'bold': 700,
+) !default;
+
+// Border radius.
+$nc-radius: (
+  'none': 0,
+  'sm': 0.25rem,
+  'md': 0.5rem,
+  'lg': 1rem,
+  'xl': 1.5rem,
+  'full': 9999px,
+) !default;
+
+// Elevation shadows.
+$nc-shadow: (
+  'xs': '0 1px 2px rgb(0 0 0 / 0.05)',
+  'sm': '0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06)',
+  'md': '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
+  'lg': '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+) !default;
+
+// Motion.
+$nc-duration: (
+  'fast': 150ms,
+  'base': 250ms,
+  'slow': 400ms,
+) !default;
+
+$nc-ease: (
+  'standard': 'cubic-bezier(0.4, 0, 0.2, 1)',
+  'emphasized': 'cubic-bezier(0, 0, 0.2, 1)',
+) !default;
+
+// Z-index.
+$nc-z: (
+  'base': 0,
+  'dropdown': 1000,
+  'sticky': 1020,
+  'overlay': 1040,
+  'modal': 1060,
+  'toast': 1080,
+) !default;
+
+// Semantic color — light-dark() lets a single token express both palettes.
+// The key doubles as the `--nc-*` suffix (e.g. `accent` -> `--nc-accent`).
+$nc-color: (
+  'accent': 'light-dark(oklch(52% 0.13 168), oklch(72% 0.12 168))',
+  'accent-contrast': 'light-dark(oklch(100% 0 0), oklch(16% 0.02 168))',
+  'surface': 'light-dark(oklch(100% 0 0), oklch(19% 0 0))',
+  'surface-raised': 'light-dark(oklch(97% 0 0), oklch(25% 0 0))',
+  'text': 'light-dark(oklch(24% 0 0), oklch(95% 0 0))',
+  'text-muted': 'light-dark(oklch(47% 0 0), oklch(72% 0 0))',
+  'border': 'light-dark(oklch(90% 0 0), oklch(33% 0 0))',
+  'ring': 'var(--nc-accent)',
+) !default;
