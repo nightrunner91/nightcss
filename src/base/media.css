@@ -1,0 +1,16 @@
+/* Media element base styles. */
+
+@layer nightcss.base {
+  :where(figure) {
+    margin-inline: 0;
+  }
+
+  :where(figcaption) {
+    font-size: var(--nc-text-sm);
+    color: var(--nc-text-muted);
+  }
+
+  :where(video, audio, iframe) {
+    border: 0;
+  }
+}

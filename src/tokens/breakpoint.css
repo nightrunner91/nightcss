@@ -1,0 +1,13 @@
+/* Breakpoint reference tokens: sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536.
+   Media queries cannot consume custom properties, so these are the single
+   source of truth consumed by layout primitives and read by tooling. */
+
+@layer nightcss.tokens {
+  :root {
+    --nc-breakpoint-sm: 640px;
+    --nc-breakpoint-md: 768px;
+    --nc-breakpoint-lg: 1024px;
+    --nc-breakpoint-xl: 1280px;
+    --nc-breakpoint-2xl: 1536px;
+  }
+}

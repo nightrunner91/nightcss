@@ -1,0 +1,101 @@
+/* Base element styles. :where() keeps every selector at zero specificity so
+   your own (unlayered) CSS always wins. */
+
+@layer nightcss.base {
+  :where(body) {
+    font-family: var(--nc-font-sans);
+    font-size: var(--nc-text-base);
+    line-height: var(--nc-leading-normal);
+    color: var(--nc-text);
+    background-color: var(--nc-surface);
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    margin-block-start: 0;
+    font-weight: var(--nc-weight-semibold);
+    line-height: var(--nc-leading-tight);
+    color: var(--nc-text);
+    text-wrap: balance;
+  }
+
+  :where(h1) { font-size: var(--nc-text-4xl); }
+  :where(h2) { font-size: var(--nc-text-3xl); }
+  :where(h3) { font-size: var(--nc-text-2xl); }
+  :where(h4) { font-size: var(--nc-text-xl); }
+  :where(h5) { font-size: var(--nc-text-lg); }
+  :where(h6) { font-size: var(--nc-text-base); }
+
+  :where(p) {
+    margin-block-end: 1rem;
+    text-wrap: pretty;
+  }
+
+  :where(a) {
+    color: var(--nc-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  :where(a:hover) {
+    text-decoration-thickness: 0.15em;
+  }
+
+  :where(strong, b) { font-weight: var(--nc-weight-bold); }
+  :where(em, i) { font-style: italic; }
+  :where(small) { font-size: var(--nc-text-xs); }
+
+  :where(ul, ol) {
+    padding-inline-start: 1.5rem;
+  }
+
+  :where(blockquote) {
+    margin-inline: 0;
+    padding-inline-start: 1rem;
+    border-inline-start: 0.25rem solid var(--nc-border);
+    color: var(--nc-text-muted);
+  }
+
+  :where(code, kbd, samp) {
+    padding: 0.2em 0.4em;
+    border-radius: var(--nc-radius-sm);
+    font-family: var(--nc-font-mono);
+    font-size: 0.875em;
+    background-color: var(--nc-surface-raised);
+  }
+
+  :where(pre) {
+    padding: 1rem;
+    overflow-x: auto;
+    border-radius: var(--nc-radius-md);
+    font-family: var(--nc-font-mono);
+    font-size: 0.875em;
+    background-color: var(--nc-surface-raised);
+  }
+
+  :where(pre code) {
+    padding: 0;
+    background-color: transparent;
+  }
+
+  :where(mark) {
+    background-color: var(--nc-accent);
+    color: var(--nc-accent-contrast);
+  }
+
+  :where(hr) {
+    margin-block: 2rem;
+    border: 0;
+    border-block-start: 1px solid var(--nc-border);
+  }
+
+  ::selection {
+    background-color: var(--nc-accent);
+    color: var(--nc-accent-contrast);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nc-ring);
+    outline-offset: 2px;
+  }
+}

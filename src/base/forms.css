@@ -1,0 +1,36 @@
+/* Form element base styles. */
+
+@layer nightcss.base {
+  :where(input, select, textarea) {
+    accent-color: var(--nc-accent);
+  }
+
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    select,
+    textarea
+  ) {
+    padding: 0.5em 0.75em;
+    border: 1px solid var(--nc-border);
+    border-radius: var(--nc-radius-md);
+    background-color: var(--nc-surface);
+  }
+
+  :where(button) {
+    cursor: pointer;
+  }
+
+  :where(textarea) {
+    field-sizing: content;
+    min-block-size: 4lh;
+  }
+
+  :where(input:disabled, select:disabled, textarea:disabled, button:disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  :where(label) {
+    cursor: pointer;
+  }
+}

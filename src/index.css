@@ -1,0 +1,18 @@
+/* NightCSS — zero-build CSS foundation.
+   Layers, design tokens, reset, base elements, utilities, and layout primitives.
+   No config, no JS, no build step. */
+
+@layer nightcss.reset, nightcss.tokens, nightcss.base, nightcss.layout, nightcss.utilities;
+
+@import "./reset.css";
+@import "./tokens/color.css";
+@import "./tokens/type.css";
+@import "./tokens/space.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadow.css";
+@import "./tokens/motion.css";
+@import "./tokens/z.css";
+@import "./tokens/breakpoint.css";
+@import "./base/elements.css";
+@import "./base/forms.css";
+@import "./base/media.css";

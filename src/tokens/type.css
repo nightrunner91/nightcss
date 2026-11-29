@@ -1,0 +1,36 @@
+/* Typography tokens — fluid type scale (clamp), line heights, tracking, weights. */
+
+@layer nightcss.tokens {
+  :root {
+    --nc-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --nc-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --nc-text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
+    --nc-text-sm: clamp(0.875rem, 0.83rem + 0.2vw, 0.9375rem);
+    --nc-text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+    --nc-text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+    --nc-text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+    --nc-text-2xl: clamp(1.5rem, 1.25rem + 1.25vw, 1.875rem);
+    --nc-text-3xl: clamp(1.875rem, 1.5rem + 1.9vw, 2.5rem);
+    --nc-text-4xl: clamp(2.25rem, 1.7rem + 2.75vw, 3.25rem);
+
+    --nc-leading-none: 1;
+    --nc-leading-tight: 1.25;
+    --nc-leading-snug: 1.375;
+    --nc-leading-normal: 1.5;
+    --nc-leading-relaxed: 1.625;
+    --nc-leading-loose: 2;
+
+    --nc-tracking-tighter: -0.05em;
+    --nc-tracking-tight: -0.025em;
+    --nc-tracking-normal: 0;
+    --nc-tracking-wide: 0.025em;
+    --nc-tracking-wider: 0.05em;
+    --nc-tracking-widest: 0.1em;
+
+    --nc-weight-normal: 400;
+    --nc-weight-medium: 500;
+    --nc-weight-semibold: 600;
+    --nc-weight-bold: 700;
+  }
+}

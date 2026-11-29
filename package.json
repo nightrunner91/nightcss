@@ -1,0 +1,54 @@
+{
+  "name": "nightcss",
+  "version": "0.1.0",
+  "description": "A zero-build CSS foundation: layers, design tokens, reset, utilities, and layout primitives.",
+  "type": "module",
+  "license": "MIT",
+  "author": "nightrunner91",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nightrunner91/nightcss.git"
+  },
+  "exports": {
+    ".": {
+      "style": "./dist/nightcss.css",
+      "default": "./dist/nightcss.css"
+    },
+    "./reset": "./dist/reset.css",
+    "./tokens": "./dist/tokens.css",
+    "./base": "./dist/base.css",
+    "./themes/light": "./dist/themes/light.css",
+    "./themes/dark": "./dist/themes/dark.css",
+    "./package.json": "./package.json"
+  },
+  "style": "./dist/nightcss.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "README.ru.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/size.mjs && node tests/layer-order.mjs",
+    "test:size": "node tests/size.mjs",
+    "test:layers": "node tests/layer-order.mjs"
+  },
+  "keywords": [
+    "css",
+    "design-tokens",
+    "css-foundation",
+    "zero-build",
+    "css-layers",
+    "utilities"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "lightningcss": "^1.29.0"
+  }
+}

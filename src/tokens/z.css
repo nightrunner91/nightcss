@@ -1,0 +1,12 @@
+/* Z-index scale. */
+
+@layer nightcss.tokens {
+  :root {
+    --nc-z-base: 0;
+    --nc-z-dropdown: 1000;
+    --nc-z-sticky: 1020;
+    --nc-z-overlay: 1040;
+    --nc-z-modal: 1060;
+    --nc-z-toast: 1080;
+  }
+}

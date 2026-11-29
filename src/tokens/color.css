@@ -1,0 +1,17 @@
+/* Semantic color tokens. The theme follows the OS color-scheme via light-dark();
+   force a theme with [data-theme="light"] / [data-theme="dark"] (see themes/). */
+
+@layer nightcss.tokens {
+  :root {
+    color-scheme: light dark;
+
+    --nc-accent: light-dark(oklch(52% 0.13 168), oklch(72% 0.12 168));
+    --nc-accent-contrast: light-dark(oklch(100% 0 0), oklch(16% 0.02 168));
+    --nc-surface: light-dark(oklch(100% 0 0), oklch(19% 0 0));
+    --nc-surface-raised: light-dark(oklch(97% 0 0), oklch(25% 0 0));
+    --nc-text: light-dark(oklch(24% 0 0), oklch(95% 0 0));
+    --nc-text-muted: light-dark(oklch(47% 0 0), oklch(72% 0 0));
+    --nc-border: light-dark(oklch(90% 0 0), oklch(33% 0 0));
+    --nc-ring: var(--nc-accent);
+  }
+}

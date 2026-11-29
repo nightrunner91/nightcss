@@ -1,0 +1,8 @@
+/* Force the dark palette regardless of the OS preference.
+   Add data-theme="dark" to <html> and import this file. */
+
+@layer nightcss.tokens {
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+}

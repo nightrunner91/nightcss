@@ -1,0 +1,8 @@
+/* Force the light palette regardless of the OS preference.
+   Add data-theme="light" to <html> and import this file. */
+
+@layer nightcss.tokens {
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+}

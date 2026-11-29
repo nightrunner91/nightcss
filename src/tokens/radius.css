@@ -1,0 +1,12 @@
+/* Border-radius scale. */
+
+@layer nightcss.tokens {
+  :root {
+    --nc-radius-none: 0;
+    --nc-radius-sm: 0.25rem;
+    --nc-radius-md: 0.5rem;
+    --nc-radius-lg: 1rem;
+    --nc-radius-xl: 1.5rem;
+    --nc-radius-full: 9999px;
+  }
+}
