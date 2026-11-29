@@ -1,15 +1,77 @@
 ---
 title: Theming
-description: Light/dark via light-dark() and runtime --nc-* overrides.
+description: Light/dark via light-dark(), data-theme overrides, and the token escape hatch.
 ---
 
-The theme follows the OS `color-scheme` through `light-dark()`. Force a theme with
-`data-theme`, or re-theme any token on `:root`.
+NightCSS is themed entirely through custom properties. The theme follows the
+operating system by default, can be forced with `data-theme`, and any token can be
+overridden in the runtime.
+
+## Automatic light and dark
+
+The color tokens are written with `light-dark()` and `:root` sets
+`color-scheme: light dark`, so the page follows the OS preference with no extra
+markup:
+
+```css
+--nc-surface: light-dark(oklch(100% 0 0), oklch(19% 0 0));
+```
+
+The light value is used when the OS is light, the dark value when it is dark.
+
+## Force a theme
+
+Set a `data-theme` attribute on `<html>` and import the matching override:
+
+```html
+<html data-theme="dark">
+```
+
+```css
+@import "nightcss/themes/dark";
+```
+
+The override sets `color-scheme`, which flips every `light-dark()` token. The
+light and dark files are exported as `nightcss/themes/light` and
+`nightcss/themes/dark`.
+
+## Override any token
+
+Re-theme at runtime by overriding tokens on `:root` (or any element). Overrides
+cascade and are scoped like any custom property:
 
 ```css
 :root {
   --nc-accent: oklch(45% 0.2 280);
+  --nc-radius-md: 0.75rem;
+  --nc-space-4: 1.25rem;
 }
 ```
 
-_TODO: document light-dark, data-theme overrides, and the escape hatch._
+Because the tokens are plain custom properties, a single override re-themes every
+utility and component that reads it.
+
+## The escape hatch
+
+Every scale utility reads a short custom property with a token fallback, so
+arbitrary values work inline — the zero-build answer to Tailwind's arbitrary
+values:
+
+```html
+<div class="p-4" style="--p: 37px">…</div>
+<div class="w-4" style="--w: 12rem">…</div>
+```
+
+| Family | Variable |
+|---|---|
+| Padding (`p-*`, `px-*`, `py-*`) | `--p` |
+| Margin (`m-*`, `mx-*`, `my-*`) | `--m` |
+| Gap (`gap-*`) | `--gap` |
+| Vertical rhythm (`space-y-*`) | `--space-y` |
+| Width / height (`w-*`, `h-*`) | `--w`, `--h` |
+| Min/max dimensions | `--min-w`, `--max-w`, `--min-h` |
+| Border radius (`rounded-*`) | `--radius` |
+| Font size (`text-*`) | `--text-size` |
+| Box shadow (`shadow-*`) | `--shadow` |
+
+See [Utilities](/utilities/) for the full list of utility families.

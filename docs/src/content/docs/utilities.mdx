@@ -3,15 +3,155 @@ title: Utilities
 description: Tailwind-compatible utility classes, semantic colors, and the token escape hatch.
 ---
 
-NightCSS ships utility classes with Tailwind-compatible muscle memory: spacing,
-sizing, flexbox, typography, semantic color, border, shadow, position, overflow,
-interaction, and a11y.
+NightCSS ships utility classes with Tailwind-compatible muscle memory, but without
+a build step and without the `bg-primary-light-3`-style color matrix. Every scale
+utility reads a short custom property with a token fallback, so arbitrary values
+work inline.
 
-Every scale utility reads a short custom property with a token fallback, so
-arbitrary values work without a build:
+## Display
+
+`block`, `inline-block`, `inline`, `hidden`, `contents`, `flow-root`.
+
+## Flexbox
+
+Direction, wrapping, growth, and alignment — plus the full `gap-*` scale.
+
+```html
+<div class="flex items-center justify-between gap-4">
+  <span>Left</span>
+  <span>Right</span>
+</div>
+```
+
+| Classes |
+|---|
+| `flex`, `inline-flex` |
+| `flex-row`, `flex-row-reverse`, `flex-col`, `flex-col-reverse` |
+| `flex-wrap`, `flex-wrap-reverse`, `flex-nowrap` |
+| `flex-1`, `flex-auto`, `flex-none` |
+| `items-start`, `items-center`, `items-end`, `items-baseline`, `items-stretch` |
+| `justify-start`, `justify-center`, `justify-end`, `justify-between`, `justify-around`, `justify-evenly` |
+| `gap-0` … `gap-24` |
+
+## Spacing
+
+Padding and margin on the 4px scale, plus vertical rhythm with `space-y-*`.
+
+```html
+<div class="p-4">
+  <div class="space-y-3">
+    <p>One</p>
+    <p>Two</p>
+    <p>Three</p>
+  </div>
+</div>
+```
+
+| Classes |
+|---|
+| `p-*`, `px-*`, `py-*` (0 … 24) |
+| `m-*`, `mx-*`, `my-*` (0 … 24) |
+| `space-y-0` … `space-y-24` |
+
+### Arbitrary values
 
 ```html
 <div class="p-4" style="--p: 37px">…</div>
+<div class="space-y-4" style="--space-y: 0.75rem">…</div>
 ```
 
-_TODO: document each utility group._
+## Sizing
+
+Width and height on the spacing scale, plus `auto`, `full`, `screen`, `min`,
+`max`, and `fit` variants.
+
+```html
+<div class="w-full max-w-prose h-24">…</div>
+```
+
+| Classes |
+|---|
+| `w-0` … `w-24`, `w-auto`, `w-full`, `w-screen`, `w-min`, `w-max`, `w-fit` |
+| `h-0` … `h-24`, `h-auto`, `h-full`, `h-screen`, `h-min`, `h-max`, `h-fit` |
+| `min-w-0`, `min-w-full`, `min-w-min`, `min-w-max`, `min-w-fit` |
+| `max-w-none`, `max-w-full`, `max-w-min`, `max-w-max`, `max-w-fit`, `max-w-prose` |
+| `min-h-0`, `min-h-full`, `min-h-screen` |
+
+## Typography
+
+```html
+<p class="text-lg font-semibold leading-tight tracking-tight text-balance">
+  A balanced heading line.
+</p>
+```
+
+| Classes |
+|---|
+| `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, `text-4xl` |
+| `font-sans`, `font-mono`, `font-normal`, `font-medium`, `font-semibold`, `font-bold` |
+| `leading-none`, `leading-tight`, `leading-snug`, `leading-normal`, `leading-relaxed`, `leading-loose` |
+| `tracking-tighter`, `tracking-tight`, `tracking-normal`, `tracking-wide`, `tracking-wider`, `tracking-widest` |
+| `text-left`, `text-center`, `text-right`, `text-start`, `text-end` |
+| `truncate`, `text-balance`, `text-pretty` |
+
+## Color
+
+Semantic tokens only — no `blue-500` matrix.
+
+| Classes |
+|---|
+| `bg-surface`, `bg-surface-raised`, `bg-accent`, `bg-transparent` |
+| `text-default`, `text-muted`, `text-accent`, `text-accent-contrast` |
+| `ring-accent` |
+
+## Border & radius
+
+```html
+<div class="border rounded-lg">…</div>
+<div class="border-2 border-accent rounded-full">…</div>
+```
+
+| Classes |
+|---|
+| `border`, `border-2`, `border-4`, `border-0` |
+| `border-default`, `border-accent`, `border-transparent` |
+| `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
+
+## Shadow
+
+| Classes |
+|---|
+| `shadow-none`, `shadow-xs`, `shadow-sm`, `shadow-md`, `shadow-lg` |
+
+## Position
+
+| Classes |
+|---|
+| `static`, `relative`, `absolute`, `fixed`, `sticky` |
+| `inset-0`, `inset-x-0`, `inset-y-0` |
+
+## Overflow
+
+| Classes |
+|---|
+| `overflow-auto`, `overflow-hidden`, `overflow-visible`, `overflow-scroll`, `overflow-clip` |
+| `overflow-x-auto`, `overflow-x-hidden`, `overflow-y-auto`, `overflow-y-hidden` |
+
+## Interaction
+
+| Classes |
+|---|
+| `cursor-pointer`, `cursor-default`, `cursor-not-allowed`, `cursor-text`, `cursor-wait` |
+| `pointer-events-none`, `pointer-events-auto` |
+| `select-none`, `select-text`, `select-all` |
+
+## Accessibility
+
+| Classes |
+|---|
+| `sr-only` — visually hidden, available to screen readers |
+| `not-sr-only` — undo `sr-only` |
+
+```html
+<h2 class="sr-only">Screen-reader-only heading</h2>
+```

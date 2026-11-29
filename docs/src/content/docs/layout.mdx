@@ -1,10 +1,150 @@
 ---
 title: Layout Primitives
-description: container, grid, stack, cluster, sidebar, switcher, cover, frame.
+description: container, grid, stack, cluster, sidebar, switcher, cover, and frame.
 ---
 
-Native CSS Grid and flex-based layout primitives with no media queries where
-`flex-basis` and `@container` suffice: `container`, `grid`, `stack`, `cluster`,
-`sidebar`, `switcher`, `cover`, `frame`.
+NightCSS provides native CSS Grid and flex-based layout primitives. Most use
+`gap`, `flex-wrap`, and `min()`/`clamp()`, so they adapt without media queries.
 
-_TODO: document each primitive with live examples._
+## container
+
+A centered, width-capped wrapper with responsive gutters. The `min()` pattern
+means no media queries.
+
+```html
+<div class="container">…</div>
+```
+
+<div class="container" style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-4)">
+  <p style="margin: 0">This text sits inside a centered, capped container.</p>
+</div>
+
+## grid
+
+Native CSS Grid with `grid-cols-*` (equal columns, 1–24) and `col-span-*`.
+
+```html
+<div class="grid grid-cols-3 gap-4">
+  <div>One</div>
+  <div>Two</div>
+  <div class="col-span-2">Spans two</div>
+</div>
+```
+
+<div class="grid grid-cols-3 gap-2" aria-hidden="true">
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">One</div>
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">Two</div>
+  <div style="background: var(--nc-accent); color: var(--nc-accent-contrast); padding: var(--nc-space-2)" class="col-span-2">col-span-2</div>
+</div>
+
+## stack
+
+A vertical flow with a consistent gap between every child.
+
+```html
+<div class="stack">
+  <div>One</div>
+  <div>Two</div>
+  <div>Three</div>
+</div>
+```
+
+<div class="stack" aria-hidden="true">
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">One</div>
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">Two</div>
+</div>
+
+The gap is `--nc-space-4` by default and overridable per-instance:
+
+```html
+<div class="stack" style="--stack-gap: 2rem">…</div>
+```
+
+## cluster
+
+A wrapping group of items with a consistent gap. Items flow inline and wrap when
+they run out of room — ideal for tags, toolbars, and button groups.
+
+```html
+<div class="cluster">
+  <span>alpha</span>
+  <span>beta</span>
+  <span>gamma</span>
+</div>
+```
+
+<div class="cluster" aria-hidden="true">
+  <span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: 0.25rem 0.6rem; border-radius: var(--nc-radius-full)">alpha</span>
+  <span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: 0.25rem 0.6rem; border-radius: var(--nc-radius-full)">beta</span>
+  <span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: 0.25rem 0.6rem; border-radius: var(--nc-radius-full)">gamma</span>
+</div>
+
+## sidebar
+
+A two-column split that collapses to one column when there isn't room. The first
+child is the sidebar, the last child is the content, which grows to fill the rest.
+
+```html
+<div class="sidebar">
+  <aside>Sidebar</aside>
+  <main>Content that grows</main>
+</div>
+```
+
+<div class="sidebar" aria-hidden="true">
+  <aside style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Sidebar</aside>
+  <main style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Content</main>
+</div>
+
+The sidebar width and gap are overridable:
+
+```html
+<div class="sidebar" style="--sidebar-width: 20rem; --sidebar-gap: 2rem">…</div>
+```
+
+## switcher
+
+Lays children in a row when there is room and stacks them when the container is
+narrower than a threshold — no media query, just a `flex-basis` calc that flips
+sign around the threshold.
+
+```html
+<div class="switcher">
+  <div>Left</div>
+  <div>Right</div>
+</div>
+```
+
+<div class="switcher" aria-hidden="true">
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Left</div>
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Right</div>
+</div>
+
+```html
+<div class="switcher" style="--switcher-threshold: 30rem">…</div>
+```
+
+## cover
+
+A full-height stack that pins the first child to the top, the last child to the
+bottom, and centers everything between. A single child is centered on its own.
+
+```html
+<div class="cover">
+  <header>Top</header>
+  <p>Centered</p>
+  <footer>Bottom</footer>
+</div>
+```
+
+## frame
+
+Crops media (or any child) to a fixed aspect ratio.
+
+```html
+<div class="frame" style="--frame-ratio: 16 / 9">
+  <img src="…" alt="…" />
+</div>
+```
+
+The ratio is `16 / 9` by default and overridable with `--frame-ratio`.

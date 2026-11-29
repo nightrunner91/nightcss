@@ -1,8 +1,11 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// The NightCSS docs site. It dogfoods NightCSS itself: the custom stylesheet
-// imports the built bundle and re-themes it through `--nc-*` tokens.
+// The NightCSS site. It dogfoods NightCSS itself: both the docs theme and the
+// landing page import the built bundle and re-theme it through `--nc-*` tokens.
+//
+// Docs are bilingual (EN root + RU under /ru/); the landing page is a custom
+// Astro page at the site root (see src/pages/), not a Starlight template.
 export default defineConfig({
   site: 'https://nightrunner91.github.io',
   base: '/nightcss/',
@@ -10,6 +13,11 @@ export default defineConfig({
     starlight({
       title: 'NightCSS',
       description: 'Zero-build CSS foundation: layers, tokens, reset, utilities, and layout primitives.',
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        ru: { label: 'Русский', lang: 'ru' },
+      },
       customCss: ['./src/styles/custom.css'],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/nightrunner91/nightcss' },

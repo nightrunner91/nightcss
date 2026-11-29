@@ -1,0 +1,86 @@
+---
+title: Установка
+description: Варианты установки через CDN, npm и Sass-сабпакет, с примерами для Vite и Next.js.
+---
+
+NightCSS поставляется как готовый CSS плюс опциональный Sass-сабпакет. Нет шага
+сборки, нет файла конфигурации, нет рантайм-зависимостей.
+
+## CDN
+
+Подключите минифицированный бандл напрямую. Суффикс `@0.1.0-alpha.0` фиксирует
+точную версию; замените его на `@alpha`, чтобы следить за последним pre-release.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">
+```
+
+Бандл также доступен как обычный (не минифицированный) файл
+`dist/nightcss.css`.
+
+## npm
+
+```bash
+npm install nightcss@alpha
+```
+
+Импортируйте весь фундамент из бандлера или из обычной CSS-точки входа:
+
+```css
+@import "nightcss";
+```
+
+### Отдельные модули
+
+Каждый модуль — отдельный экспорт, поэтому можно подключать только нужное:
+
+```css
+@import "nightcss/reset";       /* только современный сброс */
+@import "nightcss/tokens";      /* только дизайн-токены */
+@import "nightcss/base";        /* базовые стили элементов */
+@import "nightcss/layout";      /* layout-примитивы */
+@import "nightcss/utilities";   /* utility-классы */
+```
+
+Экспорты модулей соответствуют собранным файлам в `dist/`, поэтому импорт
+`nightcss/reset` подтягивает `dist/reset.css` и ничего больше.
+
+## Vite
+
+NightCSS не требует плагина Vite. Импортируйте его в точке входа:
+
+```js
+// main.js
+import 'nightcss';
+```
+
+```css
+/* или в style.css */
+@import "nightcss";
+```
+
+## Next.js
+
+Импортируйте один раз в корневом layout. Поскольку CSS — это side effect,
+достаточно порядка импортов:
+
+```tsx
+// app/layout.tsx
+import 'nightcss';
+```
+
+## Sass-сабпакет
+
+Для проектов на SCSS есть опциональный сабпакет с картами токенов,
+функциями-аксессорами и миксинами на современной модульной системе:
+
+```scss
+@use "nightcss/scss" as nc;
+
+.card {
+  padding: nc.nc-space(4);
+  border-radius: nc.nc-radius("md");
+}
+```
+
+Полный API — в разделе [Sass-сабпакет](/ru/sass/).

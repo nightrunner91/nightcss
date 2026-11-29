@@ -1,10 +1,86 @@
 ---
 title: Migration
-description: Migrating from NightVue and NightPack.
+description: Migrating from NightVue and NightPack to NightCSS.
 ---
 
 NightCSS is the CSS layer of [NightVue](https://github.com/nightrunner91/nightvue)
 and [NightPack](https://github.com/nightrunner91/nightpack), reimagined for modern
-CSS.
+CSS. The two projects are archived; this guide maps the old API to the new one.
 
-_TODO: map old `clr-`/`bg-`/`m-` naming and breakpoints to the new API._
+The old projects shared one SCSS core (`src/styles/@core`). NightCSS keeps the
+ideas — the 4px spacing scale, the type and shadow scales — and drops the
+dead-weight: the `!important`-laden color matrix, the flex grid with negative
+margins, and the legacy Sass API.
+
+## Class naming
+
+The old bootstrap-style classes become Tailwind-compatible utilities. The
+`clr-*`/`bg-*` color matrix is gone entirely; NightCSS exposes semantic tokens
+only, and tints are `color-mix()` calls instead of precomputed `-light-3` shades.
+
+| Old | New |
+|---|---|
+| `clr-primary`, `bg-primary`, … | `text-accent`, `text-muted`, `text-default` |
+| `bg-primary-light-3`, … | `color-mix(in oklch, var(--nc-accent) 92%, white)` in your CSS |
+| `m-*`, `p-*` (bootstrap scale) | `m-*`, `p-*` on the 4px `--nc-space-*` scale |
+| `m-sm`, `p-md`, … | `m-*`, `p-*` with a number, e.g. `p-4` |
+| `.row`, `.col`, `.offset-*`, `.order-*` | native grid: `.grid`, `.grid-cols-*`, `.col-span-*` |
+
+## Breakpoints
+
+The old 576/768/992/1200/1400 breakpoints become the Tailwind-style set. Old
+media helper variables map to the Sass breakpoint mixins.
+
+| Old | New |
+|---|---|
+| `576px` | `sm` — `640px` |
+| `768px` | `md` — `768px` |
+| `992px` | `lg` — `1024px` |
+| `1200px` | `xl` — `1280px` |
+| `1400px` | `2xl` — `1536px` |
+
+| Old SCSS | New |
+|---|---|
+| `$sm-up` | `@include nc.nc-media-up("sm")` |
+| `$sm-md` | `@include nc.nc-media-between("sm", "md")` |
+
+## Sass API
+
+The SCSS core moved to the optional `nightcss/scss` subpackage, modernized to the
+module system.
+
+| Old | New |
+|---|---|
+| `@import "variables"` | `@use "nightcss/scss" as nc` |
+| `map-get($colors, "primary")` | `sass:map` + `nc.nc-color("accent")` |
+| `color("primary")` | `nc.nc-color("accent")` |
+| `spacer(4)` | `nc.nc-space(4)` |
+| `lighten($c, 10%)` / `mix(...)` | `nc.nc-tint(...)` / `nc.nc-shade(...)` / `nc.nc-mix(...)` |
+| `container()`, `row()`, `col()`, `offset()`, `order()` | removed — use native grid primitives |
+| `font-face()`, `icon-size()`, `text-truncate()` | kept, unchanged |
+| `!important` everywhere | none — `@layer` gives predictable specificity |
+
+## Reset
+
+The old normalize-based reset becomes a modern reset (Andy Bell school) with base
+element styles at zero specificity.
+
+## Theming
+
+The old fixed light/dark compilation becomes runtime theming through `light-dark()`
+and `--nc-*` custom properties. Instead of compiling separate palettes, override a
+token:
+
+```css
+:root {
+  --nc-accent: oklch(45% 0.2 280);
+}
+```
+
+## What to do
+
+1. Replace `clr-*`/`bg-*` color classes with semantic utilities.
+2. Replace `.row`/`.col` grids with `.grid`, `.grid-cols-*`, `.col-span-*`.
+3. Map old breakpoints to `sm`/`md`/`lg`/`xl`/`2xl`.
+4. Port SCSS to `nightcss/scss` on `@use`/`@forward`.
+5. Drop `!important`; your unlayered CSS now wins by default.

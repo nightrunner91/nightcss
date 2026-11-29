@@ -1,15 +1,22 @@
 ---
 title: Installation
-description: CDN, npm, and Sass subpackage install options.
+description: CDN, npm, and Sass subpackage install options, with Vite and Next.js examples.
 ---
 
-Three ways to install NightCSS.
+NightCSS ships as ready-to-use CSS plus an optional Sass subpackage. There is no
+build step, no config file, and no runtime dependency.
 
 ## CDN
+
+Link the minified bundle directly. The `@0.1.0-alpha.0` pins the exact version;
+replace it with `@alpha` to track the latest pre-release.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">
 ```
+
+The bundle is also available as a plain (non-minified) file at
+`dist/nightcss.css`.
 
 ## npm
 
@@ -17,23 +24,63 @@ Three ways to install NightCSS.
 npm install nightcss@alpha
 ```
 
+Import the whole foundation from a bundler or a plain CSS entry:
+
 ```css
 @import "nightcss";
 ```
 
-Individual modules are exported too:
+### Individual modules
+
+Every module is a separate export, so you can ship only what you use:
 
 ```css
-@import "nightcss/reset";
-@import "nightcss/tokens";
-@import "nightcss/layout";
-@import "nightcss/utilities";
+@import "nightcss/reset";       /* modern reset only */
+@import "nightcss/tokens";      /* design tokens only */
+@import "nightcss/base";        /* base element styles */
+@import "nightcss/layout";      /* layout primitives */
+@import "nightcss/utilities";   /* utility classes */
 ```
 
-## Sass
+The module exports map to the compiled files in `dist/`, so importing
+`nightcss/reset` pulls `dist/reset.css` and nothing else.
+
+## Vite
+
+NightCSS needs no Vite plugin. Import it in your entry:
+
+```js
+// main.js
+import 'nightcss';
+```
+
+```css
+/* or in style.css */
+@import "nightcss";
+```
+
+## Next.js
+
+Import it once in the root layout. Since CSS is a side effect, the import order
+is enough:
+
+```tsx
+// app/layout.tsx
+import 'nightcss';
+```
+
+## Sass subpackage
+
+For projects that write SCSS, an optional subpackage ships token maps, accessor
+functions, and mixins on the modern module system:
 
 ```scss
 @use "nightcss/scss" as nc;
+
+.card {
+  padding: nc.nc-space(4);
+  border-radius: nc.nc-radius("md");
+}
 ```
 
-_TODO: expand with Vite/Next.js examples._
+See [Sass Subpackage](/sass/) for the full API.

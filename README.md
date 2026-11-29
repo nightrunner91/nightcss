@@ -41,7 +41,7 @@ NightCSS is a drop-in CSS foundation. Link one stylesheet and your page gets a m
 It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript. NightCSS is a reimagining of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and [NightPack](https://github.com/nightrunner91/nightpack) projects for modern web development in 2026-2027.
 
 > [!NOTE]
-> NightCSS is pre-release (`0.1.0-alpha.0`). The current version ships tokens, the reset, base styles, theming, utility classes, layout primitives, and the optional Sass subpackage. The documentation site is the next milestone.
+> NightCSS is pre-release (`0.1.0-alpha.0`). The current version ships tokens, the reset, base styles, theming, utility classes, layout primitives, the optional Sass subpackage, and a bilingual documentation site with a landing page.
 
 ## Features
 
@@ -247,9 +247,8 @@ The theme follows the operating system's `color-scheme` automatically via `light
 
 ## Roadmap
 
-- **`0.1.0-alpha.0` (current)** — tokens, reset, base styles, theming, utility classes, layout primitives, and the Sass subpackage.
-- **Next** — documentation site and native-pattern guides (`<dialog>`, `popover`, `<details>`, `:has()`).
-- **Later** — the `1.0.0` API freeze and publication.
+- **`0.1.0-alpha.0` (current)** — tokens, reset, base styles, theming, utility classes, layout primitives, the Sass subpackage, and a bilingual documentation site with a landing page and live Theme Lab.
+- **Next** — the `1.0.0` API freeze and publication, then archiving NightVue and NightPack.
 
 ## Development
 

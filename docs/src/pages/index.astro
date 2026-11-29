@@ -1,0 +1,443 @@
+---
+import '../styles/landing.css';
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NightCSS — a zero-build CSS foundation</title>
+    <meta
+      name="description"
+      content="NightCSS is a zero-build CSS foundation: layers, design tokens, reset, utilities, and layout primitives in a single 5.5 KB CSS file."
+    />
+    <meta name="theme-color" content="#141420" />
+    <meta property="og:title" content="NightCSS — a zero-build CSS foundation" />
+    <meta
+      property="og:description"
+      content="Layers, design tokens, reset, utilities, and layout primitives in a single 5.5 KB CSS file. No config, no JS, no build step."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/nightcss/logo.svg" />
+  </head>
+  <body class="landing">
+    <a class="sr-only" href="#main">Skip to content</a>
+
+    <header class="landing-nav">
+      <div class="wrap">
+        <a class="brand" href="/nightcss/">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <rect width="160" height="160" rx="32" fill="currentColor" opacity="0.08" />
+            <circle cx="102" cy="72" r="52" fill="currentColor" />
+            <circle cx="82" cy="58" r="52" fill="var(--nc-surface)" />
+          </svg>
+          NightCSS
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/nightcss/#theme-lab">Theme lab</a>
+          <a href="/nightcss/#compare">Compare</a>
+          <a href="/nightcss/getting-started/">Docs</a>
+          <a href="/nightcss/ru/">Русский</a>
+          <a class="cta btn btn-primary" href="/nightcss/getting-started/">Get started</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero: a real NightCSS-styled interface, not an abstraction. -->
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-copy">
+            <p class="eyebrow" data-enter>Zero-build CSS foundation</p>
+            <h1 data-enter="2">A design system in a <span class="grad">single CSS file</span>.</h1>
+            <p class="lede" data-enter="2">
+              Layers, design tokens, reset, utilities, and layout primitives.
+              No config, no JavaScript, no build step.
+            </p>
+            <div class="hero-actions" data-enter="3">
+              <a class="btn btn-primary" href="/nightcss/getting-started/">Get started</a>
+              <a class="btn btn-ghost" href="https://github.com/nightrunner91/nightcss">View on GitHub</a>
+            </div>
+            <p class="fact" data-enter="3">
+              <strong>5.5&nbsp;KB</strong> gzip &middot; <strong>0</strong> dependencies &middot; <strong>MIT</strong>
+            </p>
+          </div>
+
+          <div class="app-frame" data-enter="3" aria-hidden="true">
+            <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="app-body">
+              <aside>
+                <span class="on">Overview</span>
+                <span>Projects</span>
+                <span>Billing</span>
+                <span>Settings</span>
+              </aside>
+              <main>
+                <div class="card-row">
+                  <div class="stat"><b>4.2 GB</b><span>of 10 GB used</span></div>
+                  <span class="chip">64%</span>
+                </div>
+                <div class="card-row">
+                  <div class="stat"><b>12</b><span>active projects</span></div>
+                  <span class="chip">+3 this week</span>
+                </div>
+                <span class="btn btn-primary">Upgrade plan</span>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install: CDN, npm, @import. -->
+      <section id="install">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Add one line.</h2>
+            <p>Link a single stylesheet, or import it from npm. The same file, the same result.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Install methods">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="panel-cdn" id="tab-cdn" data-panel="panel-cdn">CDN</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-npm" id="tab-npm" data-panel="panel-npm" tabindex="-1">npm</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-import" id="tab-import" data-panel="panel-import" tabindex="-1">@import</button>
+          </div>
+          <div class="tab-panel" id="panel-cdn" role="tabpanel" aria-labelledby="tab-cdn">
+            <div class="code">
+              <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css"&gt;</code></pre>
+              <button class="copy-btn" data-copy='<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">'>Copy</button>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-npm" role="tabpanel" aria-labelledby="tab-npm" hidden>
+            <div class="code">
+              <pre><code>npm install nightcss@alpha</code></pre>
+              <button class="copy-btn" data-copy="npm install nightcss@alpha">Copy</button>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-import" role="tabpanel" aria-labelledby="tab-import" hidden>
+            <div class="code">
+              <pre><code>@import "nightcss";</code></pre>
+              <button class="copy-btn" data-copy='@import "nightcss";'>Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Theme lab: live editor over --nc-* tokens. -->
+      <section id="theme-lab">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Theme it at runtime.</h2>
+            <p>
+              Every token is a <code>--nc-*</code> custom property. Drag the sliders and the card
+              re-themes instantly — no rebuild, and the same tokens drive your whole page.
+            </p>
+          </div>
+          <div class="lab">
+            <div class="lab-controls">
+              <div class="field">
+                <label for="accent">Accent</label>
+                <input type="range" id="accent" min="0" max="360" value="180" data-unit="°" />
+                <output for="accent" id="accent-out">180°</output>
+              </div>
+              <div class="field">
+                <label for="radius">Radius</label>
+                <input type="range" id="radius" min="0" max="32" value="8" data-unit="px" />
+                <output for="radius" id="radius-out">8px</output>
+              </div>
+              <div class="field">
+                <label for="density">Density</label>
+                <input type="range" id="density" min="8" max="32" value="16" data-unit="px" />
+                <output for="density" id="density-out">16px</output>
+              </div>
+              <div class="field">
+                <label for="contrast">Contrast</label>
+                <input type="range" id="contrast" min="0" max="100" value="50" />
+                <output for="contrast" id="contrast-out">50</output>
+              </div>
+            </div>
+
+            <div class="lab-demo" id="demo">
+              <div class="card">
+                <h3>NightCSS in action</h3>
+                <p>This card is built from utility classes and reads the tokens you move on the left.</p>
+                <div class="row">
+                  <button class="btn btn-primary">Save changes</button>
+                  <span class="chip">v0.1.0</span>
+                </div>
+              </div>
+              <div class="card-row">
+                <div class="stat"><b>5.5 KB</b><span>gzip, full bundle</span></div>
+                <span class="chip">zero build</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Size numbers. -->
+      <section id="size">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Small by design.</h2>
+            <p>Ship only what you use. Every module is imported separately and minified with Lightning CSS.</p>
+          </div>
+          <div class="sizes">
+            <div class="size-card">
+              <div class="num">1.9 KB</div>
+              <div class="unit">gzip &middot; core</div>
+              <div class="meta">reset + tokens + base &middot; 1.6 KB brotli</div>
+            </div>
+            <div class="size-card">
+              <div class="num">0.9 KB</div>
+              <div class="unit">gzip &middot; layout</div>
+              <div class="meta">container, grid, stack, cluster, sidebar, switcher, cover, frame</div>
+            </div>
+            <div class="size-card">
+              <div class="num">5.5 KB</div>
+              <div class="unit">gzip &middot; full</div>
+              <div class="meta">everything, minified &middot; 4.0 KB brotli</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What's inside. -->
+      <section id="modules">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>What's inside.</h2>
+            <p>Six modules behind one import. Use the whole thing, or pull just the parts you need.</p>
+          </div>
+          <div class="modules">
+            <a class="module" href="/nightcss/reset-and-base/">
+              <span class="tag">Reset</span>
+              <h3>Reset &amp; base</h3>
+              <p>A modern reset plus sensible defaults for headings, forms, and media — all at zero specificity.</p>
+            </a>
+            <a class="module" href="/nightcss/tokens/">
+              <span class="tag">Tokens</span>
+              <h3>Design tokens</h3>
+              <p><code>--nc-*</code> properties for color, type, space, radius, shadow, motion, and z-index.</p>
+            </a>
+            <a class="module" href="/nightcss/layout/">
+              <span class="tag">Layout</span>
+              <h3>Layout primitives</h3>
+              <p><code>stack</code>, <code>cluster</code>, <code>sidebar</code>, <code>switcher</code>, <code>cover</code>, <code>frame</code>.</p>
+            </a>
+            <a class="module" href="/nightcss/utilities/">
+              <span class="tag">Utilities</span>
+              <h3>Utilities</h3>
+              <p>Tailwind-compatible muscle memory: spacing, sizing, flex, typography, color, and more.</p>
+            </a>
+            <a class="module" href="/nightcss/theming/">
+              <span class="tag">Themes</span>
+              <h3>Theming</h3>
+              <p>Light and dark through <code>light-dark()</code>, overridable with <code>data-theme</code>.</p>
+            </a>
+            <a class="module" href="/nightcss/sass/">
+              <span class="tag">Sass</span>
+              <h3>Sass subpackage</h3>
+              <p>Optional <code>nightcss/scss</code>: token maps, functions, and mixins on <code>@use</code>/<code>@forward</code>.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison. -->
+      <section id="compare">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Compare the facts.</h2>
+            <p>NightCSS sits between a bare reset and a full framework. Here is how it lines up.</p>
+          </div>
+          <div class="compare">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Foundation</th>
+                  <th scope="col">Build step</th>
+                  <th scope="col">JavaScript</th>
+                  <th scope="col">Design tokens</th>
+                  <th scope="col">Cascade layers</th>
+                  <th scope="col">Container queries</th>
+                  <th scope="col">Bundle (gzip)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Tailwind CSS</th>
+                  <td>config or CDN</td>
+                  <td class="cross">&mdash;</td>
+                  <td>theme config</td>
+                  <td class="check">&#10003;</td>
+                  <td class="check">&#10003;</td>
+                  <td>~3&ndash;15 KB, used classes</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bootstrap</th>
+                  <td class="cross">&mdash;</td>
+                  <td class="check">required</td>
+                  <td>CSS variables</td>
+                  <td class="cross">&mdash;</td>
+                  <td class="cross">&mdash;</td>
+                  <td>~46 KB, CSS + JS</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pico CSS</th>
+                  <td class="cross">&mdash;</td>
+                  <td>optional</td>
+                  <td>CSS variables</td>
+                  <td class="check">&#10003;</td>
+                  <td class="cross">&mdash;</td>
+                  <td>~9 KB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Open Props</th>
+                  <td class="cross">&mdash;</td>
+                  <td class="cross">&mdash;</td>
+                  <td class="check"><code>--*</code></td>
+                  <td class="cross">&mdash;</td>
+                  <td class="cross">&mdash;</td>
+                  <td>~14 KB</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="nightcss">NightCSS</th>
+                  <td class="nightcss cross">&mdash;</td>
+                  <td class="nightcss cross">&mdash;</td>
+                  <td class="nightcss check"><code>--nc-*</code></td>
+                  <td class="nightcss check">&#10003;</td>
+                  <td class="nightcss check">&#10003;</td>
+                  <td class="nightcss">5.5 KB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fact" style="margin-block-start: var(--nc-space-4)">
+            Sizes are approximate full-bundle gzip for the latest major versions; NightCSS is measured.
+          </p>
+        </div>
+      </section>
+
+      <!-- Native patterns. -->
+      <section id="patterns">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Components without components.</h2>
+            <p>
+              NightCSS ships no widgets. Native HTML covers the common cases — these guides show
+              how, with live examples.
+            </p>
+          </div>
+          <div class="patterns">
+            <div class="pattern"><code>&lt;dialog&gt;</code><p>Modals without a library.</p></div>
+            <div class="pattern"><code>popover</code><p>Tooltips and menus with zero JS.</p></div>
+            <div class="pattern"><code>&lt;details&gt;</code><p>Accordions and disclosures.</p></div>
+            <div class="pattern"><code>&lt;select&gt;</code><p>Custom-select patterns.</p></div>
+            <div class="pattern"><code>:has()</code><p>Parent-aware styling.</p></div>
+            <div class="pattern"><code>field-sizing</code><p>Forms that grow with their content.</p></div>
+          </div>
+          <p style="margin-block-start: var(--nc-space-6)">
+            <a class="btn btn-ghost" href="/nightcss/native-patterns/">Read the native-pattern guides</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="wrap">
+        <p class="lineage">
+          NightCSS is the CSS layer of
+          <a href="https://github.com/nightrunner91/nightvue">NightVue</a> and
+          <a href="https://github.com/nightrunner91/nightpack">NightPack</a>, reimagined for modern CSS.
+        </p>
+        <div class="meta">
+          <span>v0.1.0-alpha.0</span>
+          <a href="/nightcss/LICENSE">MIT</a>
+          <a href="https://github.com/nightrunner91/nightcss">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Install tabs.
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => {
+            p.hidden = p.id !== tab.dataset.panel;
+          });
+        });
+      });
+
+      // Copy buttons.
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy || btn.previousElementSibling.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+            const original = btn.textContent;
+            btn.textContent = 'Copied';
+            setTimeout(() => (btn.textContent = original), 1200);
+          } catch {
+            /* clipboard unavailable */
+          }
+        });
+      });
+
+      // Theme lab — writes --nc-* tokens at runtime, no rebuild.
+      const demo = document.getElementById('demo');
+      const root = document.documentElement;
+
+      function setAccent(hue) {
+        const accent = `oklch(79% 0.12 ${hue})`;
+        const contrast = `oklch(16% 0.03 ${hue})`;
+        demo.style.setProperty('--nc-accent', accent);
+        demo.style.setProperty('--nc-accent-contrast', contrast);
+        root.style.setProperty('--nc-accent', accent);
+        root.style.setProperty('--nc-accent-contrast', contrast);
+      }
+
+      function setRadius(px) {
+        demo.style.setProperty('--nc-radius-md', `${px}px`);
+        demo.style.setProperty('--nc-radius-lg', `${px * 2}px`);
+      }
+
+      function setDensity(px) {
+        demo.style.setProperty('--nc-space-4', `${px}px`);
+        demo.style.setProperty('--nc-space-3', `${px * 0.75}px`);
+        demo.style.setProperty('--nc-space-5', `${px * 1.25}px`);
+      }
+
+      function setContrast(level) {
+        // 0 -> faint, 100 -> strong. Maps to text/border lightness in dark mode.
+        const text = 68 + level * 0.3;
+        const muted = 52 + level * 0.25;
+        const border = 18 + level * 0.18;
+        demo.style.setProperty('--nc-text', `oklch(${text}% 0 0)`);
+        demo.style.setProperty('--nc-text-muted', `oklch(${muted}% 0 0)`);
+        demo.style.setProperty('--nc-border', `oklch(${border}% 0 0)`);
+      }
+
+      function bind(id, out, apply) {
+        const el = document.getElementById(id);
+        const output = document.getElementById(out);
+        const unit = el.dataset.unit || '';
+        const run = () => {
+          apply(el.value);
+          output.textContent = el.value + unit;
+        };
+        el.addEventListener('input', run);
+        run();
+      }
+
+      bind('accent', 'accent-out', setAccent);
+      bind('radius', 'radius-out', setRadius);
+      bind('density', 'density-out', setDensity);
+      bind('contrast', 'contrast-out', setContrast);
+    </script>
+  </body>
+</html>

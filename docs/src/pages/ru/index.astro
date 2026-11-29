@@ -1,0 +1,442 @@
+---
+import '../../styles/landing.css';
+---
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NightCSS — CSS-фундамент без сборки</title>
+    <meta
+      name="description"
+      content="NightCSS — это CSS-фундамент без сборки: слои, дизайн-токены, сброс, утилиты и layout-примитивы в одном файле на 5,5 КБ."
+    />
+    <meta name="theme-color" content="#141420" />
+    <meta property="og:title" content="NightCSS — CSS-фундамент без сборки" />
+    <meta
+      property="og:description"
+      content="Слои, дизайн-токены, сброс, утилиты и layout-примитивы в одном файле на 5,5 КБ. Без конфига, без JavaScript, без сборки."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/nightcss/logo.svg" />
+  </head>
+  <body class="landing">
+    <a class="sr-only" href="#main">Перейти к содержимому</a>
+
+    <header class="landing-nav">
+      <div class="wrap">
+        <a class="brand" href="/nightcss/ru/">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <rect width="160" height="160" rx="32" fill="currentColor" opacity="0.08" />
+            <circle cx="102" cy="72" r="52" fill="currentColor" />
+            <circle cx="82" cy="58" r="52" fill="var(--nc-surface)" />
+          </svg>
+          NightCSS
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a href="/nightcss/ru/#theme-lab">Лаборатория темы</a>
+          <a href="/nightcss/ru/#compare">Сравнение</a>
+          <a href="/nightcss/ru/getting-started/">Документация</a>
+          <a href="/nightcss/">English</a>
+          <a class="cta btn btn-primary" href="/nightcss/ru/getting-started/">Начать</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero: реальный интерфейс на NightCSS, а не абстракция. -->
+      <section class="hero">
+        <div class="wrap">
+          <div class="hero-copy">
+            <p class="eyebrow" data-enter>CSS-фундамент без сборки</p>
+            <h1 data-enter="2">Дизайн-система в <span class="grad">одном CSS-файле</span>.</h1>
+            <p class="lede" data-enter="2">
+              Слои, дизайн-токены, сброс, утилиты и layout-примитивы.
+              Без конфига, без JavaScript, без сборки.
+            </p>
+            <div class="hero-actions" data-enter="3">
+              <a class="btn btn-primary" href="/nightcss/ru/getting-started/">Начать</a>
+              <a class="btn btn-ghost" href="https://github.com/nightrunner91/nightcss">GitHub</a>
+            </div>
+            <p class="fact" data-enter="3">
+              <strong>5,5&nbsp;КБ</strong> gzip &middot; <strong>0</strong> зависимостей &middot; <strong>MIT</strong>
+            </p>
+          </div>
+
+          <div class="app-frame" data-enter="3" aria-hidden="true">
+            <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div class="app-body">
+              <aside>
+                <span class="on">Обзор</span>
+                <span>Проекты</span>
+                <span>Оплата</span>
+                <span>Настройки</span>
+              </aside>
+              <main>
+                <div class="card-row">
+                  <div class="stat"><b>4,2 ГБ</b><span>из 10 ГБ использовано</span></div>
+                  <span class="chip">64%</span>
+                </div>
+                <div class="card-row">
+                  <div class="stat"><b>12</b><span>активных проектов</span></div>
+                  <span class="chip">+3 на этой неделе</span>
+                </div>
+                <span class="btn btn-primary">Сменить тариф</span>
+              </main>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install: CDN, npm, @import. -->
+      <section id="install">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Добавьте одну строку.</h2>
+            <p>Подключите один файл стилей или импортируйте его из npm. Тот же файл, тот же результат.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Способы установки">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="panel-cdn" id="tab-cdn" data-panel="panel-cdn">CDN</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-npm" id="tab-npm" data-panel="panel-npm" tabindex="-1">npm</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="panel-import" id="tab-import" data-panel="panel-import" tabindex="-1">@import</button>
+          </div>
+          <div class="tab-panel" id="panel-cdn" role="tabpanel" aria-labelledby="tab-cdn">
+            <div class="code">
+              <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css"&gt;</code></pre>
+              <button class="copy-btn" data-copy='<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">'>Копировать</button>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-npm" role="tabpanel" aria-labelledby="tab-npm" hidden>
+            <div class="code">
+              <pre><code>npm install nightcss@alpha</code></pre>
+              <button class="copy-btn" data-copy="npm install nightcss@alpha">Копировать</button>
+            </div>
+          </div>
+          <div class="tab-panel" id="panel-import" role="tabpanel" aria-labelledby="tab-import" hidden>
+            <div class="code">
+              <pre><code>@import "nightcss";</code></pre>
+              <button class="copy-btn" data-copy='@import "nightcss";'>Копировать</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Theme lab: живой редактор поверх --nc-* токенов. -->
+      <section id="theme-lab">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Темизация в рантайме.</h2>
+            <p>
+              Каждый токен — это custom property <code>--nc-*</code>. Двигайте ползунки, и карточка
+              перестраивается мгновенно — без пересборки, а те же токены управляют всей страницей.
+            </p>
+          </div>
+          <div class="lab">
+            <div class="lab-controls">
+              <div class="field">
+                <label for="accent">Акцент</label>
+                <input type="range" id="accent" min="0" max="360" value="180" data-unit="°" />
+                <output for="accent" id="accent-out">180°</output>
+              </div>
+              <div class="field">
+                <label for="radius">Радиус</label>
+                <input type="range" id="radius" min="0" max="32" value="8" data-unit="px" />
+                <output for="radius" id="radius-out">8px</output>
+              </div>
+              <div class="field">
+                <label for="density">Плотность</label>
+                <input type="range" id="density" min="8" max="32" value="16" data-unit="px" />
+                <output for="density" id="density-out">16px</output>
+              </div>
+              <div class="field">
+                <label for="contrast">Контраст</label>
+                <input type="range" id="contrast" min="0" max="100" value="50" />
+                <output for="contrast" id="contrast-out">50</output>
+              </div>
+            </div>
+
+            <div class="lab-demo" id="demo">
+              <div class="card">
+                <h3>NightCSS в действии</h3>
+                <p>Эта карточка собрана из utility-классов и читает токены, которые вы двигаете слева.</p>
+                <div class="row">
+                  <button class="btn btn-primary">Сохранить</button>
+                  <span class="chip">v0.1.0</span>
+                </div>
+              </div>
+              <div class="card-row">
+                <div class="stat"><b>5,5 КБ</b><span>gzip, полный бандл</span></div>
+                <span class="chip">без сборки</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Size numbers. -->
+      <section id="size">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Компактность по умолчанию.</h2>
+            <p>Подключайте только нужное. Каждый модуль импортируется отдельно и минифицируется Lightning CSS.</p>
+          </div>
+          <div class="sizes">
+            <div class="size-card">
+              <div class="num">1,9 КБ</div>
+              <div class="unit">gzip &middot; ядро</div>
+              <div class="meta">reset + tokens + base &middot; 1,6 КБ brotli</div>
+            </div>
+            <div class="size-card">
+              <div class="num">0,9 КБ</div>
+              <div class="unit">gzip &middot; layout</div>
+              <div class="meta">container, grid, stack, cluster, sidebar, switcher, cover, frame</div>
+            </div>
+            <div class="size-card">
+              <div class="num">5,5 КБ</div>
+              <div class="unit">gzip &middot; полный</div>
+              <div class="meta">всё вместе, минифицировано &middot; 4,0 КБ brotli</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What's inside. -->
+      <section id="modules">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Что внутри.</h2>
+            <p>Шесть модулей за одним импортом. Используйте всё целиком или берите только нужные части.</p>
+          </div>
+          <div class="modules">
+            <a class="module" href="/nightcss/ru/reset-and-base/">
+              <span class="tag">Сброс</span>
+              <h3>Reset &amp; base</h3>
+              <p>Современный сброс плюс разумные значения по умолчанию для заголовков, форм и медиа — всё с нулевой специфичностью.</p>
+            </a>
+            <a class="module" href="/nightcss/ru/tokens/">
+              <span class="tag">Токены</span>
+              <h3>Дизайн-токены</h3>
+              <p>Свойства <code>--nc-*</code> для цвета, типографики, отступов, радиусов, теней, движения и z-index.</p>
+            </a>
+            <a class="module" href="/nightcss/ru/layout/">
+              <span class="tag">Layout</span>
+              <h3>Layout-примитивы</h3>
+              <p><code>stack</code>, <code>cluster</code>, <code>sidebar</code>, <code>switcher</code>, <code>cover</code>, <code>frame</code>.</p>
+            </a>
+            <a class="module" href="/nightcss/ru/utilities/">
+              <span class="tag">Утилиты</span>
+              <h3>Утилиты</h3>
+              <p>Мышечная память Tailwind: отступы, размеры, flex, типографика, цвет и другое.</p>
+            </a>
+            <a class="module" href="/nightcss/ru/theming/">
+              <span class="tag">Темы</span>
+              <h3>Темизация</h3>
+              <p>Светлая и тёмная темы через <code>light-dark()</code>, переопределение через <code>data-theme</code>.</p>
+            </a>
+            <a class="module" href="/nightcss/ru/sass/">
+              <span class="tag">Sass</span>
+              <h3>Sass-сабпакет</h3>
+              <p>Опциональный <code>nightcss/scss</code>: карты токенов, функции и миксины на <code>@use</code>/<code>@forward</code>.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison. -->
+      <section id="compare">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Сравните факты.</h2>
+            <p>NightCSS находится между голым сбросом и полноценным фреймворком. Вот как это выглядит.</p>
+          </div>
+          <div class="compare">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Фундамент</th>
+                  <th scope="col">Сборка</th>
+                  <th scope="col">JavaScript</th>
+                  <th scope="col">Дизайн-токены</th>
+                  <th scope="col">Cascade layers</th>
+                  <th scope="col">Container queries</th>
+                  <th scope="col">Бандл (gzip)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Tailwind CSS</th>
+                  <td>конфиг или CDN</td>
+                  <td class="cross">&mdash;</td>
+                  <td>конфиг темы</td>
+                  <td class="check">&#10003;</td>
+                  <td class="check">&#10003;</td>
+                  <td>~3&ndash;15 КБ, используемые классы</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bootstrap</th>
+                  <td class="cross">&mdash;</td>
+                  <td class="check">обязателен</td>
+                  <td>CSS-переменные</td>
+                  <td class="cross">&mdash;</td>
+                  <td class="cross">&mdash;</td>
+                  <td>~46 КБ, CSS + JS</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pico CSS</th>
+                  <td class="cross">&mdash;</td>
+                  <td>опционален</td>
+                  <td>CSS-переменные</td>
+                  <td class="check">&#10003;</td>
+                  <td class="cross">&mdash;</td>
+                  <td>~9 КБ</td>
+                </tr>
+                <tr>
+                  <th scope="row">Open Props</th>
+                  <td class="cross">&mdash;</td>
+                  <td class="cross">&mdash;</td>
+                  <td class="check"><code>--*</code></td>
+                  <td class="cross">&mdash;</td>
+                  <td class="cross">&mdash;</td>
+                  <td>~14 КБ</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="nightcss">NightCSS</th>
+                  <td class="nightcss cross">&mdash;</td>
+                  <td class="nightcss cross">&mdash;</td>
+                  <td class="nightcss check"><code>--nc-*</code></td>
+                  <td class="nightcss check">&#10003;</td>
+                  <td class="nightcss check">&#10003;</td>
+                  <td class="nightcss">5,5 КБ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fact" style="margin-block-start: var(--nc-space-4)">
+            Размеры — приблизительный gzip полного бандла последних мажорных версий; NightCSS измерен.
+          </p>
+        </div>
+      </section>
+
+      <!-- Native patterns. -->
+      <section id="patterns">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Компоненты без компонентов.</h2>
+            <p>
+              NightCSS не поставляет виджеты. Нативный HTML закрывает типовые случаи — эти гайды
+              показывают как, с живыми примерами.
+            </p>
+          </div>
+          <div class="patterns">
+            <div class="pattern"><code>&lt;dialog&gt;</code><p>Модальные окна без библиотеки.</p></div>
+            <div class="pattern"><code>popover</code><p>Тултипы и меню без JavaScript.</p></div>
+            <div class="pattern"><code>&lt;details&gt;</code><p>Аккордеоны и раскрытия.</p></div>
+            <div class="pattern"><code>&lt;select&gt;</code><p>Паттерны кастомного select.</p></div>
+            <div class="pattern"><code>:has()</code><p>Стилизация от родителя.</p></div>
+            <div class="pattern"><code>field-sizing</code><p>Формы, которые растут под содержимое.</p></div>
+          </div>
+          <p style="margin-block-start: var(--nc-space-6)">
+            <a class="btn btn-ghost" href="/nightcss/ru/native-patterns/">Читать гайды по нативным паттернам</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="wrap">
+        <p class="lineage">
+          NightCSS — это CSS-слой
+          <a href="https://github.com/nightrunner91/nightvue">NightVue</a> и
+          <a href="https://github.com/nightrunner91/nightpack">NightPack</a>, переосмысленный под современный CSS.
+        </p>
+        <div class="meta">
+          <span>v0.1.0-alpha.0</span>
+          <a href="/nightcss/LICENSE">MIT</a>
+          <a href="https://github.com/nightrunner91/nightcss">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Вкладки установки.
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+          });
+          document.querySelectorAll('.tab-panel').forEach((p) => {
+            p.hidden = p.id !== tab.dataset.panel;
+          });
+        });
+      });
+
+      // Кнопки копирования.
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const text = btn.dataset.copy || btn.previousElementSibling.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+            const original = btn.textContent;
+            btn.textContent = 'Скопировано';
+            setTimeout(() => (btn.textContent = original), 1200);
+          } catch {
+            /* буфер обмена недоступен */
+          }
+        });
+      });
+
+      // Лаборатория темы — пишет --nc-* токены в рантайме, без пересборки.
+      const demo = document.getElementById('demo');
+      const root = document.documentElement;
+
+      function setAccent(hue) {
+        const accent = `oklch(79% 0.12 ${hue})`;
+        const contrast = `oklch(16% 0.03 ${hue})`;
+        demo.style.setProperty('--nc-accent', accent);
+        demo.style.setProperty('--nc-accent-contrast', contrast);
+        root.style.setProperty('--nc-accent', accent);
+        root.style.setProperty('--nc-accent-contrast', contrast);
+      }
+
+      function setRadius(px) {
+        demo.style.setProperty('--nc-radius-md', `${px}px`);
+        demo.style.setProperty('--nc-radius-lg', `${px * 2}px`);
+      }
+
+      function setDensity(px) {
+        demo.style.setProperty('--nc-space-4', `${px}px`);
+        demo.style.setProperty('--nc-space-3', `${px * 0.75}px`);
+        demo.style.setProperty('--nc-space-5', `${px * 1.25}px`);
+      }
+
+      function setContrast(level) {
+        const text = 68 + level * 0.3;
+        const muted = 52 + level * 0.25;
+        const border = 18 + level * 0.18;
+        demo.style.setProperty('--nc-text', `oklch(${text}% 0 0)`);
+        demo.style.setProperty('--nc-text-muted', `oklch(${muted}% 0 0)`);
+        demo.style.setProperty('--nc-border', `oklch(${border}% 0 0)`);
+      }
+
+      function bind(id, out, apply) {
+        const el = document.getElementById(id);
+        const output = document.getElementById(out);
+        const unit = el.dataset.unit || '';
+        const run = () => {
+          apply(el.value);
+          output.textContent = el.value + unit;
+        };
+        el.addEventListener('input', run);
+        run();
+      }
+
+      bind('accent', 'accent-out', setAccent);
+      bind('radius', 'radius-out', setRadius);
+      bind('density', 'density-out', setDensity);
+      bind('contrast', 'contrast-out', setContrast);
+    </script>
+  </body>
+</html>

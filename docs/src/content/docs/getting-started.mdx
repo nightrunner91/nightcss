@@ -4,18 +4,74 @@ description: Link one stylesheet and get a modern reset, design tokens, and a da
 ---
 
 NightCSS is a drop-in CSS foundation. One `<link>` or `@import` gives you a modern
-reset, sensible defaults, a full set of `--nc-*` design tokens, and dark mode.
+reset, sensible defaults for headings, forms, and media, and a full set of `--nc-*`
+design tokens — with light and dark themes that follow the operating system.
+
+It sits between a bare reset and a full framework: more than a reset (tokens,
+theming, utilities, layout primitives) and less than Bootstrap (no components,
+no JavaScript, no build step).
+
+## Add NightCSS
+
+The fastest path is a single `<link>` in your page:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">
 ```
 
-Or from npm:
+Or install from npm and import it:
+
+```bash
+npm install nightcss@alpha
+```
 
 ```css
 @import "nightcss";
 ```
 
+See [Installation](/installation/) for Vite, Next.js, and CDN details.
+
+## What you get
+
+Here is the same markup before and after NightCSS:
+
+```html
+<h1>NightCSS</h1>
+<p>A paragraph with <a href="#">a link</a>, <strong>strong text</strong>,
+and <code>inline code</code>.</p>
+
+<button type="button">Button</button>
+<input type="text" placeholder="Text input" />
+```
+
+Without NightCSS the browser applies its default stylesheet. With NightCSS you get
+a consistent type scale, the system font stack, semantic color tokens, styled
+forms and buttons, and a dark theme for free — all at zero specificity, so your
+own styles always win.
+
+## Theming in one line
+
+Every color, space, and radius is a custom property. Re-theme the whole foundation
+at runtime:
+
+```css
+:root {
+  --nc-accent: oklch(45% 0.2 280);
+  --nc-radius-md: 0.75rem;
+}
+```
+
+Read [Design Tokens](/tokens/) for the full token reference and
+[Theming](/theming/) for light/dark and `data-theme` overrides.
+
 :::note
-NightCSS is pre-release (`0.1.0-alpha.0`). The API is not yet frozen.
+NightCSS is pre-release (`0.1.0-alpha.0`). The class API is not yet frozen and
+may change before `1.0.0`.
 :::
+
+## Next steps
+
+- [Design Tokens](/tokens/) — the `--nc-*` system and how to override it.
+- [Utilities](/utilities/) — spacing, sizing, flex, typography, and more.
+- [Layout Primitives](/layout/) — `stack`, `cluster`, `sidebar`, `switcher`, `cover`, `frame`.
+- [Native Patterns](/native-patterns/) — `<dialog>`, `popover`, `<details>`, `:has()`, and friends.

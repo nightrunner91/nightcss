@@ -1,0 +1,157 @@
+---
+title: Sass-сабпакет
+description: Карты токенов, функции-аксессоры, цветовые хелперы и миксины на современной модульной системе.
+---
+
+Опциональный сабпакет `nightcss/scss` зеркалит CSS-токены как Sass-карты и
+предоставляет функции-аксессоры и миксины — всё на современной модульной системе
+(`@use`/`@forward`, `sass:map`), без `@import` и без `!important`.
+
+```scss
+@use "nightcss/scss" as nc;
+```
+
+## Карты токенов
+
+Карты токенов реэкспортируются для доступа на этапе компиляции и математики.
+Каждая карта помечена `!default`, поэтому проект может переопределить значения
+перед `@use`:
+
+```scss
+@use "nightcss/scss" with (
+  $nc-space: (
+    4: 1.25rem,
+  ),
+);
+```
+
+| Карта | Ключи |
+|---|---|
+| `$nc-breakpoints` | `sm`, `md`, `lg`, `xl`, `2xl` |
+| `$nc-space` | `0` … `24` (шаг 4px) |
+| `$nc-font` | `sans`, `mono` |
+| `$nc-text` | `xs`, `sm`, `base`, `lg`, `xl`, `2xl`, `3xl`, `4xl` |
+| `$nc-leading` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` |
+| `$nc-tracking` | `tighter`, `tight`, `normal`, `wide`, `wider`, `widest` |
+| `$nc-weight` | `normal`, `medium`, `semibold`, `bold` |
+| `$nc-radius` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
+| `$nc-shadow` | `xs`, `sm`, `md`, `lg` |
+| `$nc-duration` | `fast`, `base`, `slow` |
+| `$nc-ease` | `standard`, `emphasized` |
+| `$nc-z` | `base`, `dropdown`, `sticky`, `overlay`, `modal`, `toast` |
+| `$nc-color` | `accent`, `accent-contrast`, `surface`, `surface-raised`, `text`, `text-muted`, `border`, `ring` |
+
+## Функции-аксессоры
+
+Аксессоры генерируют `var(--nc-*, <fallback>)`: фолбэк оставляет вывод валидным
+сам по себе, а custom property делает его темизируемым в рантайме.
+
+```scss
+.card {
+  padding: nc.nc-space(4);
+  margin: nc.nc-space(4, 8); // два значения через пробел
+  font-size: nc.nc-text("lg");
+  line-height: nc.nc-leading("relaxed");
+  font-weight: nc.nc-weight("semibold");
+  border-radius: nc.nc-radius("md");
+  box-shadow: nc.nc-shadow("sm");
+  z-index: nc.nc-z("dropdown");
+  transition: nc.nc-transition(transform, base, emphasized);
+}
+```
+
+| Функция | Возвращает |
+|---|---|
+| `nc.nc-space($keys...)` | От одного до четырёх значений отступа |
+| `nc.nc-text($key)` | Значение флюидного масштаба |
+| `nc.nc-leading($key)` | Межстрочный интервал |
+| `nc.nc-tracking($key)` | Трекинг |
+| `nc.nc-weight($key)` | Насыщенность шрифта |
+| `nc.nc-font($key)` | Шрифтовой стек |
+| `nc.nc-radius($key)` | Радиус скругления |
+| `nc.nc-shadow($key)` | Тень |
+| `nc.nc-z($key)` | Z-index |
+| `nc.nc-duration($key)` | Длительность |
+| `nc.nc-ease($key)` | Кривая easing |
+| `nc.nc-transition($property, $duration, $ease, $delay)` | Полный transition |
+| `nc.nc-color($key)` | Семантический цветовой токен |
+| `nc.nc-breakpoint($key)` | Буквальное значение брейкпоинта |
+
+## Цветовые хелперы
+
+Цвета смешиваются в `oklch` в рантайме через `color-mix()`, заменяя легаси-матрицу
+светлых/тёмных/насыщенных/ненасыщенных оттенков:
+
+```scss
+.button {
+  background: nc.nc-color("accent");
+  color: nc.nc-color("accent-contrast");
+  border-color: nc.nc-tint(nc.nc-color("accent"), 80%);
+}
+
+.button:hover {
+  background: nc.nc-shade(nc.nc-color("accent"), 12%);
+}
+```
+
+| Функция | Возвращает |
+|---|---|
+| `nc.nc-mix($a, $b, $weight)` | `color-mix(in oklch, a w, b)` |
+| `nc.nc-tint($color, $weight)` | Цвет, смешанный к белому |
+| `nc.nc-shade($color, $weight)` | Цвет, смешанный к чёрному |
+
+## Миксины
+
+Легаси-миксины flex-сетки (`container`/`row`/`col`/`offset`/`order`) убраны:
+NightCSS использует нативный CSS Grid через layout-примитивы. Остались небольшие,
+независимые от фреймворка хелперы.
+
+### Брейкпоинты
+
+```scss
+@include nc.nc-media-up("md") {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include nc.nc-media-between("sm", "lg") {
+  /* диапазон планшетов */
+}
+```
+
+| Миксин | Описание |
+|---|---|
+| `nc.nc-media-up($bp)` | `@media (min-width: …)` |
+| `nc.nc-media-down($bp)` | `@media (max-width: …)` |
+| `nc.nc-media-between($min, $max)` | `@media (min) and (max)` |
+
+### Типографика
+
+```scss
+@include nc.font-face("Roboto", "roboto-regular", 400, normal, "../fonts/roboto/");
+```
+
+`font-face` генерирует self-hosted `@font-face` с `font-display: swap` и стеком
+woff2 + woff.
+
+### Размеры
+
+```scss
+.icon {
+  @include nc.icon-size(24px);
+}
+```
+
+`icon-size($width, $height)` фиксирует элемент (обычно SVG-иконку) в точных
+размерах, невосприимчивых к сжатию во flex.
+
+### Текст
+
+```scss
+.name {
+  @include nc.text-truncate(240px);
+}
+```
+
+`text-truncate($max-width)` обрезает одну строку многоточием.

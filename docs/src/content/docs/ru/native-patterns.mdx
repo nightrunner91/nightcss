@@ -1,0 +1,110 @@
+---
+title: Нативные паттерны
+description: Компоненты без компонентов — dialog, popover, details, select, :has() и field-sizing.
+---
+
+У NightCSS нет компонентов. Нативный HTML теперь покрывает большую часть того,
+что раньше давали виджеты фреймворков, а NightCSS стилизует детали под общий вид.
+Эти паттерны заменяют привычные `<Modal>`, `<Tooltip>` и `<Accordion>` несколькими
+строками обычного HTML и CSS.
+
+## `<dialog>` — модальное окно без библиотеки
+
+```html
+<button type="button" data-open-dialog>Открыть диалог</button>
+
+<dialog class="rounded-lg border" style="padding: 0; max-width: 24rem">
+  <form method="dialog" class="stack" style="padding: 1rem">
+    <h2>Удалить проект?</h2>
+    <p class="text-muted">Это действие нельзя отменить.</p>
+    <div class="flex justify-end gap-2">
+      <button value="cancel">Отмена</button>
+      <button value="confirm" class="bg-accent text-accent-contrast rounded-md" style="border: 0; padding: 0.5rem 1rem">Удалить</button>
+    </div>
+  </form>
+</dialog>
+```
+
+```js
+const dialog = document.querySelector('dialog');
+document.querySelector('[data-open-dialog]').addEventListener('click', () => dialog.showModal());
+```
+
+`showModal()` берёт на себя фокус-ловушку, подложку и `Esc`. Подложку стилизуйте
+через `::backdrop` в своём CSS.
+
+## `popover` — тултипы и меню без JavaScript
+
+Атрибут `popover` даёт закрываемый popover в верхнем слое без JS:
+
+```html
+<button popovertarget="menu">Действия</button>
+
+<ul popover id="menu" class="rounded-lg border" style="padding: 0.5rem; list-style: none">
+  <li><button>Переименовать</button></li>
+  <li><button>Дублировать</button></li>
+  <li><button>Удалить</button></li>
+</ul>
+```
+
+Лёгкое закрытие и `Esc` встроены из коробки.
+
+## `<details>` — аккордеоны и раскрытия
+
+```html
+<details class="border rounded-md">
+  <summary>Как работает темизация?</summary>
+  <p class="text-muted">Переопределите любой токен <code>--nc-*</code> на <code>:root</code>.</p>
+</details>
+```
+
+Маркер `<summary>` стилизуется через `summary::marker`, а состояние раскрытия —
+через `details[open]`.
+
+## `<select>` — базовый кастомный select
+
+```html
+<label for="plan">Тариф</label>
+<select id="plan">
+  <option value="free">Бесплатный</option>
+  <option value="pro">Pro</option>
+  <option value="team">Команда</option>
+</select>
+```
+
+NightCSS стилизует контрол токенами поверхности, границы и радиуса. Для
+полностью кастомного вида сохраните нативный `<select>` и стилизуйте его
+обёртку — нативный выпадающий список останется доступным с клавиатуры и тача.
+
+## `:has()` — стилизация от родителя
+
+`:has()` позволяет контейнеру реагировать на состояние потомка:
+
+```css
+/* Форма с невалидным полем. */
+.field:has(input:invalid) {
+  --nc-accent: oklch(60% 0.2 25);
+}
+
+/* Карточка, содержащая изображение. */
+.card:has(img) {
+  padding: 0;
+}
+```
+
+Он же даёт стилизацию соседей без фреймворка:
+
+```css
+label:has(+ input:focus) {
+  color: var(--nc-accent);
+}
+```
+
+## `field-sizing` — формы, которые растут под содержимое
+
+NightCSS задаёт `field-sizing: content` на textarea, поэтому они расширяются по
+мере ввода вместо показа внутренней полосы прокрутки:
+
+```html
+<textarea rows="1" placeholder="Печатайте и смотрите, как он растёт…"></textarea>
+```

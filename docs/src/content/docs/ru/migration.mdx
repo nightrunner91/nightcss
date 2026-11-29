@@ -1,0 +1,88 @@
+---
+title: Миграция
+description: Миграция с NightVue и NightPack на NightCSS.
+---
+
+NightCSS — это CSS-слой [NightVue](https://github.com/nightrunner91/nightvue) и
+[NightPack](https://github.com/nightrunner91/nightpack), переосмысленный под
+современный CSS. Оба проекта заархивированы; этот гайд сопоставляет старый API с
+новым.
+
+Старые проекты делили одно SCSS-ядро (`src/styles/@core`). NightCSS сохраняет
+идеи — шкалу отступов с шагом 4px, шкалы типографики и теней — и отбрасывает
+балласт: цветовую матрицу на `!important`, flex-сетку с отрицательными
+отступами и легаси Sass API.
+
+## Нейминг классов
+
+Старые классы в духе Bootstrap становятся Tailwind-совместимыми утилитами.
+Цветовая матрица `clr-*`/`bg-*` убрана полностью; NightCSS даёт только
+семантические токены, а оттенки — это вызовы `color-mix()` вместо
+предвычисленных `-light-3`.
+
+| Старое | Новое |
+|---|---|
+| `clr-primary`, `bg-primary`, … | `text-accent`, `text-muted`, `text-default` |
+| `bg-primary-light-3`, … | `color-mix(in oklch, var(--nc-accent) 92%, white)` в вашем CSS |
+| `m-*`, `p-*` (шкала Bootstrap) | `m-*`, `p-*` на шкале 4px `--nc-space-*` |
+| `m-sm`, `p-md`, … | `m-*`, `p-*` с числом, например `p-4` |
+| `.row`, `.col`, `.offset-*`, `.order-*` | нативный grid: `.grid`, `.grid-cols-*`, `.col-span-*` |
+
+## Брейкпоинты
+
+Старые брейкпоинты 576/768/992/1200/1400 становятся набором в духе Tailwind.
+Старые переменные медиа-хелперов сопоставляются с Sass-миксинами брейкпоинтов.
+
+| Старое | Новое |
+|---|---|
+| `576px` | `sm` — `640px` |
+| `768px` | `md` — `768px` |
+| `992px` | `lg` — `1024px` |
+| `1200px` | `xl` — `1280px` |
+| `1400px` | `2xl` — `1536px` |
+
+| Старый SCSS | Новый |
+|---|---|
+| `$sm-up` | `@include nc.nc-media-up("sm")` |
+| `$sm-md` | `@include nc.nc-media-between("sm", "md")` |
+
+## Sass API
+
+SCSS-ядро переехало в опциональный сабпакет `nightcss/scss`, модернизированный
+под модульную систему.
+
+| Старое | Новое |
+|---|---|
+| `@import "variables"` | `@use "nightcss/scss" as nc` |
+| `map-get($colors, "primary")` | `sass:map` + `nc.nc-color("accent")` |
+| `color("primary")` | `nc.nc-color("accent")` |
+| `spacer(4)` | `nc.nc-space(4)` |
+| `lighten($c, 10%)` / `mix(...)` | `nc.nc-tint(...)` / `nc.nc-shade(...)` / `nc.nc-mix(...)` |
+| `container()`, `row()`, `col()`, `offset()`, `order()` | убраны — используйте нативные grid-примитивы |
+| `font-face()`, `icon-size()`, `text-truncate()` | сохранены без изменений |
+| `!important` везде | нет — `@layer` даёт предсказуемую специфичность |
+
+## Сброс
+
+Старый сброс на базе normalize становится современным сбросом (в духе Andy
+Bell) с базовыми стилями элементов при нулевой специфичности.
+
+## Темизация
+
+Старая фиксированная компиляция светлой/тёмной темы становится рантайм-темизацией
+через `light-dark()` и custom properties `--nc-*`. Вместо компиляции отдельных
+палитр переопределите токен:
+
+```css
+:root {
+  --nc-accent: oklch(45% 0.2 280);
+}
+```
+
+## Что делать
+
+1. Замените цветовые классы `clr-*`/`bg-*` на семантические утилиты.
+2. Замените сетки `.row`/`.col` на `.grid`, `.grid-cols-*`, `.col-span-*`.
+3. Сопоставьте старые брейкпоинты с `sm`/`md`/`lg`/`xl`/`2xl`.
+4. Перенесите SCSS на `nightcss/scss` через `@use`/`@forward`.
+5. Уберите `!important`; ваш CSS вне слоёв теперь побеждает по умолчанию.

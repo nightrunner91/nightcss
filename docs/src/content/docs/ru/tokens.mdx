@@ -1,0 +1,119 @@
+---
+title: Дизайн-токены
+description: Custom properties --nc-* для цвета, типографики, отступов, радиусов, теней, движения, z-index и брейкпоинтов.
+---
+
+NightCSS выставляет всю дизайн-систему как custom properties `--nc-*` на `:root`.
+Переопределите любое из них, чтобы перенастроить фундамент в рантайме — без
+пересборки и без конфига.
+
+Цветовые токены используют `light-dark()`, поэтому одно значение выражает и
+светлую, и тёмную палитру, а тема по умолчанию следует за `color-scheme`
+операционной системы.
+
+## Цвет
+
+Только семантические цвета — никакой матрицы в духе `blue-500`. Токен `ring` по
+умолчанию ссылается на акцент.
+
+<div class="swatches" aria-hidden="true">
+  <div class="swatch"><span style="background: var(--nc-accent)"></span>accent</div>
+  <div class="swatch"><span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border)"></span>surface-raised</div>
+  <div class="swatch"><span style="background: var(--nc-text)"></span>text</div>
+  <div class="swatch"><span style="background: var(--nc-text-muted)"></span>text-muted</div>
+  <div class="swatch"><span style="background: var(--nc-border)"></span>border</div>
+</div>
+
+| Токен | Назначение |
+|---|---|
+| `--nc-accent` | Брендовый и интерактивный цвет |
+| `--nc-accent-contrast` | Цвет текста/иконок на акценте |
+| `--nc-surface` | Фон страницы |
+| `--nc-surface-raised` | Приподнятые поверхности (карточки, код, pre) |
+| `--nc-text` | Основной текст |
+| `--nc-text-muted` | Второстепенный текст |
+| `--nc-border` | Границы и разделители |
+| `--nc-ring` | Кольцо фокуса (по умолчанию `--nc-accent`) |
+
+## Типографика
+
+Типографический масштаб флюидный: каждый шаг — это `clamp()`, который плавно
+растёт вместе с вьюпортом, а не прыгает на брейкпоинтах.
+
+| Токен | Значение |
+|---|---|
+| `--nc-font-sans` | `system-ui`, `-apple-system`, `"Segoe UI"`, `Roboto`, … |
+| `--nc-font-mono` | `ui-monospace`, `SFMono-Regular`, `"SF Mono"`, `Menlo`, … |
+| `--nc-text-xs` … `--nc-text-4xl` | Флюидный масштаб на `clamp()` |
+| `--nc-leading-none` … `--nc-leading-loose` | Межстрочные интервалы `1` … `2` |
+| `--nc-tracking-tighter` … `--nc-tracking-widest` | Трекинг `-0.05em` … `0.1em` |
+| `--nc-weight-normal` … `--nc-weight-bold` | Насыщенность `400`, `500`, `600`, `700` |
+
+## Отступы
+
+Шкала с шагом 4px, от `0` до `24`.
+
+| Токен | Значение |
+|---|---|
+| `--nc-space-1` | `0.25rem` |
+| `--nc-space-4` | `1rem` |
+| `--nc-space-8` | `2rem` |
+| `--nc-space-12` | `3rem` |
+| `--nc-space-24` | `6rem` |
+
+## Радиус
+
+| Токен | Значение |
+|---|---|
+| `--nc-radius-none` | `0` |
+| `--nc-radius-sm` | `0.25rem` |
+| `--nc-radius-md` | `0.5rem` |
+| `--nc-radius-lg` | `1rem` |
+| `--nc-radius-xl` | `1.5rem` |
+| `--nc-radius-full` | `9999px` |
+
+## Тени
+
+| Токен | Значение |
+|---|---|
+| `--nc-shadow-xs` | `0 1px 2px rgb(0 0 0 / 0.05)` |
+| `--nc-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06)` |
+| `--nc-shadow-md` | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)` |
+| `--nc-shadow-lg` | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)` |
+
+## Движение
+
+Длительности схлопываются почти до нуля при `prefers-reduced-motion: reduce`,
+поэтому всё, что построено на этих токенах, автоматически уважает предпочтения
+пользователя.
+
+| Токен | Значение |
+|---|---|
+| `--nc-duration-fast` / `--nc-duration-base` / `--nc-duration-slow` | `150ms` / `250ms` / `400ms` |
+| `--nc-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` |
+| `--nc-ease-emphasized` | `cubic-bezier(0, 0, 0.2, 1)` |
+
+## Z-index
+
+| Токен | Значение |
+|---|---|
+| `--nc-z-base` | `0` |
+| `--nc-z-dropdown` | `1000` |
+| `--nc-z-sticky` | `1020` |
+| `--nc-z-overlay` | `1040` |
+| `--nc-z-modal` | `1060` |
+| `--nc-z-toast` | `1080` |
+
+## Брейкпоинты
+
+Media queries не умеют читать custom properties, поэтому эти справочные токены
+существуют для инструментов и документации и служат единым источником истины
+для layout-примитивов и Sass-миксинов брейкпоинтов.
+
+| Токен | Значение |
+|---|---|
+| `--nc-breakpoint-sm` | `640px` |
+| `--nc-breakpoint-md` | `768px` |
+| `--nc-breakpoint-lg` | `1024px` |
+| `--nc-breakpoint-xl` | `1280px` |
+| `--nc-breakpoint-2xl` | `1536px` |

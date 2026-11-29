@@ -4,6 +4,29 @@
 @import '../../../dist/nightcss.css';
 
 :root {
-  --nc-accent: oklch(45% 0.2 280);
+  --nc-accent: oklch(45% 0.15 185);
   --nc-radius-md: 0.75rem;
+}
+
+/* Docs-only helpers for live examples (tokens page color swatches). */
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nc-space-3);
+  margin-block: var(--nc-space-4);
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nc-space-2);
+  font-family: var(--nc-font-mono);
+  font-size: var(--nc-text-sm);
+}
+
+.swatch span {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--nc-radius-md);
+  display: inline-block;
 }

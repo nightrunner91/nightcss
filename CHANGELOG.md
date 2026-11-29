@@ -18,3 +18,9 @@ All notable changes to this project will be documented in this file.
 - `dist/layout.css` and `dist/utilities.css` module bundles with `nightcss/layout` and `nightcss/utilities` exports.
 - Stylelint configuration and `npm run lint` script.
 - Optional Sass subpackage (`nightcss/scss`): token maps, `var(--nc-*)` accessor functions, `color-mix(in oklch)` color helpers, and breakpoint/typography/sizing mixins — all on the modern module system (`@use`/`@forward`, `sass:map`, no `!important`, no `@import`).
+- Bilingual (EN + RU) Starlight documentation site, dogfooding NightCSS for its own theme.
+- Custom landing page with a live Theme Lab (accent, radius, density, contrast sliders driving `--nc-*` tokens at runtime), install tabs, module size numbers, and a feature comparison table.
+- Native-pattern guides for `<dialog>`, `popover`, `<details>`, `<select>`, `:has()`, and `field-sizing`.
+- Migration guide from NightVue/NightPack.
+- Docs quality gate (`tests/docs.mjs`): axe accessibility scans and Playwright screenshots.
+- GitHub Pages deployment workflow (`docs.yml`).

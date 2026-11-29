@@ -1,0 +1,779 @@
+/* NightCSS landing page.
+   Built on NightCSS itself: every colour, radius, shadow and space below reads
+   a `--nc-*` token, so the Theme Lab re-themes the whole page at runtime —
+   no rebuild. The accent default here matches the mark (oklch teal). */
+
+@import '../../../dist/nightcss.css';
+
+:root {
+  --nc-accent: oklch(79% 0.12 180);
+  --nc-accent-contrast: oklch(16% 0.03 180);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Skip link — revealed on focus. */
+.sr-only:focus-visible {
+  position: fixed;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  inline-size: auto;
+  block-size: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  clip-path: none;
+  white-space: nowrap;
+  z-index: var(--nc-z-toast);
+  background: var(--nc-accent);
+  color: var(--nc-accent-contrast);
+  border-radius: var(--nc-radius-sm);
+}
+
+body {
+  background: var(--nc-surface);
+}
+
+/* --- Layout -------------------------------------------------------------- */
+
+.landing {
+  overflow-x: clip;
+}
+
+.wrap {
+  inline-size: min(100% - 2 * var(--nc-space-6), 76rem);
+  margin-inline: auto;
+}
+
+section {
+  padding-block: var(--nc-space-20);
+}
+
+/* --- Nav ----------------------------------------------------------------- */
+
+.landing-nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--nc-z-sticky);
+  backdrop-filter: blur(12px);
+  background: color-mix(in oklch, var(--nc-surface) 82%, transparent);
+  border-block-end: 1px solid var(--nc-border);
+}
+
+.landing-nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nc-space-4);
+  min-block-size: 4rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nc-space-2);
+  font-weight: var(--nc-weight-semibold);
+  color: var(--nc-text);
+  text-decoration: none;
+}
+
+.brand svg {
+  block-size: 1.5rem;
+  inline-size: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--nc-space-1);
+}
+
+.nav-links a:not(.btn) {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--nc-radius-md);
+  color: var(--nc-text-muted);
+  text-decoration: none;
+  transition: color var(--nc-duration-fast) var(--nc-ease-standard),
+    background-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.nav-links a:not(.btn):hover {
+  color: var(--nc-text);
+  background: var(--nc-surface-raised);
+}
+
+.nav-links a[aria-current='page'] {
+  color: var(--nc-text);
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  padding-block-start: clamp(var(--nc-space-16), 10vw, var(--nc-space-24));
+  padding-block-end: var(--nc-space-20);
+  border-block-end: 1px solid var(--nc-border);
+  background:
+    radial-gradient(60rem 30rem at 15% -10%, color-mix(in oklch, var(--nc-accent) 14%, transparent), transparent 70%),
+    var(--nc-surface);
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--nc-space-16);
+  align-items: center;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nc-space-6);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nc-space-2);
+  font-size: var(--nc-text-sm);
+  font-weight: var(--nc-weight-medium);
+  letter-spacing: var(--nc-tracking-wide);
+  text-transform: uppercase;
+  color: var(--nc-accent);
+}
+
+.eyebrow::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--nc-radius-full);
+  background: var(--nc-accent);
+}
+
+.hero h1 {
+  font-size: var(--nc-text-4xl);
+  line-height: var(--nc-leading-tight);
+  letter-spacing: var(--nc-tracking-tight);
+  text-wrap: balance;
+}
+
+.hero h1 .grad {
+  background: linear-gradient(
+    90deg,
+    var(--nc-accent),
+    color-mix(in oklch, var(--nc-accent) 55%, var(--nc-text))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lede {
+  font-size: var(--nc-text-xl);
+  line-height: var(--nc-leading-relaxed);
+  color: var(--nc-text-muted);
+  max-inline-size: 34ch;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nc-space-3);
+}
+
+.fact {
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fact strong {
+  color: var(--nc-text);
+  font-weight: var(--nc-weight-semibold);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nc-space-2);
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--nc-radius-md);
+  font-weight: var(--nc-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--nc-duration-fast) var(--nc-ease-standard),
+    box-shadow var(--nc-duration-fast) var(--nc-ease-standard),
+    background-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--nc-accent);
+  color: var(--nc-accent-contrast);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--nc-shadow-md);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: var(--nc-surface-raised);
+  border-color: var(--nc-border);
+  color: var(--nc-text);
+}
+
+.btn-ghost:hover {
+  border-color: var(--nc-accent);
+  transform: translateY(-1px);
+}
+
+/* Hero app frame — a real NightCSS-styled interface, not an abstraction. */
+.app-frame {
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+  background: var(--nc-surface-raised);
+  box-shadow: var(--nc-shadow-lg);
+  overflow: hidden;
+}
+
+.app-frame .titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--nc-space-1);
+  padding: 0.7rem 1rem;
+  border-block-end: 1px solid var(--nc-border);
+}
+
+.dot {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border-radius: var(--nc-radius-full);
+  background: var(--nc-border);
+}
+
+.dot:nth-child(1) { background: oklch(72% 0.17 25); }
+.dot:nth-child(2) { background: oklch(80% 0.14 90); }
+.dot:nth-child(3) { background: var(--nc-accent); }
+
+.app-body {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0;
+}
+
+.app-body aside {
+  padding: var(--nc-space-4);
+  border-inline-end: 1px solid var(--nc-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-1);
+}
+
+.app-body aside span {
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--nc-radius-sm);
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+}
+
+.app-body aside span.on {
+  background: color-mix(in oklch, var(--nc-accent) 16%, transparent);
+  color: var(--nc-accent);
+  font-weight: var(--nc-weight-medium);
+}
+
+.app-body main {
+  padding: var(--nc-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-4);
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nc-space-3);
+  padding: var(--nc-space-3) var(--nc-space-4);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.stat b {
+  font-size: var(--nc-text-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat span {
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nc-space-1);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--nc-radius-full);
+  background: color-mix(in oklch, var(--nc-accent) 14%, transparent);
+  color: var(--nc-accent);
+  font-size: var(--nc-text-xs);
+  font-weight: var(--nc-weight-medium);
+}
+
+/* --- Section headers ------------------------------------------------------ */
+
+.section-head {
+  max-inline-size: 60ch;
+  margin-block-end: var(--nc-space-12);
+}
+
+.section-head h2 {
+  font-size: var(--nc-text-3xl);
+  letter-spacing: var(--nc-tracking-tight);
+}
+
+.section-head p {
+  margin-block-start: var(--nc-space-3);
+  color: var(--nc-text-muted);
+  font-size: var(--nc-text-lg);
+}
+
+/* --- Install tabs --------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: var(--nc-space-2);
+  margin-block-end: var(--nc-space-4);
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-full);
+  background: transparent;
+  color: var(--nc-text-muted);
+  cursor: pointer;
+  font: inherit;
+  transition: color var(--nc-duration-fast) var(--nc-ease-standard),
+    border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--nc-accent);
+  border-color: var(--nc-accent);
+  font-weight: var(--nc-weight-medium);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nc-space-3);
+  padding: var(--nc-space-4) var(--nc-space-5);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface-raised);
+  overflow-x: auto;
+}
+
+.code pre {
+  padding: 0;
+  background: transparent;
+  font-size: var(--nc-text-sm);
+  white-space: pre-wrap;
+}
+
+.copy-btn {
+  flex: none;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-sm);
+  background: transparent;
+  color: var(--nc-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--nc-text-sm);
+  transition: color var(--nc-duration-fast) var(--nc-ease-standard),
+    border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.copy-btn:hover {
+  color: var(--nc-text);
+  border-color: var(--nc-accent);
+}
+
+/* --- Theme lab ------------------------------------------------------------ */
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--nc-space-16);
+  align-items: center;
+}
+
+.lab-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-8);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 7rem 1fr 3rem;
+  gap: var(--nc-space-4);
+  align-items: center;
+}
+
+.field label {
+  font-weight: var(--nc-weight-medium);
+}
+
+.field output {
+  font-variant-numeric: tabular-nums;
+  color: var(--nc-text-muted);
+  font-size: var(--nc-text-sm);
+  text-align: end;
+}
+
+input[type='range'] {
+  accent-color: var(--nc-accent);
+  inline-size: 100%;
+}
+
+/* The demo surface: the Theme Lab writes `--nc-*` here at runtime. */
+.lab-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-4);
+  padding: var(--nc-space-8);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+  background: var(--nc-surface-raised);
+  box-shadow: var(--nc-shadow-lg);
+}
+
+.lab-demo .card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-3);
+  padding: var(--nc-space-5);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface);
+}
+
+.lab-demo .card h3 {
+  font-size: var(--nc-text-xl);
+}
+
+.lab-demo .card p {
+  color: var(--nc-text-muted);
+  margin: 0;
+}
+
+.lab-demo .row {
+  display: flex;
+  align-items: center;
+  gap: var(--nc-space-3);
+}
+
+/* --- Size numbers --------------------------------------------------------- */
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nc-space-6);
+}
+
+.size-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-2);
+  padding: var(--nc-space-6);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+  background: var(--nc-surface-raised);
+}
+
+.size-card .num {
+  font-size: var(--nc-text-3xl);
+  font-weight: var(--nc-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--nc-tracking-tight);
+}
+
+.size-card .unit {
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+}
+
+.size-card .meta {
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- What's inside --------------------------------------------------------- */
+
+.modules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nc-space-5);
+}
+
+.module {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-2);
+  padding: var(--nc-space-5);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface-raised);
+  text-decoration: none;
+  color: var(--nc-text);
+  transition: transform var(--nc-duration-fast) var(--nc-ease-standard),
+    border-color var(--nc-duration-fast) var(--nc-ease-standard),
+    box-shadow var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.module:hover {
+  transform: translateY(-2px);
+  border-color: var(--nc-accent);
+  box-shadow: var(--nc-shadow-md);
+}
+
+.module .tag {
+  font-size: var(--nc-text-xs);
+  font-weight: var(--nc-weight-medium);
+  letter-spacing: var(--nc-tracking-wide);
+  text-transform: uppercase;
+  color: var(--nc-accent);
+}
+
+.module h3 {
+  font-size: var(--nc-text-lg);
+}
+
+.module p {
+  color: var(--nc-text-muted);
+  font-size: var(--nc-text-sm);
+  margin: 0;
+}
+
+/* --- Comparison ------------------------------------------------------------ */
+
+.compare {
+  overflow-x: auto;
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+}
+
+.compare table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--nc-text-sm);
+}
+
+.compare th,
+.compare td {
+  padding: 0.9rem 1rem;
+  text-align: start;
+  border-block-end: 1px solid var(--nc-border);
+}
+
+.compare thead th {
+  font-weight: var(--nc-weight-semibold);
+  background: var(--nc-surface-raised);
+}
+
+.compare tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.compare th.nightcss,
+.compare td.nightcss {
+  background: color-mix(in oklch, var(--nc-accent) 8%, transparent);
+}
+
+.check {
+  color: var(--nc-accent);
+  font-weight: var(--nc-weight-semibold);
+}
+
+.cross {
+  color: var(--nc-text-muted);
+}
+
+/* --- Native patterns -------------------------------------------------------- */
+
+.patterns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--nc-space-5);
+}
+
+.pattern {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nc-space-2);
+  padding: var(--nc-space-5);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface-raised);
+}
+
+.pattern code {
+  align-self: flex-start;
+  font-size: var(--nc-text-xs);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--nc-radius-sm);
+}
+
+.pattern p {
+  color: var(--nc-text-muted);
+  font-size: var(--nc-text-sm);
+  margin: 0;
+}
+
+/* --- Footer ---------------------------------------------------------------- */
+
+.landing-footer {
+  border-block-start: 1px solid var(--nc-border);
+  padding-block: var(--nc-space-12);
+}
+
+.landing-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nc-space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.landing-footer .lineage {
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+}
+
+.landing-footer .meta {
+  display: flex;
+  gap: var(--nc-space-4);
+  font-size: var(--nc-text-sm);
+  color: var(--nc-text-muted);
+}
+
+.landing-footer a {
+  color: var(--nc-text-muted);
+  text-decoration: none;
+}
+
+.landing-footer a:hover {
+  color: var(--nc-text);
+}
+
+/* --- Hero entrance ---------------------------------------------------------- */
+
+[data-enter] {
+  animation: rise var(--nc-duration-slow) var(--nc-ease-emphasized) both;
+}
+
+[data-enter='2'] {
+  animation-delay: 80ms;
+}
+
+[data-enter='3'] {
+  animation-delay: 160ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] {
+    animation: none;
+  }
+}
+
+/* --- Responsive ------------------------------------------------------------- */
+
+@media (max-width: 64rem) {
+  .hero .wrap,
+  .lab {
+    grid-template-columns: 1fr;
+    gap: var(--nc-space-12);
+  }
+
+  .app-body {
+    grid-template-columns: 1fr;
+  }
+
+  .app-body aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--nc-border);
+  }
+
+  .sizes,
+  .modules,
+  .patterns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  section {
+    padding-block: var(--nc-space-14);
+  }
+
+  .sizes,
+  .modules,
+  .patterns {
+    grid-template-columns: 1fr;
+  }
+
+  .field {
+    grid-template-columns: 1fr;
+    gap: var(--nc-space-2);
+  }
+
+  .field output {
+    text-align: start;
+  }
+
+  .nav-links a:not(.cta) {
+    display: none;
+  }
+}

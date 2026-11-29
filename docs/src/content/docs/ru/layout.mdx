@@ -1,0 +1,153 @@
+---
+title: Layout-примитивы
+description: container, grid, stack, cluster, sidebar, switcher, cover и frame.
+---
+
+NightCSS предоставляет layout-примитивы на нативном CSS Grid и flex. Большинство
+используют `gap`, `flex-wrap` и `min()`/`clamp()`, поэтому адаптируются без media
+queries.
+
+## container
+
+Центрированная обёртка с ограничением ширины и адаптивными отступами. Паттерн
+`min()` означает отсутствие media queries.
+
+```html
+<div class="container">…</div>
+```
+
+<div class="container" style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-4)">
+  <p style="margin: 0">Этот текст находится внутри центрированного контейнера с ограничением ширины.</p>
+</div>
+
+## grid
+
+Нативный CSS Grid с `grid-cols-*` (равные колонки, 1–24) и `col-span-*`.
+
+```html
+<div class="grid grid-cols-3 gap-4">
+  <div>Один</div>
+  <div>Два</div>
+  <div class="col-span-2">Занимает две</div>
+</div>
+```
+
+<div class="grid grid-cols-3 gap-2" aria-hidden="true">
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">Один</div>
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">Два</div>
+  <div style="background: var(--nc-accent); color: var(--nc-accent-contrast); padding: var(--nc-space-2)" class="col-span-2">col-span-2</div>
+</div>
+
+## stack
+
+Вертикальный поток с одинаковым промежутком между каждым потомком.
+
+```html
+<div class="stack">
+  <div>Один</div>
+  <div>Два</div>
+  <div>Три</div>
+</div>
+```
+
+<div class="stack" aria-hidden="true">
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">Один</div>
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-2)">Два</div>
+</div>
+
+Промежуток по умолчанию — `--nc-space-4`, переопределяется для каждого экземпляра:
+
+```html
+<div class="stack" style="--stack-gap: 2rem">…</div>
+```
+
+## cluster
+
+Переносящаяся группа элементов с одинаковым промежутком. Элементы текут в
+строку и переносятся, когда не хватает места — идеально для тегов, тулбаров и
+групп кнопок.
+
+```html
+<div class="cluster">
+  <span>alpha</span>
+  <span>beta</span>
+  <span>gamma</span>
+</div>
+```
+
+<div class="cluster" aria-hidden="true">
+  <span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: 0.25rem 0.6rem; border-radius: var(--nc-radius-full)">alpha</span>
+  <span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: 0.25rem 0.6rem; border-radius: var(--nc-radius-full)">beta</span>
+  <span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: 0.25rem 0.6rem; border-radius: var(--nc-radius-full)">gamma</span>
+</div>
+
+## sidebar
+
+Двухколоночное разделение, которое схлопывается в одну колонку, когда места не
+хватает. Первый потомок — сайдбар, последний — контент, который растёт и
+заполняет остаток.
+
+```html
+<div class="sidebar">
+  <aside>Сайдбар</aside>
+  <main>Контент, который растёт</main>
+</div>
+```
+
+<div class="sidebar" aria-hidden="true">
+  <aside style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Сайдбар</aside>
+  <main style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Контент</main>
+</div>
+
+Ширина сайдбара и промежуток переопределяются:
+
+```html
+<div class="sidebar" style="--sidebar-width: 20rem; --sidebar-gap: 2rem">…</div>
+```
+
+## switcher
+
+Раскладывает потомков в строку, когда есть место, и складывает в столбец, когда
+контейнер уже порога — без media query, просто `flex-basis` calc, который меняет
+знак около порога.
+
+```html
+<div class="switcher">
+  <div>Слева</div>
+  <div>Справа</div>
+</div>
+```
+
+<div class="switcher" aria-hidden="true">
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Слева</div>
+  <div style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border); padding: var(--nc-space-3)">Справа</div>
+</div>
+
+```html
+<div class="switcher" style="--switcher-threshold: 30rem">…</div>
+```
+
+## cover
+
+Полновысотный стек, который прижимает первого потомка к верху, последнего — к
+низу, а всё между ними центрирует. Один потомок центрируется сам по себе.
+
+```html
+<div class="cover">
+  <header>Верх</header>
+  <p>По центру</p>
+  <footer>Низ</footer>
+</div>
+```
+
+## frame
+
+Обрезает медиа (или любого потомка) под фиксированное соотношение сторон.
+
+```html
+<div class="frame" style="--frame-ratio: 16 / 9">
+  <img src="…" alt="…" />
+</div>
+```
+
+Соотношение по умолчанию — `16 / 9`, переопределяется через `--frame-ratio`.

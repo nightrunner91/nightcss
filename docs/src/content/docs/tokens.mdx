@@ -1,9 +1,116 @@
 ---
 title: Design Tokens
-description: The --nc-* custom properties for color, type, space, radius, shadow, motion, and z-index.
+description: The --nc-* custom properties for color, type, space, radius, shadow, motion, z-index, and breakpoints.
 ---
 
-NightCSS exposes its design system as `--nc-*` custom properties, overridable in
-the runtime.
+NightCSS exposes its entire design system as `--nc-*` custom properties on `:root`.
+Override any of them to re-theme the foundation at runtime — no rebuild, no config.
 
-_TODO: document each token group with live examples._
+The color tokens use `light-dark()`, so a single value expresses both the light and
+dark palette, and the theme follows the operating system's `color-scheme` by default.
+
+## Color
+
+Semantic colors only — there is no `blue-500`-style matrix. The `ring` token aliases
+the accent by default.
+
+<div class="swatches" aria-hidden="true">
+  <div class="swatch"><span style="background: var(--nc-accent)"></span>accent</div>
+  <div class="swatch"><span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border)"></span>surface-raised</div>
+  <div class="swatch"><span style="background: var(--nc-text)"></span>text</div>
+  <div class="swatch"><span style="background: var(--nc-text-muted)"></span>text-muted</div>
+  <div class="swatch"><span style="background: var(--nc-border)"></span>border</div>
+</div>
+
+| Token | Purpose |
+|---|---|
+| `--nc-accent` | Brand and interactive color |
+| `--nc-accent-contrast` | Text/icon color on the accent |
+| `--nc-surface` | Page background |
+| `--nc-surface-raised` | Raised surfaces (cards, code, pre) |
+| `--nc-text` | Primary text |
+| `--nc-text-muted` | Secondary text |
+| `--nc-border` | Borders and dividers |
+| `--nc-ring` | Focus ring (defaults to `--nc-accent`) |
+
+## Typography
+
+The type scale is fluid: every step is a `clamp()` that grows smoothly with the
+viewport instead of jumping at breakpoints.
+
+| Token | Value |
+|---|---|
+| `--nc-font-sans` | `system-ui`, `-apple-system`, `"Segoe UI"`, `Roboto`, … |
+| `--nc-font-mono` | `ui-monospace`, `SFMono-Regular`, `"SF Mono"`, `Menlo`, … |
+| `--nc-text-xs` … `--nc-text-4xl` | Fluid `clamp()` type scale |
+| `--nc-leading-none` … `--nc-leading-loose` | Line heights `1` … `2` |
+| `--nc-tracking-tighter` … `--nc-tracking-widest` | Letter spacing `-0.05em` … `0.1em` |
+| `--nc-weight-normal` … `--nc-weight-bold` | Font weights `400`, `500`, `600`, `700` |
+
+## Space
+
+A 4px step scale, `0` through `24`.
+
+| Token | Value |
+|---|---|
+| `--nc-space-1` | `0.25rem` |
+| `--nc-space-4` | `1rem` |
+| `--nc-space-8` | `2rem` |
+| `--nc-space-12` | `3rem` |
+| `--nc-space-24` | `6rem` |
+
+## Radius
+
+| Token | Value |
+|---|---|
+| `--nc-radius-none` | `0` |
+| `--nc-radius-sm` | `0.25rem` |
+| `--nc-radius-md` | `0.5rem` |
+| `--nc-radius-lg` | `1rem` |
+| `--nc-radius-xl` | `1.5rem` |
+| `--nc-radius-full` | `9999px` |
+
+## Shadow
+
+| Token | Value |
+|---|---|
+| `--nc-shadow-xs` | `0 1px 2px rgb(0 0 0 / 0.05)` |
+| `--nc-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06)` |
+| `--nc-shadow-md` | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)` |
+| `--nc-shadow-lg` | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)` |
+
+## Motion
+
+Durations collapse to near-zero under `prefers-reduced-motion: reduce`, so anything
+built on these tokens respects the user's preference automatically.
+
+| Token | Value |
+|---|---|
+| `--nc-duration-fast` / `--nc-duration-base` / `--nc-duration-slow` | `150ms` / `250ms` / `400ms` |
+| `--nc-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` |
+| `--nc-ease-emphasized` | `cubic-bezier(0, 0, 0.2, 1)` |
+
+## Z-index
+
+| Token | Value |
+|---|---|
+| `--nc-z-base` | `0` |
+| `--nc-z-dropdown` | `1000` |
+| `--nc-z-sticky` | `1020` |
+| `--nc-z-overlay` | `1040` |
+| `--nc-z-modal` | `1060` |
+| `--nc-z-toast` | `1080` |
+
+## Breakpoints
+
+Media queries cannot read custom properties, so these reference tokens exist for
+tooling and documentation, and as the single source of truth for the layout
+primitives and Sass breakpoint mixins.
+
+| Token | Value |
+|---|---|
+| `--nc-breakpoint-sm` | `640px` |
+| `--nc-breakpoint-md` | `768px` |
+| `--nc-breakpoint-lg` | `1024px` |
+| `--nc-breakpoint-xl` | `1280px` |
+| `--nc-breakpoint-2xl` | `1536px` |

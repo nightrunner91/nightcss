@@ -1,9 +1,79 @@
 ---
 title: Reset & Base
-description: Modern reset and base element styles.
+description: Modern reset and base element styles at zero specificity.
 ---
 
-NightCSS ships a modern reset (Andy Bell school) plus base styles for headings,
-forms, and media.
+NightCSS ships a modern, minimal reset (Andy Bell school) followed by base styles
+for headings, forms, and media. Both live inside `@layer`, and every selector uses
+`:where()`, so the entire layer carries zero specificity. Your own unlayered CSS
+always wins — no `!important`, no specificity wars.
 
-_TODO: document the reset and base elements._
+## The reset
+
+The reset normalizes the things every page needs:
+
+- `box-sizing: border-box` on everything.
+- Zero margins, `100dvh` minimum body height, `line-height: 1.5`.
+- Block, full-width media (`img`, `picture`, `video`, `canvas`, `svg`).
+- Form controls inherit the font.
+- `overflow-wrap: break-word` on headings and paragraphs.
+- `list-style: none` for lists with `role="list"`.
+
+## Base elements
+
+On top of the reset, base styles give sensible defaults.
+
+### Typography
+
+Headings use the fluid type scale, `text-wrap: balance`, and a semibold weight.
+Body text uses the system font stack and `text-wrap: pretty`.
+
+```html
+<h1>Heading one</h1>
+<h2>Heading two</h2>
+<p>Body copy. NightCSS sets the font, size, line height, and color for you.</p>
+```
+
+### Links
+
+Links use the accent color with a thin underline that thickens on hover:
+
+```html
+<p><a href="#">A link</a> in a paragraph.</p>
+```
+
+### Code
+
+Inline code and code blocks use the monospace stack and a raised surface:
+
+```html
+<p>Inline <code>code</code> is styled. Blocks get padding and a background.</p>
+<pre><code>const x = 1;</code></pre>
+```
+
+### Forms
+
+Text inputs, selects, and textareas get padding, a border, and the surface
+background. Textareas use `field-sizing: content`, so they grow with their content
+instead of showing a scrollbar.
+
+```html
+<label for="name">Name</label>
+<input id="name" type="text" placeholder="Ada Lovelace" />
+
+<label for="note">Note</label>
+<textarea id="note" rows="2" placeholder="Grows as you type…"></textarea>
+
+<button type="button">Button</button>
+```
+
+### Media
+
+Figures have no default margin, figcaptions are muted and small, and embedded
+`video`, `audio`, and `iframe` have no border.
+
+### Selection and focus
+
+`::selection` uses the accent, and `:focus-visible` draws a ring using `--nc-ring`.
+`accent-color` is set on form controls, so checkboxes, radios, and ranges follow
+the accent token.
