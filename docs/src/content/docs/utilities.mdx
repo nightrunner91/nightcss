@@ -1,0 +1,17 @@
+---
+title: Utilities
+description: Tailwind-compatible utility classes, semantic colors, and the token escape hatch.
+---
+
+NightCSS ships utility classes with Tailwind-compatible muscle memory: spacing,
+sizing, flexbox, typography, semantic color, border, shadow, position, overflow,
+interaction, and a11y.
+
+Every scale utility reads a short custom property with a token fallback, so
+arbitrary values work without a build:
+
+```html
+<div class="p-4" style="--p: 37px">…</div>
+```
+
+_TODO: document each utility group._

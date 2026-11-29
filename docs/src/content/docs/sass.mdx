@@ -1,0 +1,19 @@
+---
+title: Sass Subpackage
+description: Token maps, functions, and mixins on the modern module system.
+---
+
+The optional `nightcss/scss` subpackage ships token maps, `var(--nc-*)` accessor
+functions, `color-mix(in oklch)` helpers, and mixins — on `@use`/`@forward`.
+
+```scss
+@use "nightcss/scss" as nc;
+
+.card {
+  padding: nc.nc-space(4);
+  border-radius: nc.nc-radius("md");
+  background: nc.nc-tint(nc.nc-color("accent"), 92%);
+}
+```
+
+_TODO: document the full function and mixin API._

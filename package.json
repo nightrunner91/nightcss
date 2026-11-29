@@ -40,6 +40,9 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "docs:dev": "npm run build && astro dev --root docs",
+    "docs:build": "npm run build && astro build --root docs",
+    "docs:preview": "astro preview --root docs",
     "prepublishOnly": "npm run build && npm test",
     "lint": "stylelint \"src/**/*.css\"",
     "test": "node tests/size.mjs && node tests/layer-order.mjs && node tests/scss.mjs",
@@ -59,6 +62,8 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.13",
     "lightningcss": "^1.29.0",
     "sass": "^1.108.2",
     "stylelint": "^18.1.0",

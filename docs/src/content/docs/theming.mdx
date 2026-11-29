@@ -1,0 +1,15 @@
+---
+title: Theming
+description: Light/dark via light-dark() and runtime --nc-* overrides.
+---
+
+The theme follows the OS `color-scheme` through `light-dark()`. Force a theme with
+`data-theme`, or re-theme any token on `:root`.
+
+```css
+:root {
+  --nc-accent: oklch(45% 0.2 280);
+}
+```
+
+_TODO: document light-dark, data-theme overrides, and the escape hatch._

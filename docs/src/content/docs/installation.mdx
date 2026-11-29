@@ -1,0 +1,39 @@
+---
+title: Installation
+description: CDN, npm, and Sass subpackage install options.
+---
+
+Three ways to install NightCSS.
+
+## CDN
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">
+```
+
+## npm
+
+```bash
+npm install nightcss@alpha
+```
+
+```css
+@import "nightcss";
+```
+
+Individual modules are exported too:
+
+```css
+@import "nightcss/reset";
+@import "nightcss/tokens";
+@import "nightcss/layout";
+@import "nightcss/utilities";
+```
+
+## Sass
+
+```scss
+@use "nightcss/scss" as nc;
+```
+
+_TODO: expand with Vite/Next.js examples._

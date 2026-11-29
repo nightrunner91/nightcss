@@ -1,0 +1,21 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # docs:build runs the CSS build first (dogfooding), then the Astro build.
+      - run: npm run docs:build
+      # TODO (stage 4): axe accessibility checks and Playwright visual snapshots
+      # against the built docs site.

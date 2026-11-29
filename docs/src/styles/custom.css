@@ -1,0 +1,9 @@
+/* NightCSS dogfooding: the docs site is styled with NightCSS itself.
+   We import the built bundle (produced by `npm run build`) and then re-theme
+   it in the runtime through `--nc-*` tokens — no rebuild required. */
+@import '../../../dist/nightcss.css';
+
+:root {
+  --nc-accent: oklch(45% 0.2 280);
+  --nc-radius-md: 0.75rem;
+}
