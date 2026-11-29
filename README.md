@@ -1,7 +1,7 @@
 # <p align="center">NightCSS</p>
 
 <p align="center">
-  <strong>A zero-build CSS foundation with layers, design tokens, a reset, utilities, and layout primitives — no config, no JavaScript, no build step.</strong>
+  <strong>A drop-in CSS file that gives any project a ready-made design system — colors, typography, spacing, and dark mode — with no build step and no JavaScript.</strong>
 </p>
 
 <p align="center">
@@ -36,11 +36,9 @@
 
 ## Project Overview
 
-NightCSS is a zero-build CSS foundation: cascading layers, design tokens, a modern reset, base styles, and — in the next releases — utilities and layout primitives. It ships as plain CSS with no configuration file, no JavaScript, and no build step. Link one file and style with `--nc-*` variables and classes.
+NightCSS is a drop-in CSS foundation. Link one stylesheet and your page gets a modern reset, sensible defaults for headings, forms, and media, and a complete set of `--nc-*` design tokens for color, typography, spacing, and dark mode. It is plain CSS built on `@layer` and custom properties: you theme it by overriding variables, and your own unlayered styles always win.
 
-NightCSS is a reimagining and evolution of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and NightPack projects, rebuilt for modern web development. The old SCSS core — `@import`, `map-get`, `!important` everywhere, a Bootstrap-style grid — is replaced with native `@layer`, `oklch()` and `color-mix()`, container queries, and runtime theming.
-
-The project deliberately does not compete on the number of utility classes. Its position is the combination Tailwind and Open Props do not offer together: zero build step, predictable layers, semantic tokens, and layout primitives, all without JavaScript.
+It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript. NightCSS is a reimagining of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and NightPack projects for modern web development.
 
 > [!NOTE]
 > NightCSS is pre-release (`0.1.0`). The current version ships tokens, the reset, base styles, and theming. Utilities and layout primitives are under active development.
