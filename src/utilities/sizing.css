@@ -1,0 +1,88 @@
+/* Sizing utilities: width, height, and min/max dimensions.
+   Numeric values follow the spacing scale (4px steps); each reads a
+   short custom property (--w, --h, --min-w, --max-w, --min-h). */
+
+@layer nightcss.utilities {
+  .w-0 { inline-size: var(--w, var(--nc-space-0)); }
+  .w-1 { inline-size: var(--w, var(--nc-space-1)); }
+  .w-2 { inline-size: var(--w, var(--nc-space-2)); }
+  .w-3 { inline-size: var(--w, var(--nc-space-3)); }
+  .w-4 { inline-size: var(--w, var(--nc-space-4)); }
+  .w-5 { inline-size: var(--w, var(--nc-space-5)); }
+  .w-6 { inline-size: var(--w, var(--nc-space-6)); }
+  .w-7 { inline-size: var(--w, var(--nc-space-7)); }
+  .w-8 { inline-size: var(--w, var(--nc-space-8)); }
+  .w-9 { inline-size: var(--w, var(--nc-space-9)); }
+  .w-10 { inline-size: var(--w, var(--nc-space-10)); }
+  .w-11 { inline-size: var(--w, var(--nc-space-11)); }
+  .w-12 { inline-size: var(--w, var(--nc-space-12)); }
+  .w-13 { inline-size: var(--w, var(--nc-space-13)); }
+  .w-14 { inline-size: var(--w, var(--nc-space-14)); }
+  .w-15 { inline-size: var(--w, var(--nc-space-15)); }
+  .w-16 { inline-size: var(--w, var(--nc-space-16)); }
+  .w-17 { inline-size: var(--w, var(--nc-space-17)); }
+  .w-18 { inline-size: var(--w, var(--nc-space-18)); }
+  .w-19 { inline-size: var(--w, var(--nc-space-19)); }
+  .w-20 { inline-size: var(--w, var(--nc-space-20)); }
+  .w-21 { inline-size: var(--w, var(--nc-space-21)); }
+  .w-22 { inline-size: var(--w, var(--nc-space-22)); }
+  .w-23 { inline-size: var(--w, var(--nc-space-23)); }
+  .w-24 { inline-size: var(--w, var(--nc-space-24)); }
+
+  .w-auto { inline-size: auto; }
+  .w-full { inline-size: 100%; }
+  .w-screen { inline-size: 100vw; }
+  .w-min { inline-size: min-content; }
+  .w-max { inline-size: max-content; }
+  .w-fit { inline-size: fit-content; }
+
+  .h-0 { block-size: var(--h, var(--nc-space-0)); }
+  .h-1 { block-size: var(--h, var(--nc-space-1)); }
+  .h-2 { block-size: var(--h, var(--nc-space-2)); }
+  .h-3 { block-size: var(--h, var(--nc-space-3)); }
+  .h-4 { block-size: var(--h, var(--nc-space-4)); }
+  .h-5 { block-size: var(--h, var(--nc-space-5)); }
+  .h-6 { block-size: var(--h, var(--nc-space-6)); }
+  .h-7 { block-size: var(--h, var(--nc-space-7)); }
+  .h-8 { block-size: var(--h, var(--nc-space-8)); }
+  .h-9 { block-size: var(--h, var(--nc-space-9)); }
+  .h-10 { block-size: var(--h, var(--nc-space-10)); }
+  .h-11 { block-size: var(--h, var(--nc-space-11)); }
+  .h-12 { block-size: var(--h, var(--nc-space-12)); }
+  .h-13 { block-size: var(--h, var(--nc-space-13)); }
+  .h-14 { block-size: var(--h, var(--nc-space-14)); }
+  .h-15 { block-size: var(--h, var(--nc-space-15)); }
+  .h-16 { block-size: var(--h, var(--nc-space-16)); }
+  .h-17 { block-size: var(--h, var(--nc-space-17)); }
+  .h-18 { block-size: var(--h, var(--nc-space-18)); }
+  .h-19 { block-size: var(--h, var(--nc-space-19)); }
+  .h-20 { block-size: var(--h, var(--nc-space-20)); }
+  .h-21 { block-size: var(--h, var(--nc-space-21)); }
+  .h-22 { block-size: var(--h, var(--nc-space-22)); }
+  .h-23 { block-size: var(--h, var(--nc-space-23)); }
+  .h-24 { block-size: var(--h, var(--nc-space-24)); }
+
+  .h-auto { block-size: auto; }
+  .h-full { block-size: 100%; }
+  .h-screen { block-size: 100dvh; }
+  .h-min { block-size: min-content; }
+  .h-max { block-size: max-content; }
+  .h-fit { block-size: fit-content; }
+
+  .min-w-0 { min-inline-size: 0; }
+  .min-w-full { min-inline-size: 100%; }
+  .min-w-min { min-inline-size: min-content; }
+  .min-w-max { min-inline-size: max-content; }
+  .min-w-fit { min-inline-size: fit-content; }
+
+  .max-w-none { max-inline-size: none; }
+  .max-w-full { max-inline-size: 100%; }
+  .max-w-min { max-inline-size: min-content; }
+  .max-w-max { max-inline-size: max-content; }
+  .max-w-fit { max-inline-size: fit-content; }
+  .max-w-prose { max-inline-size: 65ch; }
+
+  .min-h-0 { min-block-size: 0; }
+  .min-h-full { min-block-size: 100%; }
+  .min-h-screen { min-block-size: 100dvh; }
+}

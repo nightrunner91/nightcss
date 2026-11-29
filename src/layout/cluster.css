@@ -1,0 +1,12 @@
+/* Cluster — a wrapping group of items with a consistent gap.
+   Items flow inline and wrap onto new lines when they run out of room. */
+
+@layer nightcss.layout {
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cluster-gap, var(--nc-space-4));
+    align-items: center;
+    justify-content: flex-start;
+  }
+}

@@ -13,6 +13,8 @@ const entries = [
   { file: 'reset.css', out: 'reset.css' },
   { file: 'tokens.css', out: 'tokens.css' },
   { file: 'base.css', out: 'base.css' },
+  { file: 'layout.css', out: 'layout.css' },
+  { file: 'utilities.css', out: 'utilities.css' },
   { file: 'themes/light.css', out: 'themes/light.css' },
   { file: 'themes/dark.css', out: 'themes/dark.css' },
 ];

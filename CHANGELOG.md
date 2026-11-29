@@ -12,3 +12,8 @@ All notable changes to this project will be documented in this file.
 - Light/dark theming via `light-dark()` and `color-scheme`, with `[data-theme]` overrides.
 - Lightning CSS build producing `dist/nightcss.css` and module bundles.
 - Size and layer-order tests.
+- Utility classes: display, flexbox, spacing, sizing, typography, semantic color, border, shadow, position, overflow, interaction, and accessibility.
+- Token escape hatch (`--p`, `--m`, `--gap`, `--w`, `--h`, `--radius`, …) so arbitrary values work without a build.
+- Layout primitives: `container`, `grid`, `stack`, `cluster`, `sidebar`, `switcher`, `cover`, and `frame`.
+- `dist/layout.css` and `dist/utilities.css` module bundles with `nightcss/layout` and `nightcss/utilities` exports.
+- Stylelint configuration and `npm run lint` script.

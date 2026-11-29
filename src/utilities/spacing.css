@@ -1,0 +1,312 @@
+/* Spacing utilities: padding, margin, and vertical rhythm.
+   Every scale utility reads a short custom property (--p, --m, --space-y)
+   with a token fallback, so arbitrary values work without a build:
+   <div class="p-4" style="--p: 37px">. */
+
+@layer nightcss.utilities {
+  .p-0 { padding: var(--p, var(--nc-space-0)); }
+  .p-1 { padding: var(--p, var(--nc-space-1)); }
+  .p-2 { padding: var(--p, var(--nc-space-2)); }
+  .p-3 { padding: var(--p, var(--nc-space-3)); }
+  .p-4 { padding: var(--p, var(--nc-space-4)); }
+  .p-5 { padding: var(--p, var(--nc-space-5)); }
+  .p-6 { padding: var(--p, var(--nc-space-6)); }
+  .p-7 { padding: var(--p, var(--nc-space-7)); }
+  .p-8 { padding: var(--p, var(--nc-space-8)); }
+  .p-9 { padding: var(--p, var(--nc-space-9)); }
+  .p-10 { padding: var(--p, var(--nc-space-10)); }
+  .p-11 { padding: var(--p, var(--nc-space-11)); }
+  .p-12 { padding: var(--p, var(--nc-space-12)); }
+  .p-13 { padding: var(--p, var(--nc-space-13)); }
+  .p-14 { padding: var(--p, var(--nc-space-14)); }
+  .p-15 { padding: var(--p, var(--nc-space-15)); }
+  .p-16 { padding: var(--p, var(--nc-space-16)); }
+  .p-17 { padding: var(--p, var(--nc-space-17)); }
+  .p-18 { padding: var(--p, var(--nc-space-18)); }
+  .p-19 { padding: var(--p, var(--nc-space-19)); }
+  .p-20 { padding: var(--p, var(--nc-space-20)); }
+  .p-21 { padding: var(--p, var(--nc-space-21)); }
+  .p-22 { padding: var(--p, var(--nc-space-22)); }
+  .p-23 { padding: var(--p, var(--nc-space-23)); }
+  .p-24 { padding: var(--p, var(--nc-space-24)); }
+
+  .px-0 { padding-inline: var(--p, var(--nc-space-0)); }
+  .px-1 { padding-inline: var(--p, var(--nc-space-1)); }
+  .px-2 { padding-inline: var(--p, var(--nc-space-2)); }
+  .px-3 { padding-inline: var(--p, var(--nc-space-3)); }
+  .px-4 { padding-inline: var(--p, var(--nc-space-4)); }
+  .px-5 { padding-inline: var(--p, var(--nc-space-5)); }
+  .px-6 { padding-inline: var(--p, var(--nc-space-6)); }
+  .px-7 { padding-inline: var(--p, var(--nc-space-7)); }
+  .px-8 { padding-inline: var(--p, var(--nc-space-8)); }
+  .px-9 { padding-inline: var(--p, var(--nc-space-9)); }
+  .px-10 { padding-inline: var(--p, var(--nc-space-10)); }
+  .px-11 { padding-inline: var(--p, var(--nc-space-11)); }
+  .px-12 { padding-inline: var(--p, var(--nc-space-12)); }
+  .px-13 { padding-inline: var(--p, var(--nc-space-13)); }
+  .px-14 { padding-inline: var(--p, var(--nc-space-14)); }
+  .px-15 { padding-inline: var(--p, var(--nc-space-15)); }
+  .px-16 { padding-inline: var(--p, var(--nc-space-16)); }
+  .px-17 { padding-inline: var(--p, var(--nc-space-17)); }
+  .px-18 { padding-inline: var(--p, var(--nc-space-18)); }
+  .px-19 { padding-inline: var(--p, var(--nc-space-19)); }
+  .px-20 { padding-inline: var(--p, var(--nc-space-20)); }
+  .px-21 { padding-inline: var(--p, var(--nc-space-21)); }
+  .px-22 { padding-inline: var(--p, var(--nc-space-22)); }
+  .px-23 { padding-inline: var(--p, var(--nc-space-23)); }
+  .px-24 { padding-inline: var(--p, var(--nc-space-24)); }
+
+  .py-0 { padding-block: var(--p, var(--nc-space-0)); }
+  .py-1 { padding-block: var(--p, var(--nc-space-1)); }
+  .py-2 { padding-block: var(--p, var(--nc-space-2)); }
+  .py-3 { padding-block: var(--p, var(--nc-space-3)); }
+  .py-4 { padding-block: var(--p, var(--nc-space-4)); }
+  .py-5 { padding-block: var(--p, var(--nc-space-5)); }
+  .py-6 { padding-block: var(--p, var(--nc-space-6)); }
+  .py-7 { padding-block: var(--p, var(--nc-space-7)); }
+  .py-8 { padding-block: var(--p, var(--nc-space-8)); }
+  .py-9 { padding-block: var(--p, var(--nc-space-9)); }
+  .py-10 { padding-block: var(--p, var(--nc-space-10)); }
+  .py-11 { padding-block: var(--p, var(--nc-space-11)); }
+  .py-12 { padding-block: var(--p, var(--nc-space-12)); }
+  .py-13 { padding-block: var(--p, var(--nc-space-13)); }
+  .py-14 { padding-block: var(--p, var(--nc-space-14)); }
+  .py-15 { padding-block: var(--p, var(--nc-space-15)); }
+  .py-16 { padding-block: var(--p, var(--nc-space-16)); }
+  .py-17 { padding-block: var(--p, var(--nc-space-17)); }
+  .py-18 { padding-block: var(--p, var(--nc-space-18)); }
+  .py-19 { padding-block: var(--p, var(--nc-space-19)); }
+  .py-20 { padding-block: var(--p, var(--nc-space-20)); }
+  .py-21 { padding-block: var(--p, var(--nc-space-21)); }
+  .py-22 { padding-block: var(--p, var(--nc-space-22)); }
+  .py-23 { padding-block: var(--p, var(--nc-space-23)); }
+  .py-24 { padding-block: var(--p, var(--nc-space-24)); }
+
+  .m-0 { margin: var(--m, var(--nc-space-0)); }
+  .m-1 { margin: var(--m, var(--nc-space-1)); }
+  .m-2 { margin: var(--m, var(--nc-space-2)); }
+  .m-3 { margin: var(--m, var(--nc-space-3)); }
+  .m-4 { margin: var(--m, var(--nc-space-4)); }
+  .m-5 { margin: var(--m, var(--nc-space-5)); }
+  .m-6 { margin: var(--m, var(--nc-space-6)); }
+  .m-7 { margin: var(--m, var(--nc-space-7)); }
+  .m-8 { margin: var(--m, var(--nc-space-8)); }
+  .m-9 { margin: var(--m, var(--nc-space-9)); }
+  .m-10 { margin: var(--m, var(--nc-space-10)); }
+  .m-11 { margin: var(--m, var(--nc-space-11)); }
+  .m-12 { margin: var(--m, var(--nc-space-12)); }
+  .m-13 { margin: var(--m, var(--nc-space-13)); }
+  .m-14 { margin: var(--m, var(--nc-space-14)); }
+  .m-15 { margin: var(--m, var(--nc-space-15)); }
+  .m-16 { margin: var(--m, var(--nc-space-16)); }
+  .m-17 { margin: var(--m, var(--nc-space-17)); }
+  .m-18 { margin: var(--m, var(--nc-space-18)); }
+  .m-19 { margin: var(--m, var(--nc-space-19)); }
+  .m-20 { margin: var(--m, var(--nc-space-20)); }
+  .m-21 { margin: var(--m, var(--nc-space-21)); }
+  .m-22 { margin: var(--m, var(--nc-space-22)); }
+  .m-23 { margin: var(--m, var(--nc-space-23)); }
+  .m-24 { margin: var(--m, var(--nc-space-24)); }
+
+  .mx-0 { margin-inline: var(--m, var(--nc-space-0)); }
+  .mx-1 { margin-inline: var(--m, var(--nc-space-1)); }
+  .mx-2 { margin-inline: var(--m, var(--nc-space-2)); }
+  .mx-3 { margin-inline: var(--m, var(--nc-space-3)); }
+  .mx-4 { margin-inline: var(--m, var(--nc-space-4)); }
+  .mx-5 { margin-inline: var(--m, var(--nc-space-5)); }
+  .mx-6 { margin-inline: var(--m, var(--nc-space-6)); }
+  .mx-7 { margin-inline: var(--m, var(--nc-space-7)); }
+  .mx-8 { margin-inline: var(--m, var(--nc-space-8)); }
+  .mx-9 { margin-inline: var(--m, var(--nc-space-9)); }
+  .mx-10 { margin-inline: var(--m, var(--nc-space-10)); }
+  .mx-11 { margin-inline: var(--m, var(--nc-space-11)); }
+  .mx-12 { margin-inline: var(--m, var(--nc-space-12)); }
+  .mx-13 { margin-inline: var(--m, var(--nc-space-13)); }
+  .mx-14 { margin-inline: var(--m, var(--nc-space-14)); }
+  .mx-15 { margin-inline: var(--m, var(--nc-space-15)); }
+  .mx-16 { margin-inline: var(--m, var(--nc-space-16)); }
+  .mx-17 { margin-inline: var(--m, var(--nc-space-17)); }
+  .mx-18 { margin-inline: var(--m, var(--nc-space-18)); }
+  .mx-19 { margin-inline: var(--m, var(--nc-space-19)); }
+  .mx-20 { margin-inline: var(--m, var(--nc-space-20)); }
+  .mx-21 { margin-inline: var(--m, var(--nc-space-21)); }
+  .mx-22 { margin-inline: var(--m, var(--nc-space-22)); }
+  .mx-23 { margin-inline: var(--m, var(--nc-space-23)); }
+  .mx-24 { margin-inline: var(--m, var(--nc-space-24)); }
+
+  .my-0 { margin-block: var(--m, var(--nc-space-0)); }
+  .my-1 { margin-block: var(--m, var(--nc-space-1)); }
+  .my-2 { margin-block: var(--m, var(--nc-space-2)); }
+  .my-3 { margin-block: var(--m, var(--nc-space-3)); }
+  .my-4 { margin-block: var(--m, var(--nc-space-4)); }
+  .my-5 { margin-block: var(--m, var(--nc-space-5)); }
+  .my-6 { margin-block: var(--m, var(--nc-space-6)); }
+  .my-7 { margin-block: var(--m, var(--nc-space-7)); }
+  .my-8 { margin-block: var(--m, var(--nc-space-8)); }
+  .my-9 { margin-block: var(--m, var(--nc-space-9)); }
+  .my-10 { margin-block: var(--m, var(--nc-space-10)); }
+  .my-11 { margin-block: var(--m, var(--nc-space-11)); }
+  .my-12 { margin-block: var(--m, var(--nc-space-12)); }
+  .my-13 { margin-block: var(--m, var(--nc-space-13)); }
+  .my-14 { margin-block: var(--m, var(--nc-space-14)); }
+  .my-15 { margin-block: var(--m, var(--nc-space-15)); }
+  .my-16 { margin-block: var(--m, var(--nc-space-16)); }
+  .my-17 { margin-block: var(--m, var(--nc-space-17)); }
+  .my-18 { margin-block: var(--m, var(--nc-space-18)); }
+  .my-19 { margin-block: var(--m, var(--nc-space-19)); }
+  .my-20 { margin-block: var(--m, var(--nc-space-20)); }
+  .my-21 { margin-block: var(--m, var(--nc-space-21)); }
+  .my-22 { margin-block: var(--m, var(--nc-space-22)); }
+  .my-23 { margin-block: var(--m, var(--nc-space-23)); }
+  .my-24 { margin-block: var(--m, var(--nc-space-24)); }
+
+  .space-y-0 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-0));
+    }
+  }
+
+  .space-y-1 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-1));
+    }
+  }
+
+  .space-y-2 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-2));
+    }
+  }
+
+  .space-y-3 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-3));
+    }
+  }
+
+  .space-y-4 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-4));
+    }
+  }
+
+  .space-y-5 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-5));
+    }
+  }
+
+  .space-y-6 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-6));
+    }
+  }
+
+  .space-y-7 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-7));
+    }
+  }
+
+  .space-y-8 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-8));
+    }
+  }
+
+  .space-y-9 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-9));
+    }
+  }
+
+  .space-y-10 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-10));
+    }
+  }
+
+  .space-y-11 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-11));
+    }
+  }
+
+  .space-y-12 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-12));
+    }
+  }
+
+  .space-y-13 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-13));
+    }
+  }
+
+  .space-y-14 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-14));
+    }
+  }
+
+  .space-y-15 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-15));
+    }
+  }
+
+  .space-y-16 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-16));
+    }
+  }
+
+  .space-y-17 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-17));
+    }
+  }
+
+  .space-y-18 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-18));
+    }
+  }
+
+  .space-y-19 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-19));
+    }
+  }
+
+  .space-y-20 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-20));
+    }
+  }
+
+  .space-y-21 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-21));
+    }
+  }
+
+  .space-y-22 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-22));
+    }
+  }
+
+  .space-y-23 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-23));
+    }
+  }
+
+  .space-y-24 {
+    & > :where(:not(:last-child)) {
+      margin-block-end: var(--space-y, var(--nc-space-24));
+    }
+  }
+}

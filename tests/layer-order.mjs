@@ -25,4 +25,20 @@ for (const file of ['nightcss.css', 'nightcss.min.css']) {
   if (important) failed = true;
 }
 
+// No duplicate class selectors in the full bundle — a generation/ordering bug
+// would otherwise ship conflicting rules silently. The negative lookbehind
+// keeps layer identifiers like `nightcss.reset` out of the match.
+const selectors = css.match(/(?<![\w-])\.([a-z][a-z0-9-]*)/g) ?? [];
+const counts = new Map();
+for (const s of selectors) counts.set(s, (counts.get(s) ?? 0) + 1);
+const dupes = [...counts].filter(([, n]) => n > 1);
+if (dupes.length) {
+  console.log(
+    `FAIL  duplicate selectors: ${dupes.map(([s, n]) => `${s}×${n}`).join(', ')}`,
+  );
+  failed = true;
+} else {
+  console.log('PASS  no duplicate class selectors');
+}
+
 process.exit(failed ? 1 : 0);

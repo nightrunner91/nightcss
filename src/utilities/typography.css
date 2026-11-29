@@ -1,0 +1,50 @@
+/* Typography utilities: size, family, weight, leading, tracking, alignment,
+   and text wrapping. */
+
+@layer nightcss.utilities {
+  .text-xs { font-size: var(--text-size, var(--nc-text-xs)); }
+  .text-sm { font-size: var(--text-size, var(--nc-text-sm)); }
+  .text-base { font-size: var(--text-size, var(--nc-text-base)); }
+  .text-lg { font-size: var(--text-size, var(--nc-text-lg)); }
+  .text-xl { font-size: var(--text-size, var(--nc-text-xl)); }
+  .text-2xl { font-size: var(--text-size, var(--nc-text-2xl)); }
+  .text-3xl { font-size: var(--text-size, var(--nc-text-3xl)); }
+  .text-4xl { font-size: var(--text-size, var(--nc-text-4xl)); }
+
+  .font-sans { font-family: var(--nc-font-sans); }
+  .font-mono { font-family: var(--nc-font-mono); }
+
+  .font-normal { font-weight: var(--nc-weight-normal); }
+  .font-medium { font-weight: var(--nc-weight-medium); }
+  .font-semibold { font-weight: var(--nc-weight-semibold); }
+  .font-bold { font-weight: var(--nc-weight-bold); }
+
+  .leading-none { line-height: var(--nc-leading-none); }
+  .leading-tight { line-height: var(--nc-leading-tight); }
+  .leading-snug { line-height: var(--nc-leading-snug); }
+  .leading-normal { line-height: var(--nc-leading-normal); }
+  .leading-relaxed { line-height: var(--nc-leading-relaxed); }
+  .leading-loose { line-height: var(--nc-leading-loose); }
+
+  .tracking-tighter { letter-spacing: var(--nc-tracking-tighter); }
+  .tracking-tight { letter-spacing: var(--nc-tracking-tight); }
+  .tracking-normal { letter-spacing: var(--nc-tracking-normal); }
+  .tracking-wide { letter-spacing: var(--nc-tracking-wide); }
+  .tracking-wider { letter-spacing: var(--nc-tracking-wider); }
+  .tracking-widest { letter-spacing: var(--nc-tracking-widest); }
+
+  .text-left { text-align: left; }
+  .text-center { text-align: center; }
+  .text-right { text-align: right; }
+  .text-start { text-align: start; }
+  .text-end { text-align: end; }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}

@@ -6,7 +6,7 @@
   }
 
   :where(
-    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
     select,
     textarea
   ) {

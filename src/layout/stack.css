@@ -1,0 +1,9 @@
+/* Stack — vertical flow with a consistent gap between every child. */
+
+@layer nightcss.layout {
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--nc-space-4));
+  }
+}

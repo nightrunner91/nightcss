@@ -1,0 +1,10 @@
+/* Display utilities. */
+
+@layer nightcss.utilities {
+  .block { display: block; }
+  .inline-block { display: inline-block; }
+  .inline { display: inline; }
+  .hidden { display: none; }
+  .contents { display: contents; }
+  .flow-root { display: flow-root; }
+}

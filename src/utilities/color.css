@@ -1,0 +1,15 @@
+/* Semantic color utilities. No color matrix — only tokens. */
+
+@layer nightcss.utilities {
+  .bg-surface { background-color: var(--nc-surface); }
+  .bg-surface-raised { background-color: var(--nc-surface-raised); }
+  .bg-accent { background-color: var(--nc-accent); }
+  .bg-transparent { background-color: transparent; }
+
+  .text-default { color: var(--nc-text); }
+  .text-muted { color: var(--nc-text-muted); }
+  .text-accent { color: var(--nc-accent); }
+  .text-accent-contrast { color: var(--nc-accent-contrast); }
+
+  .ring-accent { box-shadow: 0 0 0 var(--ring-width, 3px) var(--nc-ring); }
+}

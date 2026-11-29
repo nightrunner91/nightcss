@@ -1,0 +1,16 @@
+/* Switcher — lays children in a row when there is room, and stacks them when
+   the container is narrower than the threshold. No media query: the flex-basis
+   calc flips sign around the threshold. */
+
+@layer nightcss.layout {
+  .switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--switcher-gap, var(--nc-space-4));
+
+    > * {
+      flex-grow: 1;
+      flex-basis: calc((var(--switcher-threshold, 40rem) - 100%) * 999);
+    }
+  }
+}

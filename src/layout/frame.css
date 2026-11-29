@@ -1,0 +1,18 @@
+/* Frame — crops media (or any child) to a fixed aspect ratio. */
+
+@layer nightcss.layout {
+  .frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    aspect-ratio: var(--frame-ratio, 16 / 9);
+
+    > img,
+    > video {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+/* Border and radius utilities. */
+
+@layer nightcss.utilities {
+  .border { border: 1px solid var(--nc-border); }
+  .border-2 { border: 2px solid var(--nc-border); }
+  .border-4 { border: 4px solid var(--nc-border); }
+  .border-0 { border-width: 0; }
+
+  .border-default { border-color: var(--nc-border); }
+  .border-accent { border-color: var(--nc-accent); }
+  .border-transparent { border-color: transparent; }
+
+  .rounded-none { border-radius: var(--radius, var(--nc-radius-none)); }
+  .rounded-sm { border-radius: var(--radius, var(--nc-radius-sm)); }
+  .rounded-md { border-radius: var(--radius, var(--nc-radius-md)); }
+  .rounded-lg { border-radius: var(--radius, var(--nc-radius-lg)); }
+  .rounded-xl { border-radius: var(--radius, var(--nc-radius-xl)); }
+  .rounded-full { border-radius: var(--radius, var(--nc-radius-full)); }
+}

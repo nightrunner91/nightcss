@@ -1,0 +1,22 @@
+/* Sidebar — a two-column split that collapses to a single column when there
+   is not enough room. The first child is the sidebar; the last child is the
+   content, which grows to fill the remaining space. */
+
+@layer nightcss.layout {
+  .sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sidebar-gap, var(--nc-space-4));
+
+    > :first-child {
+      flex-basis: var(--sidebar-width, 16rem);
+      flex-grow: 1;
+    }
+
+    > :last-child {
+      flex-basis: 0;
+      flex-grow: 999;
+      min-inline-size: 50%;
+    }
+  }
+}

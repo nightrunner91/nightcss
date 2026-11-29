@@ -1,0 +1,9 @@
+/* Container — a centered, width-capped wrapper with responsive gutters.
+   The modern min() pattern means no media queries are needed. */
+
+@layer nightcss.layout {
+  .container {
+    inline-size: min(100% - 2 * var(--nc-space-4), 80rem);
+    margin-inline: auto;
+  }
+}

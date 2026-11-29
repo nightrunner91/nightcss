@@ -1,0 +1,16 @@
+/* Interaction utilities: cursor, pointer events, user selection. */
+
+@layer nightcss.utilities {
+  .cursor-pointer { cursor: pointer; }
+  .cursor-default { cursor: default; }
+  .cursor-not-allowed { cursor: not-allowed; }
+  .cursor-text { cursor: text; }
+  .cursor-wait { cursor: wait; }
+
+  .pointer-events-none { pointer-events: none; }
+  .pointer-events-auto { pointer-events: auto; }
+
+  .select-none { user-select: none; }
+  .select-text { user-select: text; }
+  .select-all { user-select: all; }
+}

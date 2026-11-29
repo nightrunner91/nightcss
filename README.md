@@ -38,10 +38,10 @@
 
 NightCSS is a drop-in CSS foundation. Link one stylesheet and your page gets a modern reset, sensible defaults for headings, forms, and media, and a complete set of `--nc-*` design tokens for color, typography, spacing, and dark mode. It is plain CSS built on `@layer` and custom properties: you theme it by overriding variables, and your own unlayered styles always win.
 
-It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript. NightCSS is a reimagining of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and NightPack projects for modern web development.
+It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript. NightCSS is a reimagining of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and [NightPack](https://github.com/nightrunner91/nightpack) projects for modern web development in 2026-2027.
 
 > [!NOTE]
-> NightCSS is pre-release (`0.1.0`). The current version ships tokens, the reset, base styles, and theming. Utilities and layout primitives are under active development.
+> NightCSS is pre-release (`0.1.0`). The current version ships tokens, the reset, base styles, theming, utility classes, and layout primitives. The documentation site is the next milestone.
 
 ## Features
 
@@ -51,6 +51,8 @@ It sits between a bare reset and a full framework — more than a reset, because
 - **Runtime theming** — light/dark through `light-dark()` and `color-scheme`, with `[data-theme]` overrides.
 - **Modern reset and base** — Andy Bell-school reset plus sensible element, form, and media defaults.
 - **Token escape hatch** — every scale utility reads a `--nc-*` variable with a fallback, so arbitrary values work without a build.
+- **Utility classes** — Tailwind-compatible muscle memory: spacing, sizing, flexbox, typography, color, border, shadow, position, overflow, interaction, and a11y.
+- **Layout primitives** — `container`, `grid`, `stack`, `cluster`, `sidebar`, `switcher`, `cover`, and `frame`, implemented with `gap`, `flex-wrap`, and `min()`/`clamp()` instead of media queries.
 
 ## Tech Stack
 
@@ -80,6 +82,28 @@ nightcss/
 │   │   ├── elements.css
 │   │   ├── forms.css
 │   │   └── media.css
+│   ├── layout/               # Layout primitives
+│   │   ├── container.css
+│   │   ├── grid.css
+│   │   ├── stack.css
+│   │   ├── cluster.css
+│   │   ├── sidebar.css
+│   │   ├── switcher.css
+│   │   ├── cover.css
+│   │   └── frame.css
+│   ├── utilities/            # Utility classes
+│   │   ├── display.css
+│   │   ├── flex.css
+│   │   ├── spacing.css
+│   │   ├── sizing.css
+│   │   ├── typography.css
+│   │   ├── color.css
+│   │   ├── border.css
+│   │   ├── shadow.css
+│   │   ├── position.css
+│   │   ├── overflow.css
+│   │   ├── interaction.css
+│   │   └── a11y.css
 │   ├── themes/               # Opt-in [data-theme] overrides
 │   │   ├── light.css
 │   │   └── dark.css
@@ -141,6 +165,8 @@ Individual modules are exported too:
 @import "nightcss/reset";
 @import "nightcss/tokens";
 @import "nightcss/base";
+@import "nightcss/layout";
+@import "nightcss/utilities";
 ```
 
 That is all there is to it — NightCSS needs no JavaScript and no bundler configuration.
@@ -167,6 +193,28 @@ NightCSS is configured entirely through CSS custom properties. Override any toke
 | Motion | `--nc-duration-fast`, `--nc-duration-base`, `--nc-duration-slow`, `--nc-ease-standard`, `--nc-ease-emphasized` |
 | Z-index | `--nc-z-base`, `--nc-z-dropdown`, `--nc-z-sticky`, `--nc-z-overlay`, `--nc-z-modal`, `--nc-z-toast` |
 
+### Escape hatch
+
+Every scale utility reads a short custom property with a token fallback, so arbitrary values work inline without a build:
+
+```html
+<div class="p-4" style="--p: 37px">
+  <div class="w-4" style="--w: 12rem"></div>
+</div>
+```
+
+| Family | Variable |
+|---|---|
+| Padding (`p-*`, `px-*`, `py-*`) | `--p` |
+| Margin (`m-*`, `mx-*`, `my-*`) | `--m` |
+| Gap (`gap-*`) | `--gap` |
+| Vertical rhythm (`space-y-*`) | `--space-y` |
+| Width / height (`w-*`, `h-*`) | `--w`, `--h` |
+| Min/max dimensions | `--min-w`, `--max-w`, `--min-h` |
+| Border radius (`rounded-*`) | `--radius` |
+| Font size (`text-*`) | `--text-size` |
+| Box shadow (`shadow-*`) | `--shadow` |
+
 ### Theming
 
 The theme follows the operating system's `color-scheme` automatically via `light-dark()`. To force a theme, set a `data-theme` attribute and import the matching override:
@@ -181,9 +229,9 @@ The theme follows the operating system's `color-scheme` automatically via `light
 
 ## Roadmap
 
-- **`0.1.0` (current)** — tokens, reset, base styles, theming.
-- **Next** — utility classes (spacing, sizing, typography, color, display) and layout primitives (`stack`, `cluster`, `sidebar`, `switcher`, `cover`, `frame`).
-- **Later** — documentation site, native-pattern guides (`<dialog>`, `popover`, `<details>`, `:has()`), and the `1.0.0` API freeze.
+- **`0.1.0` (current)** — tokens, reset, base styles, theming, utility classes, and layout primitives.
+- **Next** — documentation site and native-pattern guides (`<dialog>`, `popover`, `<details>`, `:has()`).
+- **Later** — the `1.0.0` API freeze and publication.
 
 ## Development
 
@@ -192,9 +240,10 @@ The theme follows the operating system's `color-scheme` automatically via `light
 | Command | Description |
 |---|---|
 | `npm run build` | Bundle and minify the CSS into `dist/` |
+| `npm run lint` | Lint the source CSS with Stylelint |
 | `npm test` | Run the size and layer-order tests |
 | `npm run test:size` | Check the gzip size budget |
-| `npm run test:layers` | Verify layer order and absence of `!important` |
+| `npm run test:layers` | Verify layer order, `!important`-freedom, and no duplicate selectors |
 
 ### Running Tests
 
@@ -202,7 +251,7 @@ The theme follows the operating system's `color-scheme` automatically via `light
 npm test
 ```
 
-The suite asserts the core bundle stays under 8 KB gzip and that the layer order and `!important`-free guarantee hold in the compiled output.
+The suite asserts the core bundle stays under 8 KB gzip, the full bundle stays under 25 KB gzip, and that the layer order, `!important`-free guarantee, and duplicate-free output hold in the compiled CSS.
 
 ## Contributing
 

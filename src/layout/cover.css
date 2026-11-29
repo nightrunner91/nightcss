@@ -1,0 +1,27 @@
+/* Cover — a full-height stack that pins the first child to the top, the last
+   child to the bottom, and centers everything in between. A single child is
+   centered on its own. */
+
+@layer nightcss.layout {
+  .cover {
+    display: flex;
+    flex-direction: column;
+    min-block-size: var(--cover-min, 100dvh);
+
+    > * {
+      margin-block: var(--cover-gap, var(--nc-space-4));
+    }
+
+    > :first-child:not(:last-child) {
+      margin-block: 0 auto;
+    }
+
+    > :last-child:not(:first-child) {
+      margin-block: auto 0;
+    }
+
+    > :only-child {
+      margin-block: auto;
+    }
+  }
+}
