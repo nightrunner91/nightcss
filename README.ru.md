@@ -1,7 +1,7 @@
 # <p align="center">NightCSS</p>
 
 <p align="center">
-  <strong>Один CSS-файл, который даёт любому проекту готовую дизайн-систему — цвета, типографику, отступы и тёмную тему — без сборки и без JavaScript.</strong>
+  <strong>Дизайн-система в одном CSS-файле.</strong>
 </p>
 
 <p align="center">

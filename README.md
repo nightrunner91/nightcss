@@ -1,7 +1,7 @@
 # <p align="center">NightCSS</p>
 
 <p align="center">
-  <strong>A drop-in CSS file that gives any project a ready-made design system — colors, typography, spacing, and dark mode — with no build step and no JavaScript.</strong>
+  <strong>A design system in a single CSS file.</strong>
 </p>
 
 <p align="center">
