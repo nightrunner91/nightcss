@@ -77,7 +77,7 @@ const ROUTES = [
 const SCREENSHOTS = [
   ['/', 'home'],
   ['/ru/', 'ru'],
-  ['/', 'theme-lab', '#theme-lab'],
+  ['/', 'theme-lab', '#tokens'],
   ['/tokens/', 'tokens'],
   ['/layout/', 'layout'],
   ['/native-patterns/', 'native-patterns'],
@@ -134,9 +134,8 @@ async function main() {
   }
 
   // Regression check: Starlight calls its nav wrapper `.sidebar`, the same name
-  // as a NightCSS layout primitive. The primitive's `min-inline-size: 50%` used
-  // to widen Starlight's fixed sidebar pane to half the viewport. Keep the pane
-  // at the width Starlight intends.
+  // as a NightCSS layout primitive. A future layout import must not widen
+  // Starlight's fixed sidebar pane to half the viewport.
   const sidebarProbe = await page.goto(`http://127.0.0.1:${port}${BASE}/tokens/`, {
     waitUntil: 'networkidle',
   });

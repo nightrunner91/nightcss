@@ -1,0 +1,619 @@
+---
+import '../styles/landing.css';
+import { landing, type Locale } from '../data/landing';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = landing[locale];
+const homeHref = locale === 'ru' ? '/nightcss/ru/' : '/nightcss/';
+const canonical =
+  locale === 'ru'
+    ? 'https://nightrunner91.github.io/nightcss/ru/'
+    : 'https://nightrunner91.github.io/nightcss/';
+
+const escapeHtml = (value: string) =>
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+
+const inline = (value: string) =>
+  escapeHtml(value).replace(/`([^`]+)`/g, '<code>$1</code>');
+
+const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>');
+---
+
+<!doctype html>
+<html lang={c.lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{c.meta.title}</title>
+    <meta name="description" content={c.meta.description} />
+    <meta name="theme-color" content="#181714" />
+    <meta property="og:title" content={c.meta.ogTitle} />
+    <meta property="og:description" content={c.meta.ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale === 'ru' ? 'ru_RU' : 'en_US'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href="https://nightrunner91.github.io/nightcss/" />
+    <link rel="alternate" hreflang="ru" href="https://nightrunner91.github.io/nightcss/ru/" />
+    <link rel="icon" type="image/svg+xml" href="/nightcss/logo.svg" />
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('starlight-theme');
+          const theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          /* storage can be unavailable; the light theme is the fallback */
+        }
+      })();
+    </script>
+  </head>
+  <body class="landing">
+    <a class="skip-link" href="#main">{c.skip}</a>
+
+    <header class="site-header">
+      <div class="page header-inner">
+        <a class="brand" href={homeHref} aria-label="NightCSS">
+          <svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true">
+            <rect width="160" height="160" rx="24" fill="currentColor" opacity="0.1"></rect>
+            <circle cx="102" cy="72" r="52" fill="currentColor"></circle>
+            <circle cx="82" cy="58" r="52" fill="var(--nc-surface)"></circle>
+          </svg>
+          <span>NightCSS</span>
+        </a>
+
+        <nav class="nav" aria-label={locale === 'ru' ? 'Основная навигация' : 'Primary'}>
+          <a class="nav-docs" href={c.hero.primary.href}>{c.nav.docs}</a>
+          <a class="nav-github" href="https://github.com/nightrunner91/nightcss">{c.nav.github}</a>
+          <a
+            class="nav-lang"
+            href={c.nav.languageHref}
+            hreflang={locale === 'ru' ? 'en' : 'ru'}
+            lang={locale === 'ru' ? 'en' : 'ru'}
+            title={c.nav.languageTitle}>{c.nav.languageLabel}</a
+          >
+          <button
+            class="icon-button theme-toggle"
+            type="button"
+            data-theme-toggle
+            data-label-dark={c.nav.themeDark}
+            data-label-light={c.nav.themeLight}
+            aria-label={c.nav.themeDark}
+          >
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path>
+            </svg>
+          </button>
+          <a class="btn btn-primary nav-cta" href={c.hero.primary.href}>{c.nav.getStarted}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="page hero-grid">
+          <div class="hero-copy">
+            <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span>{c.hero.kicker}</p>
+            <h1 id="hero-title">{c.hero.title}</h1>
+            <p class="lede" set:html={inline(c.hero.lede)}></p>
+
+            <div class="install">
+              <div class="install-head">
+                <span class="mono-label">{c.hero.installLabel}</span>
+                <span class="mono-label">CDN</span>
+              </div>
+              <div class="install-row">
+                <code set:html={breakable(c.hero.installCode)}></code>
+                <button
+                  class="copy"
+                  type="button"
+                  data-copy={c.hero.installCode}
+                  data-copied-label={c.hero.copied}
+                  data-failed-label={c.hero.copyFailed}
+                >{c.hero.copy}</button>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href={c.hero.primary.href}>{c.hero.primary.label}</a>
+              <a class="btn btn-ghost" href={c.hero.secondary.href}>{c.hero.secondary.label}</a>
+            </div>
+
+            <dl class="hero-facts">
+              {c.hero.facts.map((fact) => (
+                <div>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <figure class="sheet">
+            <figcaption class="sheet-bar">
+              <span>{c.hero.sheet.path}</span>
+              <span>{c.hero.sheet.size}</span>
+            </figcaption>
+            <pre class="sheet-code" aria-label={c.hero.sheet.label}><code>{c.hero.code.map((line, index) => (
+              <span class="code-line"><span class="lineno" aria-hidden="true">{index + 1}</span><span class="code-text">{line}</span></span>
+            ))}</code></pre>
+            <div class="sheet-render">
+              <p class="mono-label">{c.hero.sheet.renderLabel}</p>
+              <div class="mini" aria-hidden="true">
+                <h3>{c.hero.sheet.specimenTitle}</h3>
+                <p>
+                  {c.hero.sheet.specimenBody} <span class="mini-link">{c.hero.sheet.specimenLink}</span>
+                  <code>{c.hero.sheet.specimenCode}</code>.
+                </p>
+                <div class="mini-row">
+                  <span class="mini-btn">{c.hero.sheet.button}</span>
+                  <span class="mini-input">{c.hero.sheet.input}</span>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band" id="install" aria-labelledby="install-title">
+        <div class="page band-grid">
+          <header class="rail">
+            <span class="rail-index">01</span>
+            <span class="rail-label">{c.install.label}</span>
+          </header>
+          <div class="band-body">
+            <h2 id="install-title">{c.install.title}</h2>
+            <p class="intro" set:html={inline(c.install.lede)}></p>
+            <dl class="install-list">
+              {c.install.methods.map((method) => (
+                <div class="install-item">
+                  <dt>{method.name}</dt>
+                  <dd><code set:html={breakable(method.code)}></code></dd>
+                  <dd>
+                    <button
+                      class="copy"
+                      type="button"
+                      data-copy={method.code}
+                      data-copied-label={c.hero.copied}
+                      data-failed-label={c.hero.copyFailed}
+                    >{c.hero.copy}</button>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p class="fine">{c.install.note}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="cascade" aria-labelledby="cascade-title">
+        <div class="page band-grid">
+          <header class="rail">
+            <span class="rail-index">{c.cascade.index}</span>
+            <span class="rail-label">{c.cascade.label}</span>
+          </header>
+          <div class="band-body">
+            <h2 id="cascade-title">{c.cascade.title}</h2>
+            <p class="intro" set:html={inline(c.cascade.lede)}></p>
+
+            <div class="cascade-grid">
+              <div>
+                <div class="code-block">
+                  <div class="code-head"><span class="mono-label">{c.cascade.codeLabel}</span></div>
+                  <pre><code>{c.cascade.code.map((line, index) => (
+                    <span class="code-line"><span class="lineno" aria-hidden="true">{index + 1}</span><span class="code-text">{line}</span></span>
+                  ))}</code></pre>
+                </div>
+                <p class="fine" set:html={inline(c.cascade.note)}></p>
+              </div>
+
+              <div class="stack">
+                <p class="mono-label">{c.cascade.stack.title}</p>
+                <div class="stack-unlayered">
+                  <span>{c.cascade.stack.unlayered}</span>
+                  <span class="stack-wins">{c.cascade.stack.wins}</span>
+                </div>
+                <ol class="layer-list">
+                  {c.cascade.stack.layers.map((layer) => (
+                    <li class="layer">
+                      <code>{layer.layer}</code>
+                      <span>{layer.what}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <div class="override" data-cascade>
+              <div class="override-head">
+                <span class="mono-label" id="override-label">{c.cascade.override.label}</span>
+                <button
+                  class="switch"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  aria-labelledby="override-label"
+                  data-override
+                  data-on={c.cascade.override.on}
+                  data-off={c.cascade.override.off}
+                >
+                  <span class="switch-track" aria-hidden="true"><span class="switch-dot"></span></span>
+                  <span class="switch-text" data-override-text>{c.cascade.override.off}</span>
+                </button>
+              </div>
+              <div class="override-demo">
+                <p class="sample"><span class="sample-link">{c.cascade.override.sample}</span></p>
+                <code class="override-code">{c.cascade.override.code}</code>
+              </div>
+              <p class="fine" set:html={inline(c.cascade.override.note)}></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="tokens" aria-labelledby="tokens-title">
+        <div class="page band-grid">
+          <header class="rail">
+            <span class="rail-index">{c.tokens.index}</span>
+            <span class="rail-label">{c.tokens.label}</span>
+          </header>
+          <div class="band-body">
+            <h2 id="tokens-title">{c.tokens.title}</h2>
+            <p class="intro" set:html={inline(c.tokens.lede)}></p>
+
+            <div class="lab">
+              <div class="lab-controls">
+                {c.tokens.controls.map((control) => (
+                  <div class="field">
+                    <div class="field-head">
+                      <label for={`nc-${control.id}`}>{control.label}</label>
+                      <output for={`nc-${control.id}`} id={`${control.id}-out`}>{control.value}{control.unit}</output>
+                    </div>
+                    <input
+                      type="range"
+                      id={`nc-${control.id}`}
+                      min={control.min}
+                      max={control.max}
+                      value={control.value}
+                      data-unit={control.unit}
+                      data-output={`${control.id}-out`}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div class="lab-demo" id="demo" aria-label={c.tokens.demo.label}>
+                <div class="demo-card">
+                  <div class="demo-card-head">
+                    <span class="mono-label">{c.tokens.demo.label}</span>
+                    <span class="demo-chip">{c.tokens.demo.chip}</span>
+                  </div>
+                  <h3>{c.tokens.demo.title}</h3>
+                  <p>{c.tokens.demo.body}</p>
+                  <label class="demo-field">
+                    <span>{c.tokens.demo.email}</span>
+                    <input type="email" placeholder={c.tokens.demo.placeholder} />
+                  </label>
+                  <div class="demo-row">
+                    <button
+                      class="btn btn-primary"
+                      type="button"
+                      data-demo-save
+                      data-saved={c.tokens.demo.saved}
+                    >{c.tokens.demo.button}</button>
+                    <span class="demo-chip">--nc-accent</span>
+                  </div>
+                </div>
+                <dl class="demo-stats">
+                  {c.tokens.demo.stats.map((stat) => (
+                    <div>
+                      <dt>{stat.label}</dt>
+                      <dd>{stat.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+            <p class="fine" set:html={inline(c.tokens.note)}></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="size" aria-labelledby="size-title">
+        <div class="page band-grid">
+          <header class="rail">
+            <span class="rail-index">{c.size.index}</span>
+            <span class="rail-label">{c.size.label}</span>
+          </header>
+          <div class="band-body">
+            <h2 id="size-title">{c.size.title}</h2>
+            <p class="intro" set:html={inline(c.size.lede)}></p>
+            <div class="table-scroll">
+              <table>
+                <caption class="sr-only">{c.size.title}</caption>
+                <thead>
+                  <tr>{c.size.headers.map((header) => <th scope="col">{header}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {c.size.rows.map((row, index) => (
+                    <tr class:list={{ 'is-total': index === c.size.rows.length - 1 }}>
+                      <th scope="row"><code>{row[0]}</code></th>
+                      <td class="num">{row[1]}</td>
+                      <td class="num">{row[2]}</td>
+                      <td class="num">{row[3]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="fine" set:html={inline(c.size.note)}></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="contents" aria-labelledby="contents-title">
+        <div class="page band-grid">
+          <header class="rail">
+            <span class="rail-index">{c.contents.index}</span>
+            <span class="rail-label">{c.contents.label}</span>
+          </header>
+          <div class="band-body">
+            <h2 id="contents-title">{c.contents.title}</h2>
+            <p class="intro" set:html={inline(c.contents.lede)}></p>
+            <div class="contents-grid">
+              <div>
+                <p class="mono-label">{c.contents.treeLabel}</p>
+                <pre class="tree"><code>{c.contents.tree.join('\n')}</code></pre>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <caption class="sr-only">{c.contents.title}</caption>
+                  <thead>
+                    <tr>{c.contents.headers.map((header) => <th scope="col">{header}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {c.contents.modules.map((module) => (
+                      <tr>
+                        <th scope="row"><code>{module.name}</code><span class="module-desc">{module.desc}</span></th>
+                        <td class="num">{module.size}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="fine" set:html={inline(c.contents.note)}></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="native" aria-labelledby="native-title">
+        <div class="page band-grid">
+          <header class="rail">
+            <span class="rail-index">{c.native.index}</span>
+            <span class="rail-label">{c.native.label}</span>
+          </header>
+          <div class="band-body">
+            <h2 id="native-title">{c.native.title}</h2>
+            <p class="intro" set:html={inline(c.native.lede)}></p>
+            <ul class="pattern-list">
+              {c.native.items.map((item) => (
+                <li class="pattern">
+                  <code>{item.code}</code>
+                  <p>{item.desc}</p>
+                </li>
+              ))}
+            </ul>
+            <p class="more"><a href={c.native.href}>{c.native.link} <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="close-title">
+        <div class="page close-grid">
+          <div>
+            <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span>{c.hero.kicker}</p>
+            <h2 id="close-title">{c.close.title}</h2>
+            <p class="intro" set:html={inline(c.close.lede)}></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href={c.close.primary.href}>{c.close.primary.label}</a>
+              <a class="btn btn-ghost" href={c.close.secondary.href}>{c.close.secondary.label}</a>
+            </div>
+          </div>
+          <div class="install">
+            <div class="install-head">
+              <span class="mono-label">{c.close.installLabel}</span>
+              <span class="mono-label">CDN</span>
+            </div>
+            <div class="install-row">
+              <code set:html={breakable(c.hero.installCode)}></code>
+              <button
+                class="copy"
+                type="button"
+                data-copy={c.hero.installCode}
+                data-copied-label={c.close.copied}
+                data-failed-label={c.close.copyFailed}
+              >{c.close.copy}</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page footer-inner">
+        <p class="lineage">
+          {c.footer.lineageBefore}<a href="https://github.com/nightrunner91/nightvue">{c.footer.lineageFirst}</a>{c.footer.lineageBetween}<a href="https://github.com/nightrunner91/nightpack">{c.footer.lineageSecond}</a>{c.footer.lineageAfter}
+        </p>
+        <div class="footer-meta">
+          <span>{c.footer.version}</span>
+          <a href="https://github.com/nightrunner91/nightcss/blob/main/LICENSE">{c.footer.license}</a>
+          <a href="https://github.com/nightrunner91/nightcss">{c.footer.github}</a>
+          <a href={c.footer.languageHref} hreflang={locale === 'ru' ? 'en' : 'ru'}>{c.footer.languageLabel}</a>
+        </div>
+      </div>
+    </footer>
+
+    <span class="sr-only" role="status" data-copy-status></span>
+
+    <script>
+      const root = document.documentElement;
+      const themeToggle = document.querySelector('[data-theme-toggle]');
+      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const copyStatus = document.querySelector('[data-copy-status]');
+
+      const storedTheme = () => {
+        try {
+          const value = localStorage.getItem('starlight-theme');
+          return value === 'light' || value === 'dark' ? value : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const paintTheme = (theme) => {
+        root.dataset.theme = theme;
+        if (!(themeToggle instanceof HTMLButtonElement)) return;
+        const label = theme === 'dark' ? themeToggle.dataset.labelLight : themeToggle.dataset.labelDark;
+        if (label) {
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.title = label;
+        }
+      };
+
+      paintTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+      if (themeToggle instanceof HTMLButtonElement) {
+        themeToggle.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('starlight-theme', next);
+          } catch {
+            /* storage can be unavailable; the toggle still works for this page */
+          }
+          paintTheme(next);
+        });
+      }
+
+      darkQuery.addEventListener('change', () => {
+        if (!storedTheme()) paintTheme(darkQuery.matches ? 'dark' : 'light');
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((button) => {
+        if (!(button instanceof HTMLButtonElement)) return;
+        const original = button.textContent ?? '';
+        button.addEventListener('click', async () => {
+          const text = button.dataset.copy ?? '';
+          try {
+            await navigator.clipboard.writeText(text);
+            button.textContent = button.dataset.copiedLabel ?? original;
+            if (copyStatus) copyStatus.textContent = button.dataset.copiedLabel ?? '';
+          } catch {
+            button.textContent = button.dataset.failedLabel ?? original;
+          }
+          window.setTimeout(() => {
+            button.textContent = original;
+          }, 1400);
+        });
+      });
+
+      const cascade = document.querySelector('[data-cascade]');
+      const override = document.querySelector('[data-override]');
+      if (cascade instanceof HTMLElement && override instanceof HTMLButtonElement) {
+        override.addEventListener('click', () => {
+          const on = override.getAttribute('aria-checked') !== 'true';
+          override.setAttribute('aria-checked', String(on));
+          cascade.classList.toggle('is-overridden', on);
+          const label = override.querySelector('[data-override-text]');
+          if (label) label.textContent = on ? (override.dataset.on ?? '') : (override.dataset.off ?? '');
+        });
+      }
+
+      const demo = document.getElementById('demo');
+      if (demo instanceof HTMLElement) {
+        const setAccent = (hue) => {
+          demo.style.setProperty(
+            '--nc-accent',
+            `light-dark(oklch(48% 0.12 ${hue}), oklch(78% 0.11 ${hue}))`,
+          );
+          demo.style.setProperty(
+            '--nc-accent-contrast',
+            `light-dark(oklch(99% 0 0), oklch(17% 0.012 ${hue}))`,
+          );
+        };
+
+        const setRadius = (px) => {
+          demo.style.setProperty('--nc-radius-md', `${px}px`);
+          demo.style.setProperty('--nc-radius-lg', `${px * 1.5}px`);
+        };
+
+        const setDensity = (px) => {
+          demo.style.setProperty('--nc-space-3', `${px * 0.75}px`);
+          demo.style.setProperty('--nc-space-4', `${px}px`);
+          demo.style.setProperty('--nc-space-5', `${px * 1.25}px`);
+        };
+
+        const setContrast = (level) => {
+          demo.style.setProperty(
+            '--nc-text',
+            `light-dark(oklch(${18 + level * 0.14}% 0 0), oklch(${60 + level * 0.4}% 0 0))`,
+          );
+          demo.style.setProperty(
+            '--nc-text-muted',
+            `light-dark(oklch(${44 + level * 0.12}% 0 0), oklch(${46 + level * 0.34}% 0 0))`,
+          );
+          demo.style.setProperty(
+            '--nc-border',
+            `light-dark(oklch(${90 - level * 0.12}% 0 0), oklch(${18 + level * 0.26}% 0 0))`,
+          );
+        };
+
+        const bind = (id, apply) => {
+          const input = document.getElementById(id);
+          if (!(input instanceof HTMLInputElement)) return;
+          const output = document.getElementById(input.dataset.output ?? '');
+          const unit = input.dataset.unit ?? '';
+          const run = () => {
+            apply(Number(input.value));
+            if (output) output.textContent = `${input.value}${unit}`;
+          };
+          input.addEventListener('input', run);
+          run();
+        };
+
+        bind('nc-accent', setAccent);
+        bind('nc-radius', setRadius);
+        bind('nc-density', setDensity);
+        bind('nc-contrast', setContrast);
+      }
+
+      const save = document.querySelector('[data-demo-save]');
+      if (save instanceof HTMLButtonElement) {
+        const original = save.textContent ?? '';
+        save.addEventListener('click', () => {
+          save.textContent = save.dataset.saved ?? original;
+          save.disabled = true;
+          window.setTimeout(() => {
+            save.textContent = original;
+            save.disabled = false;
+          }, 1200);
+        });
+      }
+    </script>
+  </body>
+</html>

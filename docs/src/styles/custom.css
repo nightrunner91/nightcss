@@ -1,18 +1,89 @@
-/* NightCSS dogfooding: the docs site is styled with NightCSS itself.
-   We import the built bundle (produced by `npm run build`) and then re-theme
-   it in the runtime through `--nc-*` tokens — no rebuild required. */
+/* NightCSS docs — the Starlight shell, re-cut as the same specimen sheet as
+   the landing page. The full bundle is imported so the live examples on the
+   content pages run on the real layout and utility classes; the rules below
+   keep Starlight's own shell out of the way. */
+
 @import '../../../dist/nightcss.css';
 
 :root {
-  --nc-accent: oklch(45% 0.15 185);
-  --nc-radius-md: 0.75rem;
+  color-scheme: light;
+
+  --nc-accent: oklch(45% 0.1 190);
+  --nc-accent-contrast: oklch(99% 0 0);
+  --nc-surface: oklch(97.4% 0.009 85);
+  --nc-surface-raised: oklch(94.2% 0.009 85);
+  --nc-text: oklch(21% 0.008 85);
+  --nc-text-muted: oklch(47% 0.012 85);
+  --nc-border: oklch(85% 0.012 85);
+  --nc-border-strong: oklch(72% 0.012 85);
+  --nc-ring: var(--nc-accent);
+
+  --nc-radius-sm: 2px;
+  --nc-radius-md: 2px;
+  --nc-radius-lg: 2px;
+  --nc-radius-xl: 2px;
+
+  /* Starlight tokens, mapped onto the NightCSS palette. */
+  --sl-color-white: var(--nc-text);
+  --sl-color-gray-1: var(--nc-text);
+  --sl-color-gray-2: var(--nc-text);
+  --sl-color-gray-3: var(--nc-text-muted);
+  --sl-color-gray-4: var(--nc-text-muted);
+  --sl-color-gray-5: var(--nc-border);
+  --sl-color-gray-6: var(--nc-surface-raised);
+  --sl-color-gray-7: var(--nc-surface-raised);
+  --sl-color-black: var(--nc-surface);
+
+  --sl-color-accent-low: color-mix(in oklch, var(--nc-accent) 10%, var(--nc-surface));
+  --sl-color-accent: var(--nc-accent);
+  --sl-color-accent-high: var(--nc-accent);
+
+  --sl-color-text: var(--nc-text);
+  --sl-color-text-accent: var(--nc-accent);
+  --sl-color-text-invert: var(--nc-accent-contrast);
+  --sl-color-bg: var(--nc-surface);
+  --sl-color-bg-nav: var(--nc-surface);
+  --sl-color-bg-sidebar: var(--nc-surface);
+  --sl-color-bg-inline-code: var(--nc-surface-raised);
+  --sl-color-bg-accent: var(--nc-accent);
+  --sl-color-hairline: var(--nc-border);
+  --sl-color-hairline-light: var(--nc-border);
+  --sl-color-hairline-shade: var(--nc-border);
+  --sl-color-backdrop-overlay: color-mix(in oklch, var(--nc-text) 45%, transparent);
+
+  --sl-font: var(--nc-font-sans);
+  --sl-font-mono: var(--nc-font-mono);
+
+  --sl-text-body: 1.0625rem;
+  --sl-line-height: 1.7;
+  --sl-line-height-headings: 1.15;
+  --sl-text-h1: clamp(2.4rem, 1.9rem + 2vw, 3.4rem);
+  --sl-text-h2: clamp(1.7rem, 1.45rem + 1vw, 2.25rem);
+  --sl-text-h3: 1.5rem;
+
+  --sl-content-width: 46rem;
+  --sl-sidebar-width: 17.5rem;
+  --sl-nav-height: 3.75rem;
 }
 
-/* Starlight also calls its navigation wrapper `.sidebar`, which collides with
-   the NightCSS layout primitive of the same name. Our primitive sets
-   `min-inline-size: 50%` on the last child; on Starlight's fixed sidebar pane
-   that widens it to half the viewport and it overlaps the article. Restore the
-   nav's neutral layout. This rule is unlayered, so it wins over NightCSS. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --nc-accent: oklch(78% 0.11 185);
+  --nc-accent-contrast: oklch(17% 0.012 185);
+  --nc-surface: oklch(16% 0.008 85);
+  --nc-surface-raised: oklch(20.5% 0.008 85);
+  --nc-text: oklch(93% 0.008 85);
+  --nc-text-muted: oklch(70% 0.01 85);
+  --nc-border: oklch(28% 0.01 85);
+  --nc-border-strong: oklch(42% 0.01 85);
+}
+
+/* Shell ------------------------------------------------------------------- */
+
+/* Starlight also calls its navigation wrapper `.sidebar`, which is a NightCSS
+   layout primitive. Restore the nav's own layout so the primitive cannot
+   stretch the fixed pane to half the viewport. */
 nav.sidebar {
   display: block;
   flex-wrap: nowrap;
@@ -26,9 +97,311 @@ nav.sidebar > :last-child {
   min-inline-size: 0;
 }
 
-/* Live `:has()` example on the native-patterns page. */
+/* Expressive Code wraps every block in `.frame`; NightCSS uses the same name
+   for its media-cropping primitive. Keep the code frames at content height. */
+.expressive-code .frame {
+  display: block;
+  overflow: visible;
+  aspect-ratio: auto;
+  justify-content: initial;
+  align-items: initial;
+}
+
+body {
+  background: var(--nc-surface);
+  color: var(--nc-text);
+  line-height: var(--sl-line-height);
+}
+
+header.header {
+  background: var(--nc-surface);
+  border-block-end: 1px solid var(--nc-border);
+  box-shadow: none;
+}
+
+.site-title {
+  gap: 0.5rem;
+  color: var(--nc-text);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.site-title::before {
+  content: '';
+  flex: none;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  background: var(--nc-accent);
+}
+
+.site-title:hover {
+  color: var(--nc-text);
+}
+
+.social-icons a {
+  color: var(--nc-text-muted);
+}
+
+.social-icons a:hover {
+  color: var(--nc-text);
+}
+
+site-search button[data-open-modal],
+.sl-menu-button {
+  border: 1px solid var(--nc-border);
+  border-radius: 2px;
+  background: var(--nc-surface-raised);
+  color: var(--nc-text-muted);
+  box-shadow: none;
+}
+
+site-search button[data-open-modal]:hover,
+.sl-menu-button:hover {
+  border-color: var(--nc-border-strong);
+  color: var(--nc-text);
+}
+
+starlight-theme-select select {
+  min-inline-size: 6.5rem;
+}
+
+@media (min-width: 50rem) {
+  starlight-theme-select {
+    min-inline-size: 7.5rem;
+  }
+
+  starlight-theme-select select {
+    inline-size: 100%;
+  }
+}
+
+#starlight__mobile-toc summary,
+#starlight__mobile-toc .toggle {
+  border-radius: 2px;
+}
+
+/* Sidebar ----------------------------------------------------------------- */
+
+.sidebar-pane {
+  background: var(--nc-surface);
+  border-inline-end: 1px solid var(--nc-border);
+}
+
+.sidebar-content {
+  padding-block-start: 1.25rem;
+}
+
+nav.sidebar .top-level > li + li {
+  margin-block-start: 1.25rem;
+}
+
+nav.sidebar summary .group-label .large,
+nav.sidebar summary .group-label {
+  color: var(--nc-text-muted);
+  font-family: var(--nc-font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+nav.sidebar summary .group-label .large {
+  font-size: inherit;
+}
+
+nav.sidebar .caret {
+  color: var(--nc-text-muted);
+}
+
+nav.sidebar a {
+  border-radius: 2px;
+  color: var(--nc-text-muted);
+  text-decoration: none;
+}
+
+nav.sidebar a:hover,
+nav.sidebar a:focus-visible {
+  background: var(--nc-surface-raised);
+  color: var(--nc-text);
+}
+
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover,
+nav.sidebar a[aria-current='page']:focus {
+  background: color-mix(in oklch, var(--nc-accent) 12%, transparent);
+  color: var(--nc-accent);
+  font-weight: 600;
+}
+
+nav.sidebar ul ul li {
+  border-inline-start-color: var(--nc-border);
+}
+
+/* Table of contents -------------------------------------------------------- */
+
+.right-sidebar-panel {
+  border-inline-start: 1px solid var(--nc-border);
+}
+
+#starlight__on-this-page,
+.right-sidebar summary .toggle {
+  color: var(--nc-text-muted);
+  font-family: var(--nc-font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.right-sidebar summary {
+  border: 1px solid var(--nc-border);
+  border-radius: 2px;
+  background: var(--nc-surface);
+}
+
+.right-sidebar a {
+  color: var(--nc-text-muted);
+  text-decoration: none;
+}
+
+.right-sidebar a:hover {
+  color: var(--nc-text);
+}
+
+.right-sidebar a[aria-current='true'] {
+  color: var(--nc-accent);
+}
+
+/* Content ----------------------------------------------------------------- */
+
+.sl-markdown-content {
+  font-size: var(--sl-text-body);
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6),
+.content-panel h1 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.content-panel h1 {
+  font-weight: 600;
+}
+
+.sl-markdown-content a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.sl-markdown-content :not(pre) > code {
+  padding: 0.12em 0.35em;
+  border: 1px solid var(--nc-border);
+  border-radius: 2px;
+  background: var(--nc-surface-raised);
+  color: var(--nc-text);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 2px solid var(--nc-accent);
+  color: var(--nc-text-muted);
+}
+
+.sl-markdown-content hr {
+  border-color: var(--nc-border);
+}
+
+.sl-markdown-content table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.sl-markdown-content :is(th, td) {
+  overflow-wrap: anywhere;
+}
+
+.sl-markdown-content th,
+.sl-markdown-content td {
+  border-color: var(--nc-border);
+}
+
+.sl-markdown-content th {
+  color: var(--nc-text-muted);
+  font-family: var(--nc-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Asides: note takes the accent; the rest keep their semantic colours. */
+.starlight-aside {
+  border-radius: 2px;
+}
+
+.starlight-aside--note {
+  --sl-color-asides-border: var(--nc-accent);
+  --sl-color-asides-text-accent: var(--nc-accent);
+  background: color-mix(in oklch, var(--nc-accent) 7%, var(--nc-surface));
+}
+
+.starlight-aside__title {
+  font-weight: 600;
+}
+
+/* Code frames ------------------------------------------------------------- */
+
+.expressive-code {
+  --ec-brdWd: 1px;
+  --ec-brdRad: 2px;
+  --ec-brdCol: var(--nc-border);
+  --ec-codeBg: var(--nc-surface-raised);
+  --ec-frm-frameBoxShdCssVal: none;
+  --ec-frm-edBg: var(--nc-surface-raised);
+  --ec-frm-trmBg: var(--nc-surface-raised);
+  --ec-frm-edTabBarBg: var(--nc-surface-raised);
+  --ec-frm-edActTabBg: var(--nc-surface);
+  --ec-frm-edActTabFg: var(--nc-text);
+  --ec-frm-edActTabIndBtmCol: var(--nc-accent);
+  --ec-frm-edTabBarBrdBtmCol: var(--nc-border);
+  --ec-frm-edTabBarBrdCol: var(--nc-border);
+  --ec-frm-inlBtnBg: transparent;
+  --ec-frm-inlBtnBrd: var(--nc-border);
+  --ec-frm-inlBtnFg: var(--nc-text-muted);
+  --ec-frm-tooltipSuccessBg: var(--nc-accent);
+  --ec-frm-tooltipSuccessFg: var(--nc-accent-contrast);
+  --ec-codeFontFml: var(--nc-font-mono);
+  --ec-codeFontSize: 0.875rem;
+}
+
+.expressive-code .frame {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* Pagination and footer ---------------------------------------------------- */
+
+.pagination-links a {
+  border: 1px solid var(--nc-border);
+  border-radius: 2px;
+  background: var(--nc-surface-raised);
+  box-shadow: none;
+}
+
+.pagination-links a:hover {
+  border-color: var(--nc-border-strong);
+}
+
+footer .meta {
+  color: var(--nc-text-muted);
+}
+
+/* Docs-only helpers ------------------------------------------------------- */
+
 .has-demo {
-  transition: border-color var(--nc-duration-fast) var(--nc-ease-standard),
+  transition:
+    border-color var(--nc-duration-fast) var(--nc-ease-standard),
     background-color var(--nc-duration-fast) var(--nc-ease-standard);
 }
 
@@ -37,7 +410,6 @@ nav.sidebar > :last-child {
   background: color-mix(in oklch, var(--nc-accent) 10%, transparent);
 }
 
-/* Docs-only helpers for live examples (tokens page color swatches). */
 .swatches {
   display: flex;
   flex-wrap: wrap;
@@ -54,8 +426,9 @@ nav.sidebar > :last-child {
 }
 
 .swatch span {
+  display: inline-block;
   inline-size: 2.5rem;
   block-size: 2.5rem;
-  border-radius: var(--nc-radius-md);
-  display: inline-block;
+  border-radius: 2px;
+  border: 1px solid var(--nc-border);
 }
