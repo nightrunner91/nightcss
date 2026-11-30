@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-0.1.0--alpha.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="Version">
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-6da55f?style=for-the-badge&logo=node.js" alt="Node Version">
 </p>
@@ -33,9 +33,12 @@
 - [Configuration](#configuration)
   - [Theming](#theming)
 - [Roadmap](#roadmap)
+- [Lineage](#lineage)
 - [Development](#development)
   - [Available Scripts](#available-scripts)
   - [Running Tests](#running-tests)
+  - [Releasing](#releasing)
+- [Changelog](#changelog)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -46,7 +49,7 @@ NightCSS is a drop-in CSS foundation. Link one stylesheet and your page gets a m
 It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript. NightCSS is a reimagining of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and [NightPack](https://github.com/nightrunner91/nightpack) projects for modern web development in 2026-2027.
 
 > [!NOTE]
-> NightCSS is pre-release (`0.1.0-alpha.0`). The current version ships tokens, the reset, base styles, theming, utility classes, layout primitives, the optional Sass subpackage, and a bilingual documentation site with a landing page.
+> `1.0.0` is the first stable release. Class names, `--nc-*` tokens, layer names, and package exports are now frozen public API: a rename or removal is a major release. The API is enforced by `tests/api-snapshot.json` in CI.
 
 ## Features
 
@@ -117,11 +120,17 @@ nightcss/
 │   └── build.mjs             # Lightning CSS build
 ├── tests/
 │   ├── size.mjs              # Size budget assertions
-│   └── layer-order.mjs       # Layer order and !important checks
+│   ├── layer-order.mjs       # Layer order and !important checks
+│   ├── scss.mjs              # Sass subpackage checks
+│   ├── api.mjs               # Frozen class/token API check
+│   ├── api-snapshot.json     # 1.0.0 public API snapshot
+│   └── docs.mjs              # axe + Playwright docs gate
+├── .changeset/               # Pending release notes
 ├── docs/                     # Astro Starlight docs + landing page
-├── tests/                    # size, layer-order, Sass, docs gates
 ├── package.json
 ├── LICENSE
+├── CHANGELOG.md
+├── CONTRIBUTING.md
 ├── README.md
 └── README.ru.md
 ```
@@ -150,7 +159,13 @@ This writes the compiled CSS to `dist/`, including the full bundle (`nightcss.cs
 
 ## Usage
 
-Add the compiled stylesheet to your page:
+From a CDN, pin the major version:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">
+```
+
+Or add the compiled stylesheet from a local build:
 
 ```html
 <link rel="stylesheet" href="dist/nightcss.css">
@@ -254,8 +269,19 @@ The theme follows the operating system's `color-scheme` automatically via `light
 
 ## Roadmap
 
-- **`0.1.0-alpha.0` (current)** — tokens, reset, base styles, theming, utility classes, layout primitives, the Sass subpackage, and a bilingual documentation site with a landing page and live Theme Lab.
-- **Next** — the `1.0.0` API freeze and publication, then archiving NightVue and NightPack.
+- **`1.0.0` (current)** — first stable release: tokens, reset, base styles, theming, utility classes, layout primitives, the Sass subpackage, and a bilingual documentation site with a landing page and live Theme Lab. The class and token API is frozen.
+- **Next** — adoption work: directory listings, CDN catalogs, and write-ups on the zero-build approach. Additive changes ship as minor releases; any rename or removal is a major release.
+
+## Lineage
+
+NightCSS is a reimagining of the author's earlier projects for modern CSS. It keeps the ideas worth keeping — the 4px spacing scale, the type and shadow scales — and drops the dead weight: the `!important`-laden color matrix, the flex grid with negative margins, and the legacy Sass API.
+
+| Project | Status | Legacy demo |
+|---|---|---|
+| [NightVue](https://github.com/nightrunner91/nightvue) | Archived (Vue 2 EOL) | [nightrunner91.github.io/nightvue](https://nightrunner91.github.io/nightvue/) |
+| [NightPack](https://github.com/nightrunner91/nightpack) | Archived (Webpack 4) | No public demo |
+
+The migration guide in the [documentation](https://nightrunner91.github.io/nightcss/migration/) maps the old classes, breakpoints, and Sass helpers to NightCSS.
 
 ## Development
 
@@ -265,13 +291,15 @@ The theme follows the operating system's `color-scheme` automatically via `light
 |---|---|
 | `npm run build` | Bundle and minify the CSS into `dist/` |
 | `npm run lint` | Lint the source CSS with Stylelint |
-| `npm test` | Run the size, layer-order, and Sass tests |
+| `npm test` | Run the size, layer, Sass, and API-freeze checks |
 | `npm run test:size` | Check the gzip size budget |
 | `npm run test:layers` | Verify layer order, `!important`-freedom, and no duplicate selectors |
 | `npm run test:scss` | Compile the Sass subpackage and verify it is modernized |
-| `npm run docs:dev` | Run the docs site with hot reload |
-| `npm run docs:build` | Build the docs site and landing page into `docs/dist` |
+| `npm run test:api` | Compare the compiled classes and `--nc-*` tokens with the frozen snapshot |
 | `npm run test:docs` | Run axe accessibility checks and Playwright screenshots on the built docs |
+| `npm run changeset` | Record a release note and bump type for unreleased changes |
+| `npm run version` | Apply pending changesets and update `CHANGELOG.md` |
+| `npm run release` | Publish unpublished versions with npm provenance |
 
 ### Running Tests
 
@@ -279,11 +307,25 @@ The theme follows the operating system's `color-scheme` automatically via `light
 npm test
 ```
 
-The suite asserts the core bundle stays under 8 KB gzip, the full bundle stays under 25 KB gzip, and that the layer order, `!important`-free guarantee, and duplicate-free output hold in the compiled CSS.
+The suite asserts the core bundle stays under 8 KB gzip, the full bundle stays under 25 KB gzip, and that the layer order, `!important`-free guarantee, and duplicate-free output hold in the compiled CSS. It also compiles the Sass subpackage and compares every compiled class and `--nc-*` token with `tests/api-snapshot.json`, so an accidental rename or removal fails before it ships.
+
+### Releasing
+
+Releases are managed with [Changesets](https://github.com/changesets/changesets):
+
+1. Add a changeset for every user-visible change: `npm run changeset`.
+2. Push to `main`. The release workflow opens a **Version Packages** pull request.
+3. Merge that pull request. The workflow publishes to npm with provenance, creates the git tag, and writes the GitHub release.
+
+The repository needs an `NPM_TOKEN` secret with publish rights. Version bumps in the pull request update `package.json` and `CHANGELOG.md`; do not edit them by hand.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
 ## Contributing
 
-Contributions are welcome. Please open an issue first to discuss the change you would like to make.
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and open an issue first to discuss the change you would like to make.
 
 1. Fork the project.
 2. Create a feature branch.

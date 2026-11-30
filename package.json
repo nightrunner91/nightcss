@@ -1,6 +1,6 @@
 {
   "name": "nightcss",
-  "version": "0.1.0-alpha.0",
+  "version": "1.0.0",
   "description": "A zero-build CSS foundation: layers, design tokens, reset, utilities, and layout primitives.",
   "type": "module",
   "license": "MIT",
@@ -8,6 +8,14 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nightrunner91/nightcss.git"
+  },
+  "homepage": "https://nightrunner91.github.io/nightcss/",
+  "bugs": {
+    "url": "https://github.com/nightrunner91/nightcss/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "exports": {
     ".": {
@@ -34,21 +42,26 @@
   "files": [
     "dist",
     "src/scss",
+    "CHANGELOG.md",
     "LICENSE",
     "README.md",
     "README.ru.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "changeset publish",
     "docs:dev": "npm run build && astro dev --root docs",
     "docs:build": "npm run build && astro build --root docs",
     "docs:preview": "astro preview --root docs",
     "prepublishOnly": "npm run build && npm test",
     "lint": "stylelint \"src/**/*.css\"",
-    "test": "node tests/size.mjs && node tests/layer-order.mjs && node tests/scss.mjs",
+    "test": "node tests/size.mjs && node tests/layer-order.mjs && node tests/scss.mjs && node tests/api.mjs",
     "test:size": "node tests/size.mjs",
     "test:layers": "node tests/layer-order.mjs",
     "test:scss": "node tests/scss.mjs",
+    "test:api": "node tests/api.mjs",
     "test:docs": "node tests/docs.mjs"
   },
   "keywords": [
@@ -65,6 +78,7 @@
   "devDependencies": {
     "@astrojs/starlight": "^0.43.2",
     "@axe-core/playwright": "^4.14.1",
+    "@changesets/cli": "^2.31.1",
     "astro": "^7.4.13",
     "lightningcss": "^1.29.0",
     "playwright": "^1.65.1",

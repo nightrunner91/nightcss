@@ -8,11 +8,12 @@ NightCSS поставляется как готовый CSS плюс опцио�
 
 ## CDN
 
-Подключите минифицированный бандл напрямую. Суффикс `@0.1.0-alpha.0` фиксирует
-точную версию; замените его на `@alpha`, чтобы следить за последним pre-release.
+Подключите минифицированный бандл напрямую. Суффикс `@1` фиксирует мажорную
+версию и получает обратносовместимые исправления и дополнения; для точной
+версии укажите `@1.0.0`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">
 ```
 
 Бандл также доступен как обычный (не минифицированный) файл
@@ -21,7 +22,7 @@ NightCSS поставляется как готовый CSS плюс опцио�
 ## npm
 
 ```bash
-npm install nightcss@alpha
+npm install nightcss
 ```
 
 Импортируйте весь фундамент из бандлера или из обычной CSS-точки входа:

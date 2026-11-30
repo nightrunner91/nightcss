@@ -8,11 +8,11 @@ build step, no config file, and no runtime dependency.
 
 ## CDN
 
-Link the minified bundle directly. The `@0.1.0-alpha.0` pins the exact version;
-replace it with `@alpha` to track the latest pre-release.
+Link the minified bundle directly. `@1` pins the major version and receives
+backward-compatible fixes and additions; pin `@1.0.0` for an exact version.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@0.1.0-alpha.0/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">
 ```
 
 The bundle is also available as a plain (non-minified) file at
@@ -21,7 +21,7 @@ The bundle is also available as a plain (non-minified) file at
 ## npm
 
 ```bash
-npm install nightcss@alpha
+npm install nightcss
 ```
 
 Import the whole foundation from a bundler or a plain CSS entry:
