@@ -10,7 +10,7 @@ are public API: any rename or removal is a major release.
 ## [1.0.0] - 2026-11-30
 
 The first stable release. The `0.1.0-alpha.0` API is unchanged; this release
-freezes it and publishes with npm provenance.
+freezes it.
 
 ### Added
 
@@ -49,8 +49,8 @@ freezes it and publishes with npm provenance.
 
 - Version bumped from `0.1.0-alpha.0` to `1.0.0`; the `alpha` npm tag is no
   longer the recommended install.
-- Releases are managed with [Changesets](https://github.com/changesets/changesets)
-  and published with `--provenance`.
+- Releases are managed with [Changesets](https://github.com/changesets/changesets).
+  The release workflow publishes with npm provenance once `NPM_TOKEN` is set.
 
 ### Fixed
 
