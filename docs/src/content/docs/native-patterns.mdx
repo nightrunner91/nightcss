@@ -6,9 +6,24 @@ description: Components without components — dialog, popover, details, select,
 NightCSS has no components. Native HTML now covers most of what framework widgets
 used to provide, and NightCSS styles the pieces to match. These patterns replace
 the usual `<Modal>`, `<Tooltip>`, and `<Accordion>` components with a few lines of
-plain HTML and CSS.
+plain HTML and CSS. Everything on this page is live — use the examples.
 
 ## `<dialog>` — a modal without a library
+
+<div class="cluster" style="margin-block: var(--nc-space-4)">
+  <button type="button" class="bg-accent text-accent-contrast rounded-md" style="border: 0; padding: 0.5rem 1rem" onclick="document.getElementById('nc-dialog-demo').showModal()">Open dialog</button>
+</div>
+
+<dialog id="nc-dialog-demo" class="rounded-lg border" style="padding: 0; max-inline-size: 24rem">
+  <form method="dialog" class="stack" style="padding: var(--nc-space-4)">
+    <h2 style="margin: 0">Delete project?</h2>
+    <p class="text-muted" style="margin: 0">This cannot be undone.</p>
+    <div class="flex justify-end gap-2">
+      <button value="cancel" class="border rounded-md" style="padding: 0.4rem 0.8rem; background: var(--nc-surface)">Cancel</button>
+      <button value="confirm" class="bg-accent text-accent-contrast rounded-md" style="border: 0; padding: 0.4rem 0.8rem">Delete</button>
+    </div>
+  </form>
+</dialog>
 
 ```html
 <button type="button" data-open-dialog>Open dialog</button>
@@ -19,7 +34,7 @@ plain HTML and CSS.
     <p class="text-muted">This cannot be undone.</p>
     <div class="flex justify-end gap-2">
       <button value="cancel">Cancel</button>
-      <button value="confirm" class="bg-accent text-accent-contrast rounded-md" style="border: 0; padding: 0.5rem 1rem">Delete</button>
+      <button value="confirm" class="bg-accent text-accent-contrast rounded-md">Delete</button>
     </div>
   </form>
 </dialog>
@@ -35,7 +50,17 @@ backdrop with `::backdrop` in your own CSS.
 
 ## `popover` — tooltips and menus with zero JavaScript
 
-The `popover` attribute gives a dismissible, top-layer popover with no JS:
+The `popover` attribute gives a dismissible, top-layer popover with no JS. Open
+this one, then click anywhere outside it or press `Esc`:
+
+<div class="cluster" style="margin-block: var(--nc-space-4)">
+  <button type="button" popovertarget="nc-popover-demo" class="border rounded-md" style="padding: 0.4rem 0.8rem; background: var(--nc-surface)">Actions</button>
+  <ul popover id="nc-popover-demo" class="border rounded-lg" style="padding: 0.5rem; margin: 0; list-style: none; background: var(--nc-surface-raised); box-shadow: var(--nc-shadow-md)">
+    <li><button type="button" class="border-0" style="padding: 0.35rem 0.6rem; background: transparent">Rename</button></li>
+    <li><button type="button" class="border-0" style="padding: 0.35rem 0.6rem; background: transparent">Duplicate</button></li>
+    <li><button type="button" class="border-0" style="padding: 0.35rem 0.6rem; background: transparent">Delete</button></li>
+  </ul>
+</div>
 
 ```html
 <button popovertarget="menu">Actions</button>
@@ -47,9 +72,15 @@ The `popover` attribute gives a dismissible, top-layer popover with no JS:
 </ul>
 ```
 
-Light-dismiss and `Esc` come built in.
+Light-dismiss and `Esc` come built in. Position the popover with anchor
+positioning (`position-anchor`, `anchor()`) or a wrapper in your own CSS.
 
 ## `<details>` — accordions and disclosures
+
+<details class="border rounded-md" style="padding: var(--nc-space-3); margin-block: var(--nc-space-4)">
+  <summary style="cursor: pointer; font-weight: var(--nc-weight-medium)">How does theming work?</summary>
+  <p class="text-muted" style="margin-block: var(--nc-space-2) 0">Override any <code>--nc-*</code> token on <code>:root</code>.</p>
+</details>
 
 ```html
 <details class="border rounded-md">
@@ -62,6 +93,15 @@ The `<summary>` marker can be styled with `summary::marker`, and `details[open]`
 targets the expanded state.
 
 ## `<select>` — a custom-select baseline
+
+<div class="cluster" style="margin-block: var(--nc-space-4)">
+  <label for="nc-plan">Plan</label>
+  <select id="nc-plan">
+    <option value="free">Free</option>
+    <option value="pro">Pro</option>
+    <option value="team">Team</option>
+  </select>
+</div>
 
 ```html
 <label for="plan">Plan</label>
@@ -78,7 +118,12 @@ dropdown stays keyboard- and touch-accessible.
 
 ## `:has()` — parent-aware styling
 
-`:has()` lets a container react to a descendant's state:
+`:has()` lets a container react to a descendant's state. Check the box:
+
+<label class="has-demo flex items-center gap-2 border rounded-md" style="padding: var(--nc-space-3); margin-block: var(--nc-space-4)">
+  <input type="checkbox" />
+  <span>Check this — the container border and tint follow the input state.</span>
+</label>
 
 ```css
 /* A form with a checked checkbox. */
@@ -104,6 +149,9 @@ label:has(+ input:focus) {
 
 NightCSS sets `field-sizing: content` on textareas, so they expand as you type
 instead of showing an internal scrollbar:
+
+<label for="nc-grow" style="display: block; margin-block: var(--nc-space-4) var(--nc-space-2)">Note</label>
+<textarea id="nc-grow" rows="1" placeholder="Type and watch it grow…" style="inline-size: 100%"></textarea>
 
 ```html
 <textarea rows="1" placeholder="Type and watch it grow…"></textarea>

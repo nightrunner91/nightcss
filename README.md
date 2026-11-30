@@ -14,6 +14,11 @@
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-6da55f?style=for-the-badge&logo=node.js" alt="Node Version">
 </p>
 
+<p align="center">
+  <a href="https://nightrunner91.github.io/nightcss/"><strong>Documentation</strong></a> ·
+  <a href="https://nightrunner91.github.io/nightcss/ru/">Документация на русском</a>
+</p>
+
 ## Table of Contents
 
 - [Project Overview](#project-overview)
@@ -113,6 +118,8 @@ nightcss/
 ├── tests/
 │   ├── size.mjs              # Size budget assertions
 │   └── layer-order.mjs       # Layer order and !important checks
+├── docs/                     # Astro Starlight docs + landing page
+├── tests/                    # size, layer-order, Sass, docs gates
 ├── package.json
 ├── LICENSE
 ├── README.md
@@ -262,6 +269,9 @@ The theme follows the operating system's `color-scheme` automatically via `light
 | `npm run test:size` | Check the gzip size budget |
 | `npm run test:layers` | Verify layer order, `!important`-freedom, and no duplicate selectors |
 | `npm run test:scss` | Compile the Sass subpackage and verify it is modernized |
+| `npm run docs:dev` | Run the docs site with hot reload |
+| `npm run docs:build` | Build the docs site and landing page into `docs/dist` |
+| `npm run test:docs` | Run axe accessibility checks and Playwright screenshots on the built docs |
 
 ### Running Tests
 

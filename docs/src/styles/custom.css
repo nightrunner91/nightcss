@@ -8,6 +8,35 @@
   --nc-radius-md: 0.75rem;
 }
 
+/* Starlight also calls its navigation wrapper `.sidebar`, which collides with
+   the NightCSS layout primitive of the same name. Our primitive sets
+   `min-inline-size: 50%` on the last child; on Starlight's fixed sidebar pane
+   that widens it to half the viewport and it overlaps the article. Restore the
+   nav's neutral layout. This rule is unlayered, so it wins over NightCSS. */
+nav.sidebar {
+  display: block;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+nav.sidebar > :first-child,
+nav.sidebar > :last-child {
+  flex-basis: auto;
+  flex-grow: 0;
+  min-inline-size: 0;
+}
+
+/* Live `:has()` example on the native-patterns page. */
+.has-demo {
+  transition: border-color var(--nc-duration-fast) var(--nc-ease-standard),
+    background-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.has-demo:has(input:checked) {
+  border-color: var(--nc-accent);
+  background: color-mix(in oklch, var(--nc-accent) 10%, transparent);
+}
+
 /* Docs-only helpers for live examples (tokens page color swatches). */
 .swatches {
   display: flex;

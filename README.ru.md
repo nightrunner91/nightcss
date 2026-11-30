@@ -14,6 +14,11 @@
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-6da55f?style=for-the-badge&logo=node.js" alt="Версия Node">
 </p>
 
+<p align="center">
+  <a href="https://nightrunner91.github.io/nightcss/"><strong>Documentation</strong></a> ·
+  <a href="https://nightrunner91.github.io/nightcss/ru/">Документация на русском</a>
+</p>
+
 ## Содержание
 
 - [Обзор проекта](#обзор-проекта)
@@ -113,6 +118,8 @@ nightcss/
 ├── tests/
 │   ├── size.mjs              # Проверка бюджета размера
 │   └── layer-order.mjs       # Проверка порядка слоёв и отсутствия !important
+├── docs/                     # Astro Starlight: документация и лендинг
+├── tests/                    # size, layer-order, Sass, docs-гейты
 ├── package.json
 ├── LICENSE
 ├── README.md
@@ -262,6 +269,9 @@ NightCSS настраивается исключительно через CSS cu
 | `npm run test:size` | Проверить бюджет размера в gzip |
 | `npm run test:layers` | Проверить порядок слоёв, отсутствие `!important` и дублей селекторов |
 | `npm run test:scss` | Скомпилировать Sass-сабпак и убедиться, что он осовременен |
+| `npm run docs:dev` | Запустить сайт документации с hot reload |
+| `npm run docs:build` | Собрать документацию и лендинг в `docs/dist` |
+| `npm run test:docs` | Прогнать axe-проверки и Playwright-скриншоты собранной документации |
 
 ### Запуск тестов
 

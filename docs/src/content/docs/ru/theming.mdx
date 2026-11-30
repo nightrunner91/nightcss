@@ -7,6 +7,11 @@ NightCSS настраивается целиком через custom properties.
 за операционной системой, её можно принудительно задать через `data-theme`, а
 любой токен переопределяется в рантайме.
 
+<div class="cluster" style="margin-block: var(--nc-space-4)">
+  <span class="rounded-md" style="padding: var(--nc-space-2) var(--nc-space-3); background: var(--nc-accent); color: var(--nc-accent-contrast)">Акцент по умолчанию</span>
+  <span class="rounded-md" style="--nc-accent: oklch(45% 0.2 300); padding: var(--nc-space-2) var(--nc-space-3); background: var(--nc-accent); color: white">&#45;&#45;nc-accent: oklch(45% 0.2 300)</span>
+</div>
+
 ## Автоматическая светлая и тёмная тема
 
 Цветовые токены написаны через `light-dark()`, а `:root` задаёт
@@ -76,4 +81,4 @@ NightCSS настраивается целиком через custom properties.
 | Размер шрифта (`text-*`) | `--text-size` |
 | Тень (`shadow-*`) | `--shadow` |
 
-Полный список семейств утилит — в разделе [Утилиты](/ru/utilities/).
+Полный список семейств утилит — в разделе [Утилиты](../utilities/).

@@ -7,6 +7,11 @@ NightCSS is themed entirely through custom properties. The theme follows the
 operating system by default, can be forced with `data-theme`, and any token can be
 overridden in the runtime.
 
+<div class="cluster" style="margin-block: var(--nc-space-4)">
+  <span class="rounded-md" style="padding: var(--nc-space-2) var(--nc-space-3); background: var(--nc-accent); color: var(--nc-accent-contrast)">Default accent</span>
+  <span class="rounded-md" style="--nc-accent: oklch(45% 0.2 300); padding: var(--nc-space-2) var(--nc-space-3); background: var(--nc-accent); color: white">&#45;&#45;nc-accent: oklch(45% 0.2 300)</span>
+</div>
+
 ## Automatic light and dark
 
 The color tokens are written with `light-dark()` and `:root` sets
@@ -74,4 +79,4 @@ values:
 | Font size (`text-*`) | `--text-size` |
 | Box shadow (`shadow-*`) | `--shadow` |
 
-See [Utilities](/utilities/) for the full list of utility families.
+See [Utilities](../utilities/) for the full list of utility families.

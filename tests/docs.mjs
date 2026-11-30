@@ -73,7 +73,15 @@ const ROUTES = [
   '/ru/native-patterns/',
 ];
 
-const SCREENSHOTS = ['/', '/ru/', '/theme-lab/', '/tokens/', '/layout/'];
+// [route, name, optional element selector]
+const SCREENSHOTS = [
+  ['/', 'home'],
+  ['/ru/', 'ru'],
+  ['/', 'theme-lab', '#theme-lab'],
+  ['/tokens/', 'tokens'],
+  ['/layout/', 'layout'],
+  ['/native-patterns/', 'native-patterns'],
+];
 
 async function main() {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -100,6 +108,10 @@ async function main() {
         // of its `aria-label="Search"` accessible name. This is an upstream
         // Starlight component, not NightCSS — skip it here.
         'label-content-name-mismatch',
+        // Expressive Code wraps every code block in an unlabelled
+        // `<pre role="region">`; several blocks per page make those regions
+        // non-unique. Also upstream, not our markup.
+        'landmark-unique',
       ])
       .analyze();
     const serious = results.violations.filter((v) =>
@@ -121,14 +133,45 @@ async function main() {
     }
   }
 
+  // Regression check: Starlight calls its nav wrapper `.sidebar`, the same name
+  // as a NightCSS layout primitive. The primitive's `min-inline-size: 50%` used
+  // to widen Starlight's fixed sidebar pane to half the viewport. Keep the pane
+  // at the width Starlight intends.
+  const sidebarProbe = await page.goto(`http://127.0.0.1:${port}${BASE}/tokens/`, {
+    waitUntil: 'networkidle',
+  });
+  if (sidebarProbe && sidebarProbe.ok()) {
+    const paneWidth = await page.evaluate(() => {
+      const pane = document.querySelector('.sidebar-pane');
+      return pane ? pane.getBoundingClientRect().width : 0;
+    });
+    const viewportWidth = page.viewportSize().width;
+    if (paneWidth > viewportWidth / 3) {
+      console.error(
+        `FAIL  sidebar pane is ${Math.round(paneWidth)}px wide on a ${viewportWidth}px viewport — NightCSS .sidebar collides with Starlight's nav`,
+      );
+      failed = true;
+    } else {
+      console.log(`PASS  sidebar pane width: ${Math.round(paneWidth)}px at ${viewportWidth}px viewport`);
+    }
+  }
+
   // Screenshots of key pages, uploaded as CI artifacts.
   await mkdir(shotsDir, { recursive: true });
-  for (const route of SCREENSHOTS) {
+  for (const [route, name, selector] of SCREENSHOTS) {
     const url = `http://127.0.0.1:${port}${BASE}${route}`;
-    await page.goto(url, { waitUntil: 'networkidle' });
-    const name = (route.replace(/\/+$/, '').replace(/\//g, '_') || 'home') + '.png';
-    await page.screenshot({ path: path.join(shotsDir, name), fullPage: true });
-    console.log(`SHOT  ${route} -> test-results/screenshots/${name}`);
+    const response = await page.goto(url, { waitUntil: 'networkidle' });
+    if (!response || response.status() >= 400) {
+      console.error(`FAIL  screenshot ${route}: HTTP ${response ? response.status() : 'no response'}`);
+      failed = true;
+      continue;
+    }
+    if (selector) {
+      await page.locator(selector).screenshot({ path: path.join(shotsDir, `${name}.png`) });
+    } else {
+      await page.screenshot({ path: path.join(shotsDir, `${name}.png`), fullPage: true });
+    }
+    console.log(`SHOT  ${route}${selector ?? ''} -> test-results/screenshots/${name}.png`);
   }
 
   await browser.close();

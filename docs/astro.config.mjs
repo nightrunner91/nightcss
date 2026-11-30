@@ -19,6 +19,9 @@ export default defineConfig({
         ru: { label: 'Русский', lang: 'ru' },
       },
       customCss: ['./src/styles/custom.css'],
+      editLink: {
+        baseUrl: 'https://github.com/nightrunner91/nightcss/edit/main/docs/',
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/nightrunner91/nightcss' },
       ],
