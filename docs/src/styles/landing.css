@@ -70,6 +70,16 @@
   --hero-grain-blend: multiply;
   --hero-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 
+  /* Aurora inside the accent line: deep enough colours to hold their own on
+     white type, with the brand blue as the resting tone and a gold tail. */
+  --text-aurora-base-1: #1c46b8;
+  --text-aurora-base-2: #4c1d95;
+  --text-aurora-base-3: #b8860b;
+  --text-aurora-1: #7c3aed;
+  --text-aurora-2: #d21f9c;
+  --text-aurora-3: #0891b2;
+  --text-aurora-4: #b8860b;
+
   --nc-surface: var(--bg);
   --nc-surface-raised: var(--surface);
   --nc-text: var(--ink);
@@ -105,6 +115,15 @@
   --hero-aura-blend: screen;
   --hero-grain-opacity: 0.16;
   --hero-grain-blend: screen;
+
+  /* The same aurora, lit from inside for the night edition. */
+  --text-aurora-base-1: #5ab9fc;
+  --text-aurora-base-2: #818cf8;
+  --text-aurora-base-3: #fbbf24;
+  --text-aurora-1: #a78bfa;
+  --text-aurora-2: #f472b6;
+  --text-aurora-3: #22d3ee;
+  --text-aurora-4: #fcd34d;
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
@@ -685,7 +704,7 @@ body.menu-open .site-header::before {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--t-display);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 0.95;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -697,10 +716,226 @@ body.menu-open .site-header::before {
 
 .h1-accent {
   color: var(--accent);
+  inline-size: fit-content;
+  margin-inline: auto;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 38%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.12em;
+}
+
+/* Aurora in the accent line, after Ostylowany's CSS aurora
+   (codepen.io/ostylowany/pen/vYzPVZL). There the blobs sit behind white type
+   and are masked by blend modes; here they are radial gradients clipped to the
+   glyphs, so the letterforms carry the colour without a background plate
+   cutting into the hero haze. Registered properties let each blob drift and
+   breathe on the pen's own keyframes and timings instead of snapping between
+   steps. */
+@property --text-aurora-x1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --text-aurora-y1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --text-aurora-x2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --text-aurora-y2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -50%;
+}
+
+@property --text-aurora-x3 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --text-aurora-y3 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --text-aurora-x4 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
+@property --text-aurora-y4 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 150%;
+}
+
+@property --text-aurora-rx {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 54%;
+}
+
+@property --text-aurora-ry {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 135%;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .h1-aurora {
+    color: transparent;
+    background-image:
+      radial-gradient(
+        calc(var(--text-aurora-rx) * 1.1) var(--text-aurora-ry) at
+          var(--text-aurora-x1) var(--text-aurora-y1),
+        var(--text-aurora-1),
+        transparent 64%
+      ),
+      radial-gradient(
+        calc(var(--text-aurora-rx) * 0.95)
+          calc(var(--text-aurora-ry) * 0.92) at var(--text-aurora-x2)
+          var(--text-aurora-y2),
+        var(--text-aurora-2),
+        transparent 62%
+      ),
+      radial-gradient(
+        calc(var(--text-aurora-rx) * 1.15)
+          calc(var(--text-aurora-ry) * 0.9) at var(--text-aurora-x3)
+          var(--text-aurora-y3),
+        var(--text-aurora-3),
+        transparent 64%
+      ),
+      radial-gradient(
+        calc(var(--text-aurora-rx) * 0.82)
+          calc(var(--text-aurora-ry) * 0.85) at var(--text-aurora-x4)
+          var(--text-aurora-y4),
+        var(--text-aurora-4),
+        transparent 58%
+      ),
+      linear-gradient(100deg,
+        var(--text-aurora-base-1),
+        var(--text-aurora-base-2) 55%,
+        var(--text-aurora-base-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+      text-aurora-1 12s ease-in-out infinite alternate,
+      text-aurora-2 12s ease-in-out infinite alternate,
+      text-aurora-3 8s ease-in-out infinite alternate,
+      text-aurora-4 24s ease-in-out infinite alternate,
+      text-aurora-shape 6s ease-in-out infinite;
+  }
+}
+
+@keyframes text-aurora-1 {
+
+  0%,
+  100% {
+    --text-aurora-x1: 100%;
+    --text-aurora-y1: 0%;
+  }
+
+  50% {
+    --text-aurora-x1: 25%;
+    --text-aurora-y1: 100%;
+  }
+
+  75% {
+    --text-aurora-x1: 75%;
+    --text-aurora-y1: 100%;
+  }
+}
+
+@keyframes text-aurora-2 {
+
+  0%,
+  100% {
+    --text-aurora-x2: 0%;
+    --text-aurora-y2: -50%;
+  }
+
+  60% {
+    --text-aurora-x2: 75%;
+    --text-aurora-y2: 100%;
+  }
+
+  85% {
+    --text-aurora-x2: 25%;
+    --text-aurora-y2: 100%;
+  }
+}
+
+@keyframes text-aurora-3 {
+
+  0%,
+  100% {
+    --text-aurora-x3: 0%;
+    --text-aurora-y3: 100%;
+  }
+
+  40% {
+    --text-aurora-x3: 75%;
+    --text-aurora-y3: 0%;
+  }
+
+  65% {
+    --text-aurora-x3: 50%;
+    --text-aurora-y3: 60%;
+  }
+}
+
+@keyframes text-aurora-4 {
+
+  0%,
+  100% {
+    --text-aurora-x4: 100%;
+    --text-aurora-y4: 150%;
+  }
+
+  50% {
+    --text-aurora-x4: 60%;
+    --text-aurora-y4: 100%;
+  }
+
+  90% {
+    --text-aurora-x4: 75%;
+    --text-aurora-y4: 50%;
+  }
+}
+
+@keyframes text-aurora-shape {
+
+  0%,
+  100% {
+    --text-aurora-rx: 54%;
+    --text-aurora-ry: 135%;
+  }
+
+  25% {
+    --text-aurora-rx: 62%;
+    --text-aurora-ry: 122%;
+  }
+
+  50% {
+    --text-aurora-rx: 48%;
+    --text-aurora-ry: 152%;
+  }
+
+  75% {
+    --text-aurora-rx: 68%;
+    --text-aurora-ry: 128%;
+  }
 }
 
 :lang(ru) .hero h1 {
@@ -741,7 +976,7 @@ body.menu-open .site-header::before {
   border-block-start: 1px solid var(--line);
 }
 
-.hero-facts > div {
+.hero-facts>div {
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -770,6 +1005,7 @@ body.menu-open .site-header::before {
     opacity: 0;
     transform: translateY(18px);
   }
+
   to {
     opacity: 1;
     transform: none;
@@ -790,7 +1026,7 @@ body.menu-open .site-header::before {
 
 /* ---------------------------------------------------------------- sections */
 
-main > section {
+main>section {
   position: relative;
   min-block-size: 100svh;
   padding-block: var(--padt) var(--padb);
@@ -1650,7 +1886,7 @@ main > section {
   margin: 0;
 }
 
-.tree-block > .mono {
+.tree-block>.mono {
   display: block;
   margin-block-end: 8px;
   color: var(--muted);
@@ -1779,7 +2015,7 @@ main > section {
   box-shadow: 0 14px 32px -26px color-mix(in srgb, var(--ink) 32%, transparent);
 }
 
-.native-card > :not(.native-fx) {
+.native-card> :not(.native-fx) {
   position: relative;
   z-index: 2;
 }
@@ -1821,13 +2057,11 @@ main > section {
   inline-size: 150%;
   padding-block-end: 150%;
   border-radius: 50%;
-  background-image: conic-gradient(
-    from 205deg at 50% 50%,
-    transparent 0deg,
-    var(--accent) 25deg,
-    color-mix(in srgb, var(--accent) 18%, transparent) 295deg,
-    transparent 360deg
-  );
+  background-image: conic-gradient(from 205deg at 50% 50%,
+      transparent 0deg,
+      var(--accent) 25deg,
+      color-mix(in srgb, var(--accent) 18%, transparent) 295deg,
+      transparent 360deg);
   filter: blur(35px);
   opacity: var(--fcx-shine-opacity);
   transform: translateX(-50%);
@@ -1844,12 +2078,10 @@ main > section {
   overflow: hidden;
   opacity: 0;
   transition: opacity 0.7s var(--ease);
-  mask-image: radial-gradient(
-    circle at 62% 0%,
-    #000 0%,
-    #000 12%,
-    transparent 58%
-  );
+  mask-image: radial-gradient(circle at 62% 0%,
+      #000 0%,
+      #000 12%,
+      transparent 58%);
 }
 
 .native-card:hover .native-fx-board {
@@ -1951,6 +2183,7 @@ main > section {
 }
 
 @keyframes fcx-tile {
+
   0%,
   12.5%,
   100% {
@@ -2084,7 +2317,7 @@ main > section {
   letter-spacing: -0.01em;
 }
 
-.native-card > p {
+.native-card>p {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
@@ -2299,7 +2532,7 @@ main > section {
   padding-block: 96px 48px;
 }
 
-.closing > .wrap {
+.closing>.wrap {
   display: flex;
   flex-direction: column;
   min-block-size: calc(100svh - 144px);
@@ -2474,6 +2707,7 @@ main > section {
 }
 
 @media (max-width: 1100px) {
+
   .nav-docs,
   .nav-github {
     display: none;
@@ -2595,7 +2829,7 @@ main > section {
     font-size: 17px;
   }
 
-  .native-card > p {
+  .native-card>p {
     font-size: 14px;
   }
 
@@ -2951,7 +3185,7 @@ main > section {
 }
 
 @media (max-width: 639px) {
-  main > section {
+  main>section {
     block-size: auto;
     min-block-size: 100svh;
   }
@@ -2978,6 +3212,7 @@ main > section {
 }
 
 @media (pointer: coarse) {
+
   .btn,
   .copy,
   .icon-button,
