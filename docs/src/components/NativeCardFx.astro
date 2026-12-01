@@ -1,0 +1,18 @@
+---
+// Decorative hover layer for the native-pattern cards. Ports the tile board,
+// drawn grid lines and conic sheen from Aaron Iker's "Card hover effect".
+---
+
+<div class="native-fx" aria-hidden="true">
+  <span class="native-fx-shine"></span>
+  <span class="native-fx-board">
+    {
+      Array.from({ length: 10 }, (_, i) => (
+        <span class:list={["native-fx-tile", `tile-${i + 1}`]} />
+      ))
+    }
+    <span class="native-fx-line line-1"></span>
+    <span class="native-fx-line line-2"></span>
+    <span class="native-fx-line line-3"></span>
+  </span>
+</div>

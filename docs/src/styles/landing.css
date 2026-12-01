@@ -1787,6 +1787,8 @@ main > section {
 }
 
 .native-card {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1794,14 +1796,292 @@ main > section {
   padding: 16px;
   border: 1px solid var(--line);
   background: var(--surface);
+  overflow: hidden;
   transition:
-    transform var(--dur) var(--ease),
-    border-color var(--dur) var(--ease);
+    border-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
 }
 
 .native-card:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--line-strong));
+  box-shadow: 0 14px 32px -26px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+.native-card > :not(.native-fx) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hover layer: sheen, tile board and drawn grid, adapted from
+   https://codepen.io/aaroniker/pen/yLEPJXj */
+.native-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  --fcx-shine-opacity: 0.1;
+  --fcx-tile: color-mix(in srgb, var(--accent) 4%, transparent);
+  --fcx-line: color-mix(in srgb, var(--accent) 6%, var(--line-strong));
+}
+
+:root[data-theme='dark'] .native-fx {
+  --fcx-shine-opacity: 0.12;
+  --fcx-tile: color-mix(in srgb, var(--accent) 5%, transparent);
+  --fcx-line: color-mix(in srgb, var(--accent) 7%, var(--line-strong));
+}
+
+.native-fx-shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+}
+
+.native-fx-shine::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 55%;
+  inline-size: 150%;
+  padding-block-end: 150%;
+  border-radius: 50%;
+  background-image: conic-gradient(
+    from 205deg at 50% 50%,
+    transparent 0deg,
+    var(--accent) 25deg,
+    color-mix(in srgb, var(--accent) 18%, transparent) 295deg,
+    transparent 360deg
+  );
+  filter: blur(35px);
+  opacity: var(--fcx-shine-opacity);
+  transform: translateX(-50%);
+}
+
+.native-card:hover .native-fx-shine {
+  opacity: 1;
+}
+
+.native-fx-board {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+  mask-image: radial-gradient(
+    circle at 62% 0%,
+    #000 0%,
+    #000 12%,
+    transparent 58%
+  );
+}
+
+.native-card:hover .native-fx-board {
+  opacity: 1;
+}
+
+.native-fx-tile {
+  position: absolute;
+  background-color: var(--fcx-tile);
+  animation: fcx-tile 8s infinite;
+  opacity: 0;
+}
+
+.native-fx-tile.tile-4,
+.native-fx-tile.tile-6,
+.native-fx-tile.tile-10 {
+  animation-delay: -2s;
+}
+
+.native-fx-tile.tile-3,
+.native-fx-tile.tile-5,
+.native-fx-tile.tile-8 {
+  animation-delay: -4s;
+}
+
+.native-fx-tile.tile-2,
+.native-fx-tile.tile-9 {
+  animation-delay: -6s;
+}
+
+.native-fx-tile.tile-1 {
+  top: 0;
+  left: 0;
+  block-size: 10%;
+  inline-size: 22.5%;
+}
+
+.native-fx-tile.tile-2 {
+  top: 0;
+  left: 22.5%;
+  block-size: 10%;
+  inline-size: 27.5%;
+}
+
+.native-fx-tile.tile-3 {
+  top: 0;
+  left: 50%;
+  block-size: 10%;
+  inline-size: 27.5%;
+}
+
+.native-fx-tile.tile-4 {
+  top: 0;
+  left: 77.5%;
+  block-size: 10%;
+  inline-size: 22.5%;
+}
+
+.native-fx-tile.tile-5 {
+  top: 10%;
+  left: 0;
+  block-size: 22.5%;
+  inline-size: 22.5%;
+}
+
+.native-fx-tile.tile-6 {
+  top: 10%;
+  left: 22.5%;
+  block-size: 22.5%;
+  inline-size: 27.5%;
+}
+
+.native-fx-tile.tile-7 {
+  top: 10%;
+  left: 50%;
+  block-size: 22.5%;
+  inline-size: 27.5%;
+}
+
+.native-fx-tile.tile-8 {
+  top: 10%;
+  left: 77.5%;
+  block-size: 22.5%;
+  inline-size: 22.5%;
+}
+
+.native-fx-tile.tile-9 {
+  top: 32.5%;
+  left: 50%;
+  block-size: 22.5%;
+  inline-size: 27.5%;
+}
+
+.native-fx-tile.tile-10 {
+  top: 32.5%;
+  left: 77.5%;
+  block-size: 22.5%;
+  inline-size: 22.5%;
+}
+
+@keyframes fcx-tile {
+  0%,
+  12.5%,
+  100% {
+    opacity: 1;
+  }
+
+  25%,
+  82.5% {
+    opacity: 0;
+  }
+}
+
+.native-fx-line {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+
+.native-fx-line::before,
+.native-fx-line::after {
+  content: '';
+  position: absolute;
+  background-color: var(--fcx-line);
+  transition: transform 0.7s var(--ease);
+}
+
+.native-fx-line::before {
+  left: 0;
+  right: 0;
+  block-size: 1px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.native-fx-line::after {
+  top: 0;
+  bottom: 0;
+  inline-size: 1px;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+.native-fx-line.line-1::before {
+  top: 10%;
+}
+
+.native-fx-line.line-1::after {
+  left: 22.5%;
+}
+
+.native-fx-line.line-1::before,
+.native-fx-line.line-1::after {
+  transition-delay: 0.3s;
+}
+
+.native-fx-line.line-2::before {
+  top: 32.5%;
+}
+
+.native-fx-line.line-2::after {
+  left: 50%;
+}
+
+.native-fx-line.line-2::before,
+.native-fx-line.line-2::after {
+  transition-delay: 0.15s;
+}
+
+.native-fx-line.line-3::before {
+  top: 55%;
+}
+
+.native-fx-line.line-3::after {
+  right: 22.5%;
+}
+
+.native-card:hover .native-fx-line {
+  opacity: 1;
+  transition-duration: 0.6s;
+}
+
+.native-card:hover .native-fx-line::before {
+  transform: scaleX(1);
+}
+
+.native-card:hover .native-fx-line::after {
+  transform: scaleY(1);
+}
+
+.native-card:hover .native-fx-line.line-1::before,
+.native-card:hover .native-fx-line.line-1::after {
+  transition-delay: 0s;
+}
+
+.native-card:hover .native-fx-line.line-2::before,
+.native-card:hover .native-fx-line.line-2::after {
+  transition-delay: 0.15s;
+}
+
+.native-card:hover .native-fx-line.line-3::before,
+.native-card:hover .native-fx-line.line-3::after {
+  transition-delay: 0.3s;
 }
 
 .native-head {
@@ -1892,9 +2172,9 @@ main > section {
 
 .has-card {
   transition:
-    transform var(--dur) var(--ease),
-    border-color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
+    border-color 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
 }
 
 .has-card:has(input:checked) {
