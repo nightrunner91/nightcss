@@ -105,65 +105,6 @@ const en = {
       note: 'The right pane loads the real bundle. The left pane loads nothing.',
     },
   },
-  cascade: {
-    title: 'The cascade has a fixed order.',
-    lede: 'Five layers load in a fixed order. Your own unlayered CSS sits above all of them, so the last word is always yours.',
-    steps: [
-      {
-        title: 'CSS reset layer',
-        body: 'Box-sizing, margins and media defaults start from zero. Nothing inherits a surprise.',
-        plate: {
-          label: 'Plate 01 / reset',
-          raw: 'Browser box',
-          clean: 'nightcss.reset',
-          rawMeta: 'margin 8px · content-box',
-          cleanMeta: 'margin 0 · border-box',
-        },
-      },
-      {
-        title: 'CSS token layer',
-        body: 'Colour, type, space and radius become custom properties. Change a value once; every rule reads it.',
-        plate: {
-          label: 'Plate 02 / tokens',
-          tokens: [
-            ['--nc-accent', '#2456d6'],
-            ['--nc-text', '#26251e'],
-            ['--nc-space-4', '16px'],
-            ['--nc-radius-md', '4px'],
-            ['--nc-text-base', '17px'],
-            ['--nc-leading-normal', '1.5'],
-          ],
-        },
-      },
-      {
-        title: 'Layer order',
-        body: 'Reset, tokens, base, layout, utilities. One fixed order, no !important in the bundle.',
-        plate: {
-          label: 'Plate 03 / layers',
-          yours: 'your CSS — unlayered',
-          wins: 'wins',
-          rows: [
-            ['nightcss.utilities', 'spacing, flex, type, colour'],
-            ['nightcss.layout', 'container, grid, stack, cluster'],
-            ['nightcss.base', 'elements, forms, media'],
-            ['nightcss.tokens', 'custom properties'],
-            ['nightcss.reset', 'box-sizing, margins, media'],
-          ],
-        },
-      },
-      {
-        title: 'Your CSS',
-        body: 'Your CSS sits outside every layer. The same selector wins, and the last word is yours.',
-        plate: {
-          label: 'Plate 04 / yours',
-          base: 'base layer',
-          yours: 'your CSS',
-          code: '.sample a { color: var(--nc-text); }',
-          note: 'Same selector. No !important.',
-        },
-      },
-    ],
-  },
   tokens: {
     title: 'CSS tokens.',
     lede: 'Every colour, space and radius is a --nc-* custom property. Move a control; the specimen re-renders at runtime.',
@@ -287,11 +228,6 @@ const en = {
   close: {
     title: 'One line, then your own CSS.',
     lede: 'Link the file, override a token, and keep writing the styles only your product needs.',
-    installLabel: 'Install and first override',
-    code: '@import "nightcss";\n:root { --nc-accent: oklch(52% 0.19 264); }',
-    copy: 'Copy',
-    copied: 'Copied',
-    copyFailed: 'Select and copy',
     primary: { label: 'Get started', href: docs.en },
     secondary: { label: 'View source', href: github },
     word: 'nightcss',
@@ -410,65 +346,6 @@ const ru = {
       },
       note: 'Правая панель загружает настоящий бандл. Левая — ничего.',
     },
-  },
-  cascade: {
-    title: 'У каскада фиксированный порядок.',
-    lede: 'Пять слоёв загружаются в фиксированном порядке. Ваш CSS вне слоёв стоит выше всех, поэтому последнее слово всегда за вами.',
-    steps: [
-      {
-        title: 'Слой CSS reset',
-        body: 'Box-sizing, отступы и медиа начинаются с нуля. Ничего не наследует сюрприз.',
-        plate: {
-          label: 'Пластина 01 / сброс',
-          raw: 'Блок браузера',
-          clean: 'nightcss.reset',
-          rawMeta: 'margin 8px · content-box',
-          cleanMeta: 'margin 0 · border-box',
-        },
-      },
-      {
-        title: 'Слой CSS-токенов',
-        body: 'Цвет, типографика, отступы и радиусы становятся кастомными свойствами. Поменяйте значение один раз — его прочитает каждое правило.',
-        plate: {
-          label: 'Пластина 02 / токены',
-          tokens: [
-            ['--nc-accent', '#2456d6'],
-            ['--nc-text', '#26251e'],
-            ['--nc-space-4', '16px'],
-            ['--nc-radius-md', '4px'],
-            ['--nc-text-base', '17px'],
-            ['--nc-leading-normal', '1.5'],
-          ],
-        },
-      },
-      {
-        title: 'Порядок слоёв',
-        body: 'Reset, tokens, base, layout, utilities. Один фиксированный порядок, ни одного !important в бандле.',
-        plate: {
-          label: 'Пластина 03 / слои',
-          yours: 'ваш CSS — вне слоёв',
-          wins: 'побеждает',
-          rows: [
-            ['nightcss.utilities', 'отступы, flex, типографика, цвет'],
-            ['nightcss.layout', 'container, grid, stack, cluster'],
-            ['nightcss.base', 'элементы, формы, медиа'],
-            ['nightcss.tokens', 'кастомные свойства'],
-            ['nightcss.reset', 'box-sizing, отступы, медиа'],
-          ],
-        },
-      },
-      {
-        title: 'Ваш CSS',
-        body: 'Ваш CSS стоит вне слоёв. Тот же селектор побеждает, и последнее слово за вами.',
-        plate: {
-          label: 'Пластина 04 / ваш CSS',
-          base: 'базовый слой',
-          yours: 'ваш CSS',
-          code: '.sample a { color: var(--nc-text); }',
-          note: 'Тот же селектор. Без !important.',
-        },
-      },
-    ],
   },
   tokens: {
     title: 'CSS-токены.',
@@ -593,11 +470,6 @@ const ru = {
   close: {
     title: 'Одна строка, дальше ваш CSS.',
     lede: 'Подключите файл, переопределите токен и пишите только те стили, которые нужны продукту.',
-    installLabel: 'Установка и первое переопределение',
-    code: '@import "nightcss";\n:root { --nc-accent: oklch(52% 0.19 264); }',
-    copy: 'Копировать',
-    copied: 'Скопировано',
-    copyFailed: 'Скопируйте вручную',
     primary: { label: 'Начать', href: docs.ru },
     secondary: { label: 'Исходники', href: github },
     word: 'nightcss',
