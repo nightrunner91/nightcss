@@ -110,6 +110,17 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 180ms;
 
+  /* Hero haze: three blurred colour fields under a grain plate. Light mode
+     reads as a pale print wash; dark mode lights up like the night sky. */
+  --hero-aura-1: color-mix(in srgb, #6328da 50%, transparent);
+  --hero-aura-2: color-mix(in srgb, #ff1bf1 26%, transparent);
+  --hero-aura-3: color-mix(in srgb, #008cea 44%, transparent);
+  --hero-aura-opacity: 0.7;
+  --hero-aura-blend: multiply;
+  --hero-grain-opacity: 0.22;
+  --hero-grain-blend: multiply;
+  --hero-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+
   --nc-surface: var(--bg);
   --nc-surface-raised: var(--surface);
   --nc-text: var(--ink);
@@ -137,6 +148,14 @@
   --line-strong: #3b4558;
   --accent: #5ab9fc;
   --accent-ink: #0a0d14;
+
+  --hero-aura-1: color-mix(in srgb, #6328da 62%, transparent);
+  --hero-aura-2: color-mix(in srgb, #ff1bf1 34%, transparent);
+  --hero-aura-3: color-mix(in srgb, #008cea 52%, transparent);
+  --hero-aura-opacity: 0.65;
+  --hero-aura-blend: screen;
+  --hero-grain-opacity: 0.16;
+  --hero-grain-blend: screen;
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
@@ -639,6 +658,42 @@ svg {
   background-size: 80px 80px;
   mask-image: linear-gradient(to bottom, #000 0%, transparent 84%);
   pointer-events: none;
+}
+
+/* Grainy gradient field, after LukyVJ's pen: three blurred colour pools
+   (violet, magenta, blue) under an SVG-noise plate. The element builds no
+   stacking context of its own, so the blend modes see the page background. */
+.hero-aura {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.hero-aura::before,
+.hero-aura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.hero-aura::before {
+  background:
+    radial-gradient(38% 44% at 20% 6%, var(--hero-aura-1), transparent 72%),
+    radial-gradient(32% 38% at 84% 0%, var(--hero-aura-2), transparent 74%),
+    radial-gradient(46% 48% at 52% 112%, var(--hero-aura-3), transparent 70%);
+  filter: blur(56px);
+  opacity: var(--hero-aura-opacity);
+  mix-blend-mode: var(--hero-aura-blend);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 100%);
+}
+
+.hero-aura::after {
+  background-image: var(--hero-grain);
+  background-size: 220px 220px;
+  opacity: var(--hero-grain-opacity);
+  mix-blend-mode: var(--hero-grain-blend);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 96%);
 }
 
 .hero-wrap {
