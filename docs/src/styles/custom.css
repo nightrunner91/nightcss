@@ -318,8 +318,25 @@ nav.sidebar ul ul li {
 }
 
 .sl-markdown-content table {
+  display: table;
   inline-size: 100%;
+  overflow: visible;
   border-collapse: collapse;
+}
+
+/* Starlight makes tables horizontally scrollable. Long token values then hide
+   behind a scrollbar that keyboard users cannot reach, so let them wrap and
+   keep the table inside the content column instead. */
+.sl-markdown-content :is(th, td) code {
+  white-space: normal;
+}
+
+/* On wider screens keep token and class names on one line; only the
+   description/value column needs to wrap. */
+@media (min-width: 48rem) {
+  .sl-markdown-content :is(th, td):first-child code {
+    white-space: nowrap;
+  }
 }
 
 .sl-markdown-content :is(th, td) {
