@@ -2195,27 +2195,6 @@ main > section {
   color: var(--accent);
 }
 
-/* ---------------------------------------------------------------- theme wipe */
-
-.theme-wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  pointer-events: none;
-  clip-path: circle(0 at var(--x) var(--y));
-  transition:
-    clip-path 430ms var(--ease),
-    opacity 220ms ease;
-}
-
-.theme-wipe.is-on {
-  clip-path: circle(150% at var(--x) var(--y));
-}
-
-.theme-wipe.is-out {
-  opacity: 0;
-}
-
 /* ---------------------------------------------------------------- responsive */
 
 @media (max-width: 1199px) {

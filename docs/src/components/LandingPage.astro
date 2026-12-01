@@ -47,7 +47,6 @@ const tokenCode = (
 };
 
 const initialCode = tokenCode(225, 4, 16, 55);
-const momentSrc = `${base}assets/moments/moments.js`;
 ---
 
 <!doctype html>
@@ -122,9 +121,6 @@ const momentSrc = `${base}assets/moments/moments.js`;
       type="font/woff2"
       crossorigin
     />
-    <link rel="modulepreload" href={momentSrc} />
-    <link rel="modulepreload" href={`${base}assets/moments/lib.js`} />
-    <link rel="modulepreload" href={`${base}assets/moments/pinned-chapters/moment.js`} />
     <script is:inline>
       (() => {
         try {
@@ -141,9 +137,6 @@ const momentSrc = `${base}assets/moments/moments.js`;
         }
       })();
       document.documentElement.classList.add("m-enter");
-      document.documentElement.classList.add('mo-js');
-      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 1400);
-      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
     </script>
   </head>
   <body class="landing">
@@ -1026,27 +1019,10 @@ const momentSrc = `${base}assets/moments/moments.js`;
       };
 
       if (themeToggle instanceof HTMLButtonElement) {
-        themeToggle.addEventListener('click', () => {
-          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            paintTheme(next);
-            saveTheme(next);
-            return;
-          }
-          const rect = themeToggle.getBoundingClientRect();
-          const wipe = document.createElement('div');
-          wipe.className = 'theme-wipe';
-          wipe.style.setProperty('--x', `${rect.left + rect.width / 2}px`);
-          wipe.style.setProperty('--y', `${rect.top + rect.height / 2}px`);
-          wipe.style.background = next === 'dark' ? '#0a0d14' : '#dfdedb';
-          document.body.append(wipe);
-          requestAnimationFrame(() => wipe.classList.add('is-on'));
-          window.setTimeout(() => {
-            paintTheme(next);
-            saveTheme(next);
-            wipe.classList.add('is-out');
-            window.setTimeout(() => wipe.remove(), 260);
-          }, 430);
+        themeToggle.addEventListener("click", () => {
+          const next = root.dataset.theme === "dark" ? "light" : "dark";
+          paintTheme(next);
+          saveTheme(next);
         });
       }
 
@@ -1319,6 +1295,5 @@ const momentSrc = `${base}assets/moments/moments.js`;
       mountSpecimen(rawHost, false);
       mountSpecimen(styledHost, true);
     </script>
-    <script type="module" src={momentSrc}></script>
   </body>
 </html>
