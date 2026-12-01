@@ -279,92 +279,140 @@ const momentSrc = `${base}assets/moments/moments.js`;
       <section
         class="section section--cascade"
         id="cascade"
-        style="--h: 2"
-        data-moment="pinned-chapters"
         aria-labelledby="cascade-title"
       >
-        <div class="wrap mo-pc__grid">
-          <div class="mo-pc__text">
-            <header class="sec-head">
-              <p class="folio">{c.cascade.folio}</p>
-              <h2 id="cascade-title">{c.cascade.title}</h2>
-              <p class="lead" set:html={inline(c.cascade.lede)}></p>
-            </header>
+        <div class="wrap">
+          <header class="sec-head">
+            <h2 id="cascade-title">{c.cascade.title}</h2>
+            <p class="lead" set:html={inline(c.cascade.lede)} />
+          </header>
 
-            <ol class="mo-pc__steps">
-              {c.cascade.steps.map((step, index) => (
-                <li class="mo-pc__step">
-                  <h3>{step.title}</h3>
-                  <p set:html={inline(step.body)}></p>
-                  <figure class="mo-pc__visual" data-ui>
-                    <div class:list={['plate', `plate--${index}`]}>
-                      <span class="plate-label">{step.plate.label}</span>
-                      {index === 0 && (
-                        <div class="reset-compare">
-                          <div class="reset-box reset-box--raw">
-                            <span class="reset-name">{step.plate.raw}</span>
-                            <span class="reset-meta">{step.plate.rawMeta}</span>
-                          </div>
-                          <span class="reset-arrow" aria-hidden="true">→</span>
-                          <div class="reset-box reset-box--clean">
-                            <span class="reset-name">{step.plate.clean}</span>
-                            <span class="reset-meta">{step.plate.cleanMeta}</span>
-                          </div>
-                        </div>
-                      )}
-                      {index === 1 && (
-                        <div class="token-grid">
-                          {step.plate.tokens.map(([name, value]) => (
-                            <div class="token-cell">
-                              <span class="token-swatch" aria-hidden="true"></span>
-                              <code>{name}</code>
-                              <span>{value}</span>
+          <div class="cascade-tabs" data-cascade-tabs>
+            <div
+              class="cascade-tablist"
+              role="tablist"
+              aria-label={locale === "ru" ? "Шаги каскада" : "Cascade steps"}
+            >
+              {
+                c.cascade.steps.map((step, index) => (
+                  <button
+                    class="cascade-tab"
+                    type="button"
+                    role="tab"
+                    id={`cascade-tab-${index}`}
+                    aria-controls={`cascade-panel-${index}`}
+                    aria-selected={index === 0 ? "true" : "false"}
+                    tabindex={index === 0 ? 0 : -1}
+                  >
+                    <span class="cascade-tab-num">0{index + 1}</span>
+                    <span class="cascade-tab-title">{step.title}</span>
+                  </button>
+                ))
+              }
+            </div>
+
+            <div class="cascade-panels">
+              {
+                c.cascade.steps.map((step, index) => (
+                  <div
+                    class="cascade-panel"
+                    role="tabpanel"
+                    id={`cascade-panel-${index}`}
+                    aria-labelledby={`cascade-tab-${index}`}
+                    hidden={index !== 0}
+                  >
+                    <p class="cascade-body" set:html={inline(step.body)} />
+                    <figure class="cascade-visual" data-ui>
+                      <div class:list={["plate", `plate--${index}`]}>
+                        <span class="plate-label">{step.plate.label}</span>
+                        {index === 0 && (
+                          <div class="reset-compare">
+                            <div class="reset-box reset-box--raw">
+                              <span class="reset-name">{step.plate.raw}</span>
+                              <span class="reset-meta">
+                                {step.plate.rawMeta}
+                              </span>
                             </div>
-                          ))}
-                        </div>
-                      )}
-                      {index === 2 && (
-                        <div class="layer-stack">
-                          <div class="layer-yours">
-                            <span>{step.plate.yours}</span>
-                            <span class="layer-wins">{step.plate.wins}</span>
-                          </div>
-                          {step.plate.rows.map(([layer, what]) => (
-                            <div class="layer-row">
-                              <code>{layer}</code>
-                              <span>{what}</span>
+                            <span class="reset-arrow" aria-hidden="true">
+                              →
+                            </span>
+                            <div class="reset-box reset-box--clean">
+                              <span class="reset-name">{step.plate.clean}</span>
+                              <span class="reset-meta">
+                                {step.plate.cleanMeta}
+                              </span>
                             </div>
-                          ))}
-                        </div>
-                      )}
-                      {index === 3 && (
-                        <div class="yours-plate">
-                          <div class="yours-row">
-                            <span class="yours-tag">{step.plate.base}</span>
-                            <a class="sample-link sample-link--base" href="#cascade" tabindex="-1">A link</a>
                           </div>
-                          <div class="yours-row">
-                            <span class="yours-tag yours-tag--accent">{step.plate.yours}</span>
-                            <a class="sample-link sample-link--yours" href="#cascade" tabindex="-1">A link</a>
+                        )}
+                        {index === 1 && (
+                          <div class="token-grid">
+                            {step.plate.tokens.map(([name, value]) => (
+                              <div class="token-cell">
+                                <span class="token-swatch" aria-hidden="true" />
+                                <code>{name}</code>
+                                <span>{value}</span>
+                              </div>
+                            ))}
                           </div>
-                          <div class="yours-rule">
-                            <span>{step.plate.base}</span>
-                            <code>{'.sample a { color: var(--nc-accent); }'}</code>
+                        )}
+                        {index === 2 && (
+                          <div class="layer-stack">
+                            <div class="layer-yours">
+                              <span>{step.plate.yours}</span>
+                              <span class="layer-wins">{step.plate.wins}</span>
+                            </div>
+                            {step.plate.rows.map(([layer, what]) => (
+                              <div class="layer-row">
+                                <code>{layer}</code>
+                                <span>{what}</span>
+                              </div>
+                            ))}
                           </div>
-                          <div class="yours-rule yours-rule--accent">
-                            <span>{step.plate.yours}</span>
-                            <code>{step.plate.code}</code>
+                        )}
+                        {index === 3 && (
+                          <div class="yours-plate">
+                            <div class="yours-row">
+                              <span class="yours-tag">{step.plate.base}</span>
+                              <a
+                                class="sample-link sample-link--base"
+                                href="#cascade"
+                                tabindex="-1"
+                              >
+                                A link
+                              </a>
+                            </div>
+                            <div class="yours-row">
+                              <span class="yours-tag yours-tag--accent">
+                                {step.plate.yours}
+                              </span>
+                              <a
+                                class="sample-link sample-link--yours"
+                                href="#cascade"
+                                tabindex="-1"
+                              >
+                                A link
+                              </a>
+                            </div>
+                            <div class="yours-rule">
+                              <span>{step.plate.base}</span>
+                              <code>
+                                {".sample a { color: var(--nc-accent); }"}
+                              </code>
+                            </div>
+                            <div class="yours-rule yours-rule--accent">
+                              <span>{step.plate.yours}</span>
+                              <code>{step.plate.code}</code>
+                            </div>
+                            <p class="yours-note">{step.plate.note}</p>
                           </div>
-                          <p class="yours-note">{step.plate.note}</p>
-                        </div>
-                      )}
-                    </div>
-                  </figure>
-                </li>
-              ))}
-            </ol>
+                        )}
+                      </div>
+                    </figure>
+                  </div>
+                ))
+              }
+            </div>
           </div>
-          <div class="mo-pc__visuals" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -954,8 +1002,41 @@ const momentSrc = `${base}assets/moments/moments.js`;
         });
       });
 
-      const specimen = document.getElementById('specimen-markup');
-      const bundle = document.getElementById('nc-bundle');
+      const cascadeTabs = document.querySelector("[data-cascade-tabs]");
+      if (cascadeTabs instanceof HTMLElement) {
+        const tabs = [...cascadeTabs.querySelectorAll('[role="tab"]')];
+        const panels = [...cascadeTabs.querySelectorAll('[role="tabpanel"]')];
+        const select = (index, focus = false) => {
+          tabs.forEach((tab, n) => {
+            const on = n === index;
+            tab.setAttribute("aria-selected", String(on));
+            tab.tabIndex = on ? 0 : -1;
+            if (panels[n]) panels[n].hidden = !on;
+            if (on && focus) tab.focus();
+          });
+        };
+        tabs.forEach((tab, index) =>
+          tab.addEventListener("click", () => select(index)),
+        );
+        cascadeTabs.addEventListener("keydown", (event) => {
+          if (!(event instanceof KeyboardEvent)) return;
+          const current = tabs.indexOf(document.activeElement);
+          if (current < 0) return;
+          let next = current;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown")
+            next = (current + 1) % tabs.length;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
+            next = (current - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          select(next, true);
+        });
+      }
+
+      const specimen = document.getElementById("specimen-markup");
+      const bundle = document.getElementById("nc-bundle");
       const rawHost = document.querySelector('[data-specimen="raw"]');
       const styledHost = document.querySelector('[data-specimen="styled"]');
 
