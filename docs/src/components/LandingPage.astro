@@ -1035,6 +1035,25 @@ const initialCode = tokenCode(225, 4, 16, 55);
           if (!storedTheme()) paintTheme(event.matches ? "dark" : "light");
         });
 
+      const siteHeader = document.querySelector(".site-header");
+      if (siteHeader instanceof HTMLElement) {
+        let headerTick = false;
+        const syncHeader = () => {
+          headerTick = false;
+          siteHeader.classList.toggle("is-scrolled", window.scrollY > 0);
+        };
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (headerTick) return;
+            headerTick = true;
+            window.requestAnimationFrame(syncHeader);
+          },
+          { passive: true },
+        );
+        syncHeader();
+      }
+
       document.querySelectorAll("[data-copy]").forEach((button) => {
         if (!(button instanceof HTMLButtonElement)) return;
         const original = button.textContent ?? "";
