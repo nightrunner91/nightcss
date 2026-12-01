@@ -93,6 +93,10 @@
   --nc-radius-sm: 2px;
   --nc-radius-md: 4px;
   --nc-radius-lg: 6px;
+
+  /* The closing wave keeps the pen's black ink but lays it on at print-wash
+     strength: a tint, not an accent. */
+  --wave-opacity: 0.06;
 }
 
 :root[data-theme='dark'] {
@@ -2530,6 +2534,29 @@ main>section {
   position: relative;
   min-block-size: 100svh;
   padding-block: 96px 48px;
+}
+
+/* RGBJOY's striped wave, anchored to the bottom of the last screen. Upright
+   stripes on a 100px pitch, painted as ink and washed down to a tint. */
+.closing-wave {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: -1;
+  block-size: min(80svh, 780px);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.closing-wave-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: var(--wave-opacity);
+}
+
+:root[data-theme='dark'] .closing-wave-svg {
+  filter: invert(1);
 }
 
 .closing>.wrap {

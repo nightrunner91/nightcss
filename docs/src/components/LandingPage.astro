@@ -48,6 +48,11 @@ const tokenCode = (
 };
 
 const initialCode = tokenCode(225, 4, 16, 55);
+
+/* The closing wave is RGBJOY's "Pure SVG wave" (codepen.io/rgbjoy/pen/KGjKMr):
+   a striped tile clipped by a sine path that drifts sideways. The stripes are
+   upright here instead of diagonal, and the tint stays washed out, so the wave
+   grounds the footer instead of shouting. */
 ---
 
 <!doctype html>
@@ -788,6 +793,21 @@ const initialCode = tokenCode(225, 4, 16, 55);
     </main>
 
     <footer class="closing" id="close" aria-labelledby="close-title">
+      <div class="closing-wave" aria-hidden="true">
+        <svg class="closing-wave-svg">
+          <defs>
+            <pattern
+              id="wave-stripes"
+              patternUnits="userSpaceOnUse"
+              width="100"
+              height="200"
+            >
+              <rect x="0" y="0" width="50" height="200" fill="#000" />
+            </pattern>
+          </defs>
+          <path class="closing-wave-path" fill="url(#wave-stripes)" d="" />
+        </svg>
+      </div>
       <div class="wrap">
         <div class="closing-main">
           <div class="closing-cta">
@@ -1047,6 +1067,86 @@ const initialCode = tokenCode(225, 4, 16, 55);
           { passive: true },
         );
         syncHeader();
+      }
+
+      /* The pen's wave loop, unchanged: one point per pixel, the sine centered
+         in the svg, the path filled down to the bottom edge, the phase stepped
+         four pixels a frame. It rests off screen and under reduced motion. */
+      const waveSvg = document.querySelector(".closing-wave-svg");
+      const wavePathEl = document.querySelector(".closing-wave-path");
+      if (
+        waveSvg instanceof SVGSVGElement &&
+        wavePathEl instanceof SVGPathElement
+      ) {
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const waveHeight = 60;
+        const frequency = 200;
+        const speed = 4 / 3;
+        let width = 0;
+        let height = 0;
+        let tick = 0;
+        let frame = 0;
+
+        const paintWave = () => {
+          let d = "M";
+          for (let x = 0; x <= width; x += 1) {
+            const y =
+              height / 2 + waveHeight * Math.sin((x + tick) / frequency);
+            d += `${x === 0 ? "" : " L"}${x},${y.toFixed(1)}`;
+          }
+          wavePathEl.setAttribute(
+            "d",
+            `${d}L${width},${height} L0,${height} Z`,
+          );
+          tick += speed;
+        };
+
+        const measure = () => {
+          width = waveSvg.clientWidth;
+          height = waveSvg.clientHeight;
+        };
+
+        const tickWave = () => {
+          paintWave();
+          frame = window.requestAnimationFrame(tickWave);
+        };
+
+        const startWave = () => {
+          if (frame || motion.matches) return;
+          measure();
+          frame = window.requestAnimationFrame(tickWave);
+        };
+
+        const stopWave = () => {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        };
+
+        measure();
+        paintWave();
+
+        if ("IntersectionObserver" in window) {
+          const watcher = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) startWave();
+              else stopWave();
+            },
+            { rootMargin: "200px 0px" },
+          );
+          watcher.observe(waveSvg);
+        } else {
+          startWave();
+        }
+
+        window.addEventListener("resize", () => {
+          measure();
+          if (!frame) paintWave();
+        });
+
+        motion.addEventListener("change", () => {
+          if (motion.matches) stopWave();
+          else startWave();
+        });
       }
 
       document.querySelectorAll("[data-copy]").forEach((button) => {
