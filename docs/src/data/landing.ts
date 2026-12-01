@@ -15,8 +15,6 @@ const nativeHref = {
   ru: '/nightcss/ru/native-patterns/',
 };
 
-const layers = ['reset', 'tokens', 'base', 'layout', 'utilities'];
-
 const sizeRows = [
   ['reset.css', '0.5', '0.3', '0.2', '0.3'],
   ['tokens.css', '2.8', '1.0', '0.9', '1.0'],
@@ -66,8 +64,6 @@ const en = {
     titleBefore: 'The CSS foundation',
     titleAccent: 'in one file.',
     lede: 'A reset, design tokens, layout primitives and utilities in 5.3 KB gzip. No config, no JavaScript, no build step.',
-    installLabel: 'First line',
-    installCode: '@import "nightcss";',
     copy: 'Copy',
     copied: 'Copied',
     copyFailed: 'Select and copy',
@@ -79,21 +75,6 @@ const en = {
       { value: '6', label: 'modules' },
       { value: 'MIT', label: 'licence' },
     ],
-    ring: {
-      label: 'Fig. 01',
-      top: 'one import',
-      bottom: 'every element',
-    },
-    specimen: {
-      label: 'Specimen 01 / 1:1',
-      title: 'One file, every element.',
-      body: 'Headings, links, code and forms, styled by the base layer.',
-      link: 'A link',
-      code: 'code',
-      button: 'Button',
-      input: 'Input',
-      chips: layers,
-    },
   },
   install: {
     folio: '01 / Install',
@@ -358,8 +339,6 @@ const ru = {
     titleBefore: 'CSS-фундамент',
     titleAccent: 'в одном файле.',
     lede: 'Сброс, дизайн-токены, layout-примитивы и утилиты в 5,3 КБ gzip. Без конфига, без JavaScript, без сборки.',
-    installLabel: 'Первая строка',
-    installCode: '@import "nightcss";',
     copy: 'Копировать',
     copied: 'Скопировано',
     copyFailed: 'Скопируйте вручную',
@@ -371,21 +350,6 @@ const ru = {
       { value: '6', label: 'модулей' },
       { value: 'MIT', label: 'лицензия' },
     ],
-    ring: {
-      label: 'Рис. 01',
-      top: 'один импорт',
-      bottom: 'каждый элемент',
-    },
-    specimen: {
-      label: 'Образец 01 / 1:1',
-      title: 'Один файл, каждый элемент.',
-      body: 'Заголовки, ссылки, код и формы, оформленные базовым слоем.',
-      link: 'ссылка',
-      code: 'код',
-      button: 'Кнопка',
-      input: 'Поле',
-      chips: layers,
-    },
   },
   install: {
     folio: '01 / Установка',

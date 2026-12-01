@@ -1,7 +1,8 @@
 ---
-import bundleCss from '../../../dist/nightcss.min.css?raw';
-import '../styles/landing.css';
-import { landing, type Locale } from '../data/landing';
+import bundleCss from "../../../dist/nightcss.min.css?raw";
+import "../styles/landing.css";
+import MoonMark from "./MoonMark.astro";
+import { landing, type Locale } from "../data/landing";
 
 interface Props {
   locale: Locale;
@@ -99,29 +100,23 @@ const momentSrc = `${base}assets/moments/moments.js`;
       <div class="wrap header-inner">
         <a class="skip-link" href="#main">{c.skip}</a>
         <a class="brand" href={homeHref} aria-label="NightCSS">
-          <svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true">
-            <circle cx="102" cy="72" r="52" fill="currentColor"></circle>
-            <circle cx="82" cy="58" r="52" fill="var(--bg)"></circle>
-            <circle cx="80" cy="80" r="60" fill="none" stroke="currentColor" stroke-width="2" opacity=".28"></circle>
-          </svg>
-          <span>NightCSS</span>
+          <MoonMark id="brand-moon" class="brand-mark" />
+          <span class="brand-name">NightCSS</span>
         </a>
 
-        <nav class="nav-links" aria-label={locale === 'ru' ? 'Основная навигация' : 'Primary'}>
-          <a href="#install">{c.nav.install}</a>
-          <a href="#cascade">{c.nav.cascade}</a>
-          <a href="#tokens">{c.nav.tokens}</a>
-          <a href="#native">{c.nav.native}</a>
-        </nav>
-
         <div class="nav-actions">
-          <a class="nav-link nav-docs" href={c.hero.primary.href}>{c.nav.docs}</a>
-          <a class="nav-link nav-github" href="https://github.com/nightrunner91/nightcss">{c.nav.github}</a>
+          <a class="nav-link nav-docs" href={c.hero.primary.href}
+            >{c.nav.docs}</a
+          >
+          <a
+            class="nav-link nav-github"
+            href="https://github.com/nightrunner91/nightcss">{c.nav.github}</a
+          >
           <a
             class="nav-lang"
             href={c.nav.languageHref}
-            hreflang={locale === 'ru' ? 'en' : 'ru'}
-            lang={locale === 'ru' ? 'en' : 'ru'}
+            hreflang={locale === "ru" ? "en" : "ru"}
+            lang={locale === "ru" ? "en" : "ru"}
             title={c.nav.languageTitle}>{c.nav.languageLabel}</a
           >
           <button
@@ -132,25 +127,46 @@ const momentSrc = `${base}assets/moments/moments.js`;
             data-label-light={c.nav.themeLight}
             aria-label={c.nav.themeDark}
           >
-            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <svg
+              class="theme-icon theme-icon-sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+              <path
+                d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"
+              ></path>
             </svg>
-            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path>
+            <svg
+              class="theme-icon theme-icon-moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"
+              ></path>
             </svg>
           </button>
-          <a class="btn btn-primary nav-cta" href={c.hero.primary.href}>{c.nav.getStarted}</a>
+          <a class="btn btn-primary nav-cta" href={c.hero.primary.href}
+            >{c.nav.getStarted}</a
+          >
           <button
             class="icon-button menu-toggle"
             type="button"
             aria-expanded="false"
             aria-controls="menu"
-            aria-label={locale === 'ru' ? 'Меню' : 'Menu'}
+            aria-label={locale === "ru" ? "Меню" : "Menu"}
             data-menu-toggle
           >
-            <span class="sr-only" aria-hidden="true">{locale === 'ru' ? 'Меню' : 'Menu'}</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            <span class="sr-only" aria-hidden="true"
+              >{locale === "ru" ? "Меню" : "Menu"}</span
+            >
+            <svg viewBox="0 0 24 24" aria-hidden="true"
+              ><path
+                d="M3 7h18M3 17h18"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"></path></svg
+            >
           </button>
         </div>
       </div>
@@ -158,14 +174,11 @@ const momentSrc = `${base}assets/moments/moments.js`;
 
     <main id="main">
       <section class="hero" data-enter aria-labelledby="hero-title">
+        <div class="hero-moon" aria-hidden="true">
+          <MoonMark id="hero-moon" />
+        </div>
         <div class="wrap hero-wrap">
           <div class="hero-inner hero-text">
-            <p class="kicker">
-              <span class="dot" aria-hidden="true"></span>
-              {c.hero.kicker}
-
-            </p>
-
             <h1 id="hero-title">
               <span class="h1-line">{c.hero.titleBefore}</span>
               <span class="h1-line h1-accent">{c.hero.titleAccent}</span>
@@ -173,58 +186,36 @@ const momentSrc = `${base}assets/moments/moments.js`;
 
             <div class="hero-lower">
               <div class="hero-copy">
-                <p class="lead" set:html={inline(c.hero.lede)}></p>
+                <p class="lead" set:html={inline(c.hero.lede)} />
                 <div class="actions">
-                  <a class="btn btn-primary btn--arrow" href={c.hero.primary.href} aria-label={c.hero.primary.label}>
+                  <a
+                    class="btn btn-primary btn--arrow"
+                    href={c.hero.primary.href}
+                    aria-label={c.hero.primary.label}
+                  >
                     {c.hero.primary.label}
                   </a>
-                  <a class="btn btn-ghost" href={c.hero.secondary.href}>{c.hero.secondary.label}</a>
+                  <a class="btn btn-ghost" href={c.hero.secondary.href}
+                    >{c.hero.secondary.label}</a
+                  >
                 </div>
 
                 <dl class="hero-facts">
-                  {c.hero.facts.map((fact) => (
-                    <div>
-                      <dt>{fact.label}</dt>
-                      <dd>{fact.value}</dd>
-                    </div>
-                  ))}
+                  {
+                    c.hero.facts.map((fact) => (
+                      <div>
+                        <dt>{fact.label}</dt>
+                        <dd>{fact.value}</dd>
+                      </div>
+                    ))
+                  }
                 </dl>
               </div>
-
-              <figure class="night-card" data-ui>
-                <div class="night-bar">
-                  <span class="mono">{c.hero.specimen.label}</span>
-                  <span class="live"><span class="live-dot" aria-hidden="true"></span>live</span>
-                </div>
-                <div class="night-body">
-                  <span class="night-aa" aria-hidden="true">Aa</span>
-                  <div class="night-specimen">
-                    <p class="night-title">{c.hero.specimen.title}</p>
-                    <p class="night-copy">{c.hero.specimen.body}</p>
-                    <p class="night-line">
-                      <span class="night-link">{c.hero.specimen.link}</span>
-                      <code>{c.hero.specimen.code}</code>
-                    </p>
-                    <div class="night-row">
-                      <span class="night-btn">{c.hero.specimen.button}</span>
-                      <span class="night-input">{c.hero.specimen.input}</span>
-                    </div>
-                  </div>
-                </div>
-                <ul class="layer-chips">
-                  {c.hero.specimen.chips.map((chip, index) => (
-                    <li class:list={{ 'is-active': index === 2 }}>{chip}</li>
-                  ))}
-                </ul>
-              </figure>
-            </div>
-
-            <div class="hero-install" data-ui>
-              <code>{c.hero.installCode}</code>
             </div>
           </div>
         </div>
       </section>
+
 
       <section class="section section--install" id="install" aria-labelledby="install-title">
         <div class="wrap">
@@ -666,26 +657,44 @@ const momentSrc = `${base}assets/moments/moments.js`;
           </nav>
         </div>
 
-      <div class="menu-wrap" id="menu" data-menu hidden>
-        <div class="menu-panel">
-          <div class="menu-head">
-            <span class="mono">NightCSS</span>
-            <button class="icon-button" type="button" data-menu-close aria-label={locale === 'ru' ? 'Закрыть меню' : 'Close menu'}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
-            </button>
+          <div class="menu-wrap" id="menu" data-menu hidden>
+            <div class="menu-panel">
+              <div class="menu-head">
+                <span class="mono">NightCSS</span>
+                <button
+                  class="icon-button"
+                  type="button"
+                  data-menu-close
+                  aria-label={locale === "ru" ? "Закрыть меню" : "Close menu"}
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"
+                    ><path
+                      d="M5 5l14 14M19 5L5 19"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"></path></svg
+                  >
+                </button>
+              </div>
+              <nav
+                class="menu-links"
+                aria-label={locale === "ru" ? "Мобильная навигация" : "Mobile"}
+              >
+                <a href={c.hero.primary.href}>{c.nav.docs}</a>
+                <a href="https://github.com/nightrunner91/nightcss"
+                  >{c.nav.github}</a
+                >
+                <a
+                  href={c.nav.languageHref}
+                  hreflang={locale === "ru" ? "en" : "ru"}
+                  >{c.nav.languageTitle}</a
+                >
+              </nav>
+              <a class="btn btn-primary menu-cta" href={c.hero.primary.href}
+                >{c.nav.getStarted}</a
+              >
+            </div>
           </div>
-          <nav class="menu-links" aria-label={locale === 'ru' ? 'Мобильная навигация' : 'Mobile'}>
-            <a href="#install">{c.nav.install}</a>
-            <a href="#cascade">{c.nav.cascade}</a>
-            <a href="#tokens">{c.nav.tokens}</a>
-            <a href="#native">{c.nav.native}</a>
-            <a href={c.hero.primary.href}>{c.nav.docs}</a>
-            <a href="https://github.com/nightrunner91/nightcss">{c.nav.github}</a>
-            <a href={c.nav.languageHref} hreflang={locale === 'ru' ? 'en' : 'ru'}>{c.nav.languageTitle}</a>
-          </nav>
-          <a class="btn btn-primary menu-cta" href={c.hero.primary.href}>{c.nav.getStarted}</a>
-        </div>
-      </div>
 
       <dialog class="native-dialog" id="native-dialog" aria-labelledby="native-dialog-title">
         <form method="dialog">
