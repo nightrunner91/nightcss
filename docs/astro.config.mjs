@@ -9,6 +9,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://nightrunner91.github.io',
   base: '/nightcss/',
+  devToolbar: { enabled: false },
   integrations: [
     starlight({
       title: 'NightCSS',

@@ -1,4 +1,5 @@
 ---
+import bundleCss from '../../../dist/nightcss.min.css?raw';
 import '../styles/landing.css';
 import { landing, type Locale } from '../data/landing';
 
@@ -8,32 +9,55 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = landing[locale];
-const homeHref = locale === 'ru' ? '/nightcss/ru/' : '/nightcss/';
+const base = import.meta.env.BASE_URL;
+const homeHref = locale === 'ru' ? `${base}ru/` : base;
 const canonical =
   locale === 'ru'
     ? 'https://nightrunner91.github.io/nightcss/ru/'
     : 'https://nightrunner91.github.io/nightcss/';
 
 const escapeHtml = (value: string) =>
-  value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;');
+  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 const inline = (value: string) =>
   escapeHtml(value).replace(/`([^`]+)`/g, '<code>$1</code>');
 
-const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>');
+const breakable = (value: string) =>
+  escapeHtml(value).replaceAll('/', '/<wbr>');
+
+const tokenCode = (hue: number, radius: number, density: number, contrast: number) => {
+  const text = Math.round(16 + contrast * 0.12);
+  const muted = Math.round(42 + contrast * 0.1);
+  return `:root {
+  --nc-accent: light-dark(oklch(48% 0.16 ${hue}), oklch(75% 0.12 ${hue}));
+  --nc-radius-md: ${radius}px;
+  --nc-space-4: ${density}px;
+  --nc-text: light-dark(oklch(${text}% 0 0), oklch(${72 + contrast * 0.08}% 0 0));
+  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${46 + contrast * 0.12}% 0 0));
+}`;
+};
+
+const initialCode = tokenCode(225, 4, 16, 55);
+const momentSrc = `${base}assets/moments/moments.js`;
 ---
 
 <!doctype html>
-<html lang={c.lang} data-theme="light">
+<html
+  lang={c.lang}
+  data-theme="light"
+  data-type="software"
+  data-radius="sharp"
+  data-buttons="arrow"
+>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{c.meta.title}</title>
     <meta name="description" content={c.meta.description} />
-    <meta name="theme-color" content="#181714" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#dfdedb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content={c.meta.ogTitle} />
     <meta property="og:description" content={c.meta.ogDescription} />
     <meta property="og:type" content="website" />
@@ -41,7 +65,14 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href="https://nightrunner91.github.io/nightcss/" />
     <link rel="alternate" hreflang="ru" href="https://nightrunner91.github.io/nightcss/ru/" />
-    <link rel="icon" type="image/svg+xml" href="/nightcss/logo.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}logo.svg`} />
+    <link rel="preload" href={`${base}fonts/prata-latin.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}fonts/prata-cyrillic.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}fonts/golos-latin.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${base}fonts/jetbrains-latin.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="modulepreload" href={momentSrc} />
+    <link rel="modulepreload" href={`${base}assets/moments/lib.js`} />
+    <link rel="modulepreload" href={`${base}assets/moments/pinned-chapters/moment.js`} />
     <script is:inline>
       (() => {
         try {
@@ -54,28 +85,38 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
                 : 'light';
           document.documentElement.dataset.theme = theme;
         } catch {
-          /* storage can be unavailable; the light theme is the fallback */
+          /* the light edition is the fallback */
         }
       })();
+      document.documentElement.classList.add('m-enter');
+      document.documentElement.classList.add('mo-js');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 1400);
+      setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
     </script>
   </head>
   <body class="landing">
-    <a class="skip-link" href="#main">{c.skip}</a>
-
-    <header class="site-header">
-      <div class="page header-inner">
+    <header class="nav site-header">
+      <div class="wrap header-inner">
+        <a class="skip-link" href="#main">{c.skip}</a>
         <a class="brand" href={homeHref} aria-label="NightCSS">
           <svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true">
-            <rect width="160" height="160" rx="24" fill="currentColor" opacity="0.1"></rect>
             <circle cx="102" cy="72" r="52" fill="currentColor"></circle>
-            <circle cx="82" cy="58" r="52" fill="var(--nc-surface)"></circle>
+            <circle cx="82" cy="58" r="52" fill="var(--bg)"></circle>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="currentColor" stroke-width="2" opacity=".28"></circle>
           </svg>
           <span>NightCSS</span>
         </a>
 
-        <nav class="nav" aria-label={locale === 'ru' ? 'Основная навигация' : 'Primary'}>
-          <a class="nav-docs" href={c.hero.primary.href}>{c.nav.docs}</a>
-          <a class="nav-github" href="https://github.com/nightrunner91/nightcss">{c.nav.github}</a>
+        <nav class="nav-links" aria-label={locale === 'ru' ? 'Основная навигация' : 'Primary'}>
+          <a href="#install">{c.nav.install}</a>
+          <a href="#cascade">{c.nav.cascade}</a>
+          <a href="#tokens">{c.nav.tokens}</a>
+          <a href="#native">{c.nav.native}</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="nav-link nav-docs" href={c.hero.primary.href}>{c.nav.docs}</a>
+          <a class="nav-link nav-github" href="https://github.com/nightrunner91/nightcss">{c.nav.github}</a>
           <a
             class="nav-lang"
             href={c.nav.languageHref}
@@ -84,7 +125,7 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
             title={c.nav.languageTitle}>{c.nav.languageLabel}</a
           >
           <button
-            class="icon-button theme-toggle"
+            class="icon-button theme-switch"
             type="button"
             data-theme-toggle
             data-label-dark={c.nav.themeDark}
@@ -100,184 +141,253 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
             </svg>
           </button>
           <a class="btn btn-primary nav-cta" href={c.hero.primary.href}>{c.nav.getStarted}</a>
-        </nav>
+          <button
+            class="icon-button menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu"
+            aria-label={locale === 'ru' ? 'Меню' : 'Menu'}
+            data-menu-toggle
+          >
+            <span class="sr-only" aria-hidden="true">{locale === 'ru' ? 'Меню' : 'Menu'}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="page hero-grid">
-          <div class="hero-copy">
-            <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span>{c.hero.kicker}</p>
-            <h1 id="hero-title">{c.hero.title}</h1>
-            <p class="lede" set:html={inline(c.hero.lede)}></p>
+      <section class="hero" data-enter aria-labelledby="hero-title">
+        <div class="wrap hero-wrap">
+          <div class="hero-inner hero-text">
+            <p class="kicker">
+              <span class="dot" aria-hidden="true"></span>
+              {c.hero.kicker}
 
-            <div class="install">
-              <div class="install-head">
-                <span class="mono-label">{c.hero.installLabel}</span>
-                <span class="mono-label">CDN</span>
-              </div>
-              <div class="install-row">
-                <code set:html={breakable(c.hero.installCode)}></code>
-                <button
-                  class="copy"
-                  type="button"
-                  data-copy={c.hero.installCode}
-                  data-copied-label={c.hero.copied}
-                  data-failed-label={c.hero.copyFailed}
-                >{c.hero.copy}</button>
-              </div>
-            </div>
+            </p>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href={c.hero.primary.href}>{c.hero.primary.label}</a>
-              <a class="btn btn-ghost" href={c.hero.secondary.href}>{c.hero.secondary.label}</a>
-            </div>
+            <h1 id="hero-title">
+              <span class="h1-line">{c.hero.titleBefore}</span>
+              <span class="h1-line h1-accent">{c.hero.titleAccent}</span>
+            </h1>
 
-            <dl class="hero-facts">
-              {c.hero.facts.map((fact) => (
-                <div>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+            <div class="hero-lower">
+              <div class="hero-copy">
+                <p class="lead" set:html={inline(c.hero.lede)}></p>
+                <div class="actions">
+                  <a class="btn btn-primary btn--arrow" href={c.hero.primary.href} aria-label={c.hero.primary.label}>
+                    {c.hero.primary.label}
+                  </a>
+                  <a class="btn btn-ghost" href={c.hero.secondary.href}>{c.hero.secondary.label}</a>
                 </div>
-              ))}
-            </dl>
-          </div>
 
-          <figure class="sheet">
-            <figcaption class="sheet-bar">
-              <span>{c.hero.sheet.path}</span>
-              <span>{c.hero.sheet.size}</span>
-            </figcaption>
-            <pre class="sheet-code" aria-label={c.hero.sheet.label}><code>{c.hero.code.map((line, index) => (
-              <span class="code-line"><span class="lineno" aria-hidden="true">{index + 1}</span><span class="code-text">{line}</span></span>
-            ))}</code></pre>
-            <div class="sheet-render">
-              <p class="mono-label">{c.hero.sheet.renderLabel}</p>
-              <div class="mini" aria-hidden="true">
-                <h3>{c.hero.sheet.specimenTitle}</h3>
-                <p>
-                  {c.hero.sheet.specimenBody} <span class="mini-link">{c.hero.sheet.specimenLink}</span>
-                  <code>{c.hero.sheet.specimenCode}</code>.
-                </p>
-                <div class="mini-row">
-                  <span class="mini-btn">{c.hero.sheet.button}</span>
-                  <span class="mini-input">{c.hero.sheet.input}</span>
-                </div>
-              </div>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <section class="band" id="install" aria-labelledby="install-title">
-        <div class="page band-grid">
-          <header class="rail">
-            <span class="rail-index">01</span>
-            <span class="rail-label">{c.install.label}</span>
-          </header>
-          <div class="band-body">
-            <h2 id="install-title">{c.install.title}</h2>
-            <p class="intro" set:html={inline(c.install.lede)}></p>
-            <dl class="install-list">
-              {c.install.methods.map((method) => (
-                <div class="install-item">
-                  <dt>{method.name}</dt>
-                  <dd><code set:html={breakable(method.code)}></code></dd>
-                  <dd>
-                    <button
-                      class="copy"
-                      type="button"
-                      data-copy={method.code}
-                      data-copied-label={c.hero.copied}
-                      data-failed-label={c.hero.copyFailed}
-                    >{c.hero.copy}</button>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p class="fine">{c.install.note}</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="cascade" aria-labelledby="cascade-title">
-        <div class="page band-grid">
-          <header class="rail">
-            <span class="rail-index">{c.cascade.index}</span>
-            <span class="rail-label">{c.cascade.label}</span>
-          </header>
-          <div class="band-body">
-            <h2 id="cascade-title">{c.cascade.title}</h2>
-            <p class="intro" set:html={inline(c.cascade.lede)}></p>
-
-            <div class="cascade-grid">
-              <div>
-                <div class="code-block">
-                  <div class="code-head"><span class="mono-label">{c.cascade.codeLabel}</span></div>
-                  <pre><code>{c.cascade.code.map((line, index) => (
-                    <span class="code-line"><span class="lineno" aria-hidden="true">{index + 1}</span><span class="code-text">{line}</span></span>
-                  ))}</code></pre>
-                </div>
-                <p class="fine" set:html={inline(c.cascade.note)}></p>
-              </div>
-
-              <div class="stack">
-                <p class="mono-label">{c.cascade.stack.title}</p>
-                <div class="stack-unlayered">
-                  <span>{c.cascade.stack.unlayered}</span>
-                  <span class="stack-wins">{c.cascade.stack.wins}</span>
-                </div>
-                <ol class="layer-list">
-                  {c.cascade.stack.layers.map((layer) => (
-                    <li class="layer">
-                      <code>{layer.layer}</code>
-                      <span>{layer.what}</span>
-                    </li>
+                <dl class="hero-facts">
+                  {c.hero.facts.map((fact) => (
+                    <div>
+                      <dt>{fact.label}</dt>
+                      <dd>{fact.value}</dd>
+                    </div>
                   ))}
-                </ol>
+                </dl>
               </div>
+
+              <figure class="night-card" data-ui>
+                <div class="night-bar">
+                  <span class="mono">{c.hero.specimen.label}</span>
+                  <span class="live"><span class="live-dot" aria-hidden="true"></span>live</span>
+                </div>
+                <div class="night-body">
+                  <span class="night-aa" aria-hidden="true">Aa</span>
+                  <div class="night-specimen">
+                    <p class="night-title">{c.hero.specimen.title}</p>
+                    <p class="night-copy">{c.hero.specimen.body}</p>
+                    <p class="night-line">
+                      <span class="night-link">{c.hero.specimen.link}</span>
+                      <code>{c.hero.specimen.code}</code>
+                    </p>
+                    <div class="night-row">
+                      <span class="night-btn">{c.hero.specimen.button}</span>
+                      <span class="night-input">{c.hero.specimen.input}</span>
+                    </div>
+                  </div>
+                </div>
+                <ul class="layer-chips">
+                  {c.hero.specimen.chips.map((chip, index) => (
+                    <li class:list={{ 'is-active': index === 2 }}>{chip}</li>
+                  ))}
+                </ul>
+              </figure>
             </div>
 
-            <div class="override" data-cascade>
-              <div class="override-head">
-                <span class="mono-label" id="override-label">{c.cascade.override.label}</span>
-                <button
-                  class="switch"
-                  type="button"
-                  role="switch"
-                  aria-checked="false"
-                  aria-labelledby="override-label"
-                  data-override
-                  data-on={c.cascade.override.on}
-                  data-off={c.cascade.override.off}
-                >
-                  <span class="switch-track" aria-hidden="true"><span class="switch-dot"></span></span>
-                  <span class="switch-text" data-override-text>{c.cascade.override.off}</span>
-                </button>
-              </div>
-              <div class="override-demo">
-                <p class="sample"><span class="sample-link">{c.cascade.override.sample}</span></p>
-                <code class="override-code">{c.cascade.override.code}</code>
-              </div>
-              <p class="fine" set:html={inline(c.cascade.override.note)}></p>
+            <div class="hero-install" data-ui>
+              <code>{c.hero.installCode}</code>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="band" id="tokens" aria-labelledby="tokens-title">
-        <div class="page band-grid">
-          <header class="rail">
-            <span class="rail-index">{c.tokens.index}</span>
-            <span class="rail-label">{c.tokens.label}</span>
-          </header>
-          <div class="band-body">
-            <h2 id="tokens-title">{c.tokens.title}</h2>
-            <p class="intro" set:html={inline(c.tokens.lede)}></p>
+      <section class="section section--install" id="install" aria-labelledby="install-title">
+        <div class="wrap">
+          <div class="split-4-8">
+            <div class="col-left">
+              <header class="sec-head">
+                <p class="folio">{c.install.folio}</p>
+                <h2 id="install-title">{c.install.title}</h2>
+                <p class="lead" set:html={inline(c.install.lede)}></p>
+              </header>
 
-            <div class="lab">
-              <div class="lab-controls">
+              <dl class="methods">
+                {c.install.methods.map((method, index) => (
+                  <div class="method">
+                    <dt>{method.name}</dt>
+                    <dd><code set:html={breakable(method.code)}></code></dd>
+                    <dd>
+                      <button
+                        class="copy"
+                        type="button"
+                        data-copy={method.code}
+                        data-copied-label={c.hero.copied}
+                        data-failed-label={c.hero.copyFailed}
+                      >{c.hero.copy}</button>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="fine">{c.install.note}</p>
+            </div>
+
+            <div class="col-right">
+              <div class="bench" data-ui>
+                <div class="bench-head">
+                  <span class="mono">A/B</span>
+                  <p>{c.install.compare.title}</p>
+                </div>
+                <div class="bench-panes">
+                  <section class="pane pane--raw" aria-label={c.install.compare.rawLabel}>
+                    <div class="pane-head">
+                      <span class="mono">{c.install.compare.rawLabel}</span>
+                      <span class="pane-note">{c.install.compare.rawNote}</span>
+                    </div>
+                    <div class="pane-host" data-specimen="raw"></div>
+                  </section>
+                  <section class="pane pane--styled" aria-label={c.install.compare.styledLabel}>
+                    <div class="pane-head">
+                      <span class="mono">{c.install.compare.styledLabel}</span>
+                      <span class="pane-note">{c.install.compare.styledNote}</span>
+                    </div>
+                    <div class="pane-host" data-specimen="styled"></div>
+                  </section>
+                </div>
+              </div>
+              <p class="fine bench-note">{c.install.compare.note}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section--cascade"
+        id="cascade"
+        style="--h: 2"
+        data-moment="pinned-chapters"
+        aria-labelledby="cascade-title"
+      >
+        <div class="wrap mo-pc__grid">
+          <div class="mo-pc__text">
+            <header class="sec-head">
+              <p class="folio">{c.cascade.folio}</p>
+              <h2 id="cascade-title">{c.cascade.title}</h2>
+              <p class="lead" set:html={inline(c.cascade.lede)}></p>
+            </header>
+
+            <ol class="mo-pc__steps">
+              {c.cascade.steps.map((step, index) => (
+                <li class="mo-pc__step">
+                  <h3>{step.title}</h3>
+                  <p set:html={inline(step.body)}></p>
+                  <figure class="mo-pc__visual" data-ui>
+                    <div class:list={['plate', `plate--${index}`]}>
+                      <span class="plate-label">{step.plate.label}</span>
+                      {index === 0 && (
+                        <div class="reset-compare">
+                          <div class="reset-box reset-box--raw">
+                            <span class="reset-name">{step.plate.raw}</span>
+                            <span class="reset-meta">{step.plate.rawMeta}</span>
+                          </div>
+                          <span class="reset-arrow" aria-hidden="true">→</span>
+                          <div class="reset-box reset-box--clean">
+                            <span class="reset-name">{step.plate.clean}</span>
+                            <span class="reset-meta">{step.plate.cleanMeta}</span>
+                          </div>
+                        </div>
+                      )}
+                      {index === 1 && (
+                        <div class="token-grid">
+                          {step.plate.tokens.map(([name, value]) => (
+                            <div class="token-cell">
+                              <span class="token-swatch" aria-hidden="true"></span>
+                              <code>{name}</code>
+                              <span>{value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {index === 2 && (
+                        <div class="layer-stack">
+                          <div class="layer-yours">
+                            <span>{step.plate.yours}</span>
+                            <span class="layer-wins">{step.plate.wins}</span>
+                          </div>
+                          {step.plate.rows.map(([layer, what]) => (
+                            <div class="layer-row">
+                              <code>{layer}</code>
+                              <span>{what}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      {index === 3 && (
+                        <div class="yours-plate">
+                          <div class="yours-row">
+                            <span class="yours-tag">{step.plate.base}</span>
+                            <a class="sample-link sample-link--base" href="#cascade" tabindex="-1">A link</a>
+                          </div>
+                          <div class="yours-row">
+                            <span class="yours-tag yours-tag--accent">{step.plate.yours}</span>
+                            <a class="sample-link sample-link--yours" href="#cascade" tabindex="-1">A link</a>
+                          </div>
+                          <div class="yours-rule">
+                            <span>{step.plate.base}</span>
+                            <code>{'.sample a { color: var(--nc-accent); }'}</code>
+                          </div>
+                          <div class="yours-rule yours-rule--accent">
+                            <span>{step.plate.yours}</span>
+                            <code>{step.plate.code}</code>
+                          </div>
+                          <p class="yours-note">{step.plate.note}</p>
+                        </div>
+                      )}
+                    </div>
+                  </figure>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="mo-pc__visuals" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="section section--tokens" id="tokens" aria-labelledby="tokens-title">
+        <div class="wrap">
+          <div class="split-5-7">
+            <div class="col-left">
+              <header class="sec-head">
+                <p class="folio">{c.tokens.folio}</p>
+                <h2 id="tokens-title">{c.tokens.title}</h2>
+                <p class="lead" set:html={inline(c.tokens.lede)}></p>
+              </header>
+
+              <div class="lab">
                 {c.tokens.controls.map((control) => (
                   <div class="field">
                     <div class="field-head">
@@ -297,184 +407,341 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
                 ))}
               </div>
 
-              <div class="lab-demo" id="demo" aria-label={c.tokens.demo.label}>
-                <div class="demo-card">
-                  <div class="demo-card-head">
-                    <span class="mono-label">{c.tokens.demo.label}</span>
-                    <span class="demo-chip">{c.tokens.demo.chip}</span>
-                  </div>
-                  <h3>{c.tokens.demo.title}</h3>
-                  <p>{c.tokens.demo.body}</p>
-                  <label class="demo-field">
-                    <span>{c.tokens.demo.email}</span>
-                    <input type="email" placeholder={c.tokens.demo.placeholder} />
-                  </label>
-                  <div class="demo-row">
+              <div class="token-code">
+                <div class="token-code-head">
+                  <span class="mono">{c.tokens.codeLabel}</span>
+                  <div class="token-code-actions">
+                    <button class="text-button" type="button" data-token-reset>{c.tokens.reset}</button>
                     <button
-                      class="btn btn-primary"
+                      class="copy"
                       type="button"
-                      data-demo-save
-                      data-saved={c.tokens.demo.saved}
-                    >{c.tokens.demo.button}</button>
-                    <span class="demo-chip">--nc-accent</span>
+                      data-copy={initialCode}
+                      data-copied-label={c.tokens.copied}
+                      data-failed-label={c.tokens.copyFailed}
+                    >{c.tokens.copy}</button>
                   </div>
                 </div>
-                <dl class="demo-stats">
-                  {c.tokens.demo.stats.map((stat) => (
+                <pre><code data-token-css>{initialCode}</code></pre>
+              </div>
+              <p class="fine">{c.tokens.note}</p>
+            </div>
+
+            <div class="col-right">
+              <div class="token-board" id="demo" data-token-board data-ui>
+                <div class="board-top">
+                  <span class="mono">{c.tokens.board.label}</span>
+                  <span class="board-scale" aria-hidden="true">16 / 24 / 32 / 48</span>
+                </div>
+                <div class="board-main">
+                  <span class="board-aa" aria-hidden="true">Aa</span>
+                  <div class="board-card">
+                    <p class="board-kicker">
+                      <span>{c.tokens.board.chips[0]}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{c.tokens.board.chips[1]}</span>
+                    </p>
+                    <h3>{c.tokens.board.title}</h3>
+                    <p>{c.tokens.board.body}</p>
+                    <label class="board-field">
+                      <span>{c.tokens.board.email}</span>
+                      <input type="email" placeholder={c.tokens.board.placeholder} />
+                    </label>
+                    <div class="board-row">
+                      <button class="btn btn-primary" type="button" data-demo-save data-saved={c.tokens.board.saved}>
+                        {c.tokens.board.button}
+                      </button>
+                      <span class="chip">{c.tokens.board.chips[2]}</span>
+                    </div>
+                  </div>
+                </div>
+                <dl class="board-stats">
+                  {c.tokens.board.stats.map((stat) => (
                     <div>
                       <dt>{stat.label}</dt>
                       <dd>{stat.value}</dd>
                     </div>
                   ))}
+                  <div>
+                    <dt>{locale === 'ru' ? 'лицензия' : 'licence'}</dt>
+                    <dd>MIT</dd>
+                  </div>
                 </dl>
               </div>
             </div>
-            <p class="fine" set:html={inline(c.tokens.note)}></p>
           </div>
         </div>
       </section>
 
-      <section class="band" id="size" aria-labelledby="size-title">
-        <div class="page band-grid">
-          <header class="rail">
-            <span class="rail-index">{c.size.index}</span>
-            <span class="rail-label">{c.size.label}</span>
-          </header>
-          <div class="band-body">
-            <h2 id="size-title">{c.size.title}</h2>
-            <p class="intro" set:html={inline(c.size.lede)}></p>
-            <div class="table-scroll">
-              <table>
-                <caption class="sr-only">{c.size.title}</caption>
-                <thead>
-                  <tr>{c.size.headers.map((header) => <th scope="col">{header}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {c.size.rows.map((row, index) => (
-                    <tr class:list={{ 'is-total': index === c.size.rows.length - 1 }}>
-                      <th scope="row"><code>{row[0]}</code></th>
-                      <td class="num">{row[1]}</td>
-                      <td class="num">{row[2]}</td>
-                      <td class="num">{row[3]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p class="fine" set:html={inline(c.size.note)}></p>
-          </div>
-        </div>
-      </section>
+      <section class="section section--size" id="size" aria-labelledby="size-title">
+        <div class="wrap">
+          <div class="split-5-7">
+            <div class="col-left">
+              <header class="sec-head">
+                <p class="folio">{c.size.folio}</p>
+                <h2 id="size-title">{c.size.title}</h2>
+                <p class="lead" set:html={inline(c.size.lede)}></p>
+              </header>
 
-      <section class="band" id="contents" aria-labelledby="contents-title">
-        <div class="page band-grid">
-          <header class="rail">
-            <span class="rail-index">{c.contents.index}</span>
-            <span class="rail-label">{c.contents.label}</span>
-          </header>
-          <div class="band-body">
-            <h2 id="contents-title">{c.contents.title}</h2>
-            <p class="intro" set:html={inline(c.contents.lede)}></p>
-            <div class="contents-grid">
-              <div>
-                <p class="mono-label">{c.contents.treeLabel}</p>
-                <pre class="tree"><code>{c.contents.tree.join('\n')}</code></pre>
+              <p class="big-secondary">{c.size.secondary}</p>
+              <p class="version">{c.size.version}</p>
+              <div class="tree-block">
+                <span class="mono">{c.size.treeLabel}</span>
+                <pre class="tree"><code>{c.size.tree.join('\n')}</code></pre>
               </div>
-              <div class="table-scroll">
-                <table>
-                  <caption class="sr-only">{c.contents.title}</caption>
-                  <thead>
-                    <tr>{c.contents.headers.map((header) => <th scope="col">{header}</th>)}</tr>
-                  </thead>
-                  <tbody>
-                    {c.contents.modules.map((module) => (
-                      <tr>
-                        <th scope="row"><code>{module.name}</code><span class="module-desc">{module.desc}</span></th>
-                        <td class="num">{module.size}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div class="big-number" role="img" aria-label={`${c.size.total} ${c.size.unit}`}>
+                <span class="big-unit">{c.size.unit}</span>
+                <svg viewBox="0 0 330 190" aria-hidden="true">
+                  <text x="0" y="150">{c.size.total}</text>
+                </svg>
               </div>
             </div>
-            <p class="fine" set:html={inline(c.contents.note)}></p>
+
+            <div class="col-right">
+              <div class="size-ledger" data-ui>
+                <div class="ledger-head">
+                  <span>{c.size.headers[0]}</span>
+                  <span>{c.size.headers[1]}</span>
+                  <span>{c.size.headers[2]}</span>
+                  <span>{c.size.headers[3]}</span>
+                  <span>{c.size.headers[4]}</span>
+                </div>
+                {c.size.rows.map((row, index) => (
+                  <div class:list={['ledger-row', { 'is-total': index === c.size.rows.length - 1 }]}>
+                    <span class="mod"><code>{row[0]}</code></span>
+                    <span class="num">{row[1]}</span>
+                    <span class="num">{row[2]}</span>
+                    <span class="num">{row[3]}</span>
+                    <span class="bar" role="img" aria-label={`${row[0]} ${row[4]} KB gzip`}>
+                      <span style={`--w: ${(Number(row[4]) / 5.3) * 100}%`}></span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p class="fine">{c.size.note}</p>
+              <p class="size-more">
+                <a class="more-link" href="https://github.com/nightrunner91/nightcss/blob/main/scripts/build.mjs">
+                  {locale === 'ru' ? 'Открыть скрипт сборки' : 'Open the build script'}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="band" id="native" aria-labelledby="native-title">
-        <div class="page band-grid">
-          <header class="rail">
-            <span class="rail-index">{c.native.index}</span>
-            <span class="rail-label">{c.native.label}</span>
-          </header>
-          <div class="band-body">
+      <section class="section section--native" id="native" aria-labelledby="native-title">
+        <div class="wrap">
+          <header class="sec-head">
+            <p class="folio">{c.native.folio}</p>
             <h2 id="native-title">{c.native.title}</h2>
-            <p class="intro" set:html={inline(c.native.lede)}></p>
-            <ul class="pattern-list">
-              {c.native.items.map((item) => (
-                <li class="pattern">
-                  <code>{item.code}</code>
-                  <p>{item.desc}</p>
-                </li>
-              ))}
-            </ul>
-            <p class="more"><a href={c.native.href}>{c.native.link} <span aria-hidden="true">→</span></a></p>
+            <p class="lead">{c.native.lede}</p>
+          </header>
+
+          <div class="native-grid" data-ui>
+            <article class="native-card">
+              <header class="native-head">
+                <code class="tag">{c.native.cards[0].tag}</code>
+                <h3>{c.native.cards[0].title}</h3>
+              </header>
+              <p>{c.native.cards[0].body}</p>
+              <div class="native-demo">
+                <button class="btn btn-secondary" type="button" data-dialog-open>
+                  {c.native.cards[0].action}
+                </button>
+              </div>
+            </article>
+
+            <article class="native-card">
+              <header class="native-head">
+                <code class="tag">{c.native.cards[1].tag}</code>
+                <h3>{c.native.cards[1].title}</h3>
+              </header>
+              <p>{c.native.cards[1].body}</p>
+              <div class="native-demo">
+                <details class="native-details">
+                  <summary>{c.native.cards[1].summary}</summary>
+                  <p>{c.native.cards[1].content}</p>
+                </details>
+              </div>
+            </article>
+
+            <article class="native-card has-card">
+              <header class="native-head">
+                <code class="tag">{c.native.cards[2].tag}</code>
+                <h3>{c.native.cards[2].title}</h3>
+              </header>
+              <p>{c.native.cards[2].body}</p>
+              <div class="native-demo">
+                <label class="has-toggle">
+                  <input type="checkbox" data-has-toggle />
+                  <span>{c.native.cards[2].checkbox}</span>
+                </label>
+                <span class="has-state" data-has-state>{c.native.cards[2].off}</span>
+              </div>
+            </article>
+
+            <article class="native-card">
+              <header class="native-head">
+                <code class="tag">{c.native.cards[3].tag}</code>
+                <h3>{c.native.cards[3].title}</h3>
+              </header>
+              <p>{c.native.cards[3].body}</p>
+              <div class="native-demo">
+                <button class="btn btn-secondary popover-button" type="button" popovertarget="native-popover" data-popover-button>
+                  {c.native.cards[3].action}
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="native-foot">
+            <p class="fine">{c.native.note}</p>
+            <a class="more-link" href={c.native.href}>
+              {c.native.link}
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </section>
 
-      <section class="close" aria-labelledby="close-title">
-        <div class="page close-grid">
-          <div>
-            <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span>{c.hero.kicker}</p>
+    </main>
+
+    <footer class="closing" id="close" aria-labelledby="close-title">
+      <div class="wrap">
+        <div class="closing-main">
+        <div class="closing-cta">
+          <div class="closing-copy">
             <h2 id="close-title">{c.close.title}</h2>
-            <p class="intro" set:html={inline(c.close.lede)}></p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href={c.close.primary.href}>{c.close.primary.label}</a>
+            <p class="lead" set:html={inline(c.close.lede)}></p>
+            <div class="actions">
+              <a class="btn btn-primary btn--arrow" href={c.close.primary.href} aria-label={c.close.primary.label}>
+                {c.close.primary.label}
+              </a>
               <a class="btn btn-ghost" href={c.close.secondary.href}>{c.close.secondary.label}</a>
             </div>
           </div>
-          <div class="install">
+          <div class="closing-install">
             <div class="install-head">
-              <span class="mono-label">{c.close.installLabel}</span>
-              <span class="mono-label">CDN</span>
+              <span class="mono">{c.close.installLabel}</span>
+              <span class="mono">CSS</span>
             </div>
             <div class="install-row">
-              <code set:html={breakable(c.hero.installCode)}></code>
+              <pre><code>{c.close.code}</code></pre>
               <button
                 class="copy"
                 type="button"
-                data-copy={c.hero.installCode}
+                data-copy={c.close.code}
                 data-copied-label={c.close.copied}
                 data-failed-label={c.close.copyFailed}
               >{c.close.copy}</button>
             </div>
           </div>
         </div>
-      </section>
-    </main>
 
-    <footer class="site-footer">
-      <div class="page footer-inner">
-        <p class="lineage">
-          {c.footer.lineageBefore}<a href="https://github.com/nightrunner91/nightvue">{c.footer.lineageFirst}</a>{c.footer.lineageBetween}<a href="https://github.com/nightrunner91/nightpack">{c.footer.lineageSecond}</a>{c.footer.lineageAfter}
-        </p>
-        <div class="footer-meta">
-          <span>{c.footer.version}</span>
-          <a href="https://github.com/nightrunner91/nightcss/blob/main/LICENSE">{c.footer.license}</a>
-          <a href="https://github.com/nightrunner91/nightcss">{c.footer.github}</a>
-          <a href={c.footer.languageHref} hreflang={locale === 'ru' ? 'en' : 'ru'}>{c.footer.languageLabel}</a>
+        <div class="closing-word" aria-hidden="true">{c.close.word}</div>
+
+        <div class="closing-links">
+          <div class="footer-brand">
+            <a class="brand" href={homeHref} aria-label="NightCSS">
+              <svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="102" cy="72" r="52" fill="currentColor"></circle>
+                <circle cx="82" cy="58" r="52" fill="var(--bg)"></circle>
+                <circle cx="80" cy="80" r="60" fill="none" stroke="currentColor" stroke-width="2" opacity=".28"></circle>
+              </svg>
+              <span>NightCSS</span>
+            </a>
+            <p class="footer-line">{c.footer.credit}</p>
+          </div>
+          <nav class="footer-cols" aria-label={locale === 'ru' ? 'Подвал' : 'Footer'}>
+            {c.footer.columns.map((column) => (
+              <div class="footer-col">
+                <h3>{column.title}</h3>
+                <ul>
+                  {column.links.map((link) => (
+                    <li><a href={link.href}>{link.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+      <div class="menu-wrap" id="menu" data-menu hidden>
+        <div class="menu-panel">
+          <div class="menu-head">
+            <span class="mono">NightCSS</span>
+            <button class="icon-button" type="button" data-menu-close aria-label={locale === 'ru' ? 'Закрыть меню' : 'Close menu'}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>
+            </button>
+          </div>
+          <nav class="menu-links" aria-label={locale === 'ru' ? 'Мобильная навигация' : 'Mobile'}>
+            <a href="#install">{c.nav.install}</a>
+            <a href="#cascade">{c.nav.cascade}</a>
+            <a href="#tokens">{c.nav.tokens}</a>
+            <a href="#native">{c.nav.native}</a>
+            <a href={c.hero.primary.href}>{c.nav.docs}</a>
+            <a href="https://github.com/nightrunner91/nightcss">{c.nav.github}</a>
+            <a href={c.nav.languageHref} hreflang={locale === 'ru' ? 'en' : 'ru'}>{c.nav.languageTitle}</a>
+          </nav>
+          <a class="btn btn-primary menu-cta" href={c.hero.primary.href}>{c.nav.getStarted}</a>
+        </div>
+      </div>
+
+      <dialog class="native-dialog" id="native-dialog" aria-labelledby="native-dialog-title">
+        <form method="dialog">
+          <h2 id="native-dialog-title">{c.native.cards[0].dialogTitle}</h2>
+          <p>{c.native.cards[0].dialogBody}</p>
+          <div class="dialog-actions">
+            <button class="btn btn-ghost" value="keep">{c.native.cards[0].keep}</button>
+            <button class="btn btn-primary" value="remove">{c.native.cards[0].remove}</button>
+          </div>
+        </form>
+      </dialog>
+
+      <div class="popover-menu" id="native-popover" popover>
+        <span class="mono">{c.native.cards[3].title}</span>
+        <ul>
+          {c.native.cards[3].items.map((item, index) => (
+            <li><a href={index === 0 ? '#install' : index === 1 ? '#tokens' : '#native'} data-popover-close>{item}</a></li>
+          ))}
+        </ul>
+      </div>
+
+        </div>
+        <div class="closing-legal">
+          <span>{c.footer.legal}</span>
+          <a href="https://github.com/nightrunner91/nightcss">{c.footer.source}</a>
+          <span class="sr-only" role="status" data-copy-status></span>
         </div>
       </div>
     </footer>
 
-    <span class="sr-only" role="status" data-copy-status></span>
+    <template id="specimen-markup">
+      <article class="demo-card">
+        <h3>{c.install.compare.specimen.title}</h3>
+        <p>{c.install.compare.specimen.body}</p>
+        <p><a class="demo-link" href="#install">{c.install.compare.specimen.link}</a></p>
+        <form class="demo-form" autocomplete="off">
+          <label>
+            <span>{c.install.compare.specimen.email}</span>
+            <input type="email" placeholder={c.install.compare.specimen.placeholder} />
+          </label>
+          <label>
+            <span>{c.install.compare.specimen.select}</span>
+            <select>
+              {c.install.compare.specimen.options.map((option) => <option>{option}</option>)}
+            </select>
+          </label>
+          <button class="demo-btn" type="button">{c.install.compare.specimen.button}</button>
+        </form>
+      </article>
+    </template>
+
+    <template id="nc-bundle"><style is:inline set:html={bundleCss}></style></template>
 
     <script>
       const root = document.documentElement;
       const themeToggle = document.querySelector('[data-theme-toggle]');
-      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
       const copyStatus = document.querySelector('[data-copy-status]');
 
       const storedTheme = () => {
@@ -498,20 +765,41 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
 
       paintTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
+      const saveTheme = (theme) => {
+        try {
+          localStorage.setItem('starlight-theme', theme);
+        } catch {
+          /* the toggle still works for this page */
+        }
+      };
+
       if (themeToggle instanceof HTMLButtonElement) {
         themeToggle.addEventListener('click', () => {
           const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          try {
-            localStorage.setItem('starlight-theme', next);
-          } catch {
-            /* storage can be unavailable; the toggle still works for this page */
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            paintTheme(next);
+            saveTheme(next);
+            return;
           }
-          paintTheme(next);
+          const rect = themeToggle.getBoundingClientRect();
+          const wipe = document.createElement('div');
+          wipe.className = 'theme-wipe';
+          wipe.style.setProperty('--x', `${rect.left + rect.width / 2}px`);
+          wipe.style.setProperty('--y', `${rect.top + rect.height / 2}px`);
+          wipe.style.background = next === 'dark' ? '#0a0d14' : '#dfdedb';
+          document.body.append(wipe);
+          requestAnimationFrame(() => wipe.classList.add('is-on'));
+          window.setTimeout(() => {
+            paintTheme(next);
+            saveTheme(next);
+            wipe.classList.add('is-out');
+            window.setTimeout(() => wipe.remove(), 260);
+          }, 430);
         });
       }
 
-      darkQuery.addEventListener('change', () => {
-        if (!storedTheme()) paintTheme(darkQuery.matches ? 'dark' : 'light');
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+        if (!storedTheme()) paintTheme(event.matches ? 'dark' : 'light');
       });
 
       document.querySelectorAll('[data-copy]').forEach((button) => {
@@ -525,6 +813,7 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
             if (copyStatus) copyStatus.textContent = button.dataset.copiedLabel ?? '';
           } catch {
             button.textContent = button.dataset.failedLabel ?? original;
+            if (copyStatus) copyStatus.textContent = button.dataset.failedLabel ?? '';
           }
           window.setTimeout(() => {
             button.textContent = original;
@@ -532,75 +821,69 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
         });
       });
 
-      const cascade = document.querySelector('[data-cascade]');
-      const override = document.querySelector('[data-override]');
-      if (cascade instanceof HTMLElement && override instanceof HTMLButtonElement) {
-        override.addEventListener('click', () => {
-          const on = override.getAttribute('aria-checked') !== 'true';
-          override.setAttribute('aria-checked', String(on));
-          cascade.classList.toggle('is-overridden', on);
-          const label = override.querySelector('[data-override-text]');
-          if (label) label.textContent = on ? (override.dataset.on ?? '') : (override.dataset.off ?? '');
+      const board = document.querySelector('[data-token-board]');
+      const tokenCode = document.querySelector('[data-token-css]');
+      const tokenCopy = document.querySelector('.token-code [data-copy]');
+      const tokenFields = [...document.querySelectorAll('.field input[type="range"]')];
+
+      const tokens = { accent: 225, radius: 4, density: 16, contrast: 55 };
+
+      const tokenOutput = () => {
+        const text = Math.round(16 + tokens.contrast * 0.12);
+        const muted = Math.round(42 + tokens.contrast * 0.1);
+        return `:root {
+  --nc-accent: light-dark(oklch(48% 0.16 ${tokens.accent}), oklch(75% 0.12 ${tokens.accent}));
+  --nc-radius-md: ${tokens.radius}px;
+  --nc-space-4: ${tokens.density}px;
+  --nc-text: light-dark(oklch(${text}% 0 0), oklch(${72 + tokens.contrast * 0.08}% 0 0));
+  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${46 + tokens.contrast * 0.12}% 0 0));
+}`;
+      };
+
+      const paintTokens = () => {
+        if (!(board instanceof HTMLElement)) return;
+        const hue = tokens.accent;
+        board.style.setProperty('--demo-accent', `light-dark(oklch(48% 0.16 ${hue}), oklch(75% 0.12 ${hue}))`);
+        board.style.setProperty('--demo-accent-ink', 'light-dark(#ffffff, #0a0d14)');
+        board.style.setProperty('--demo-radius', `${tokens.radius}px`);
+        board.style.setProperty('--demo-space', `${tokens.density}px`);
+        board.style.setProperty('--demo-text', `light-dark(oklch(${Math.round(16 + tokens.contrast * 0.12)}% 0 0), oklch(${Math.round(72 + tokens.contrast * 0.08)}% 0 0))`);
+        board.style.setProperty('--demo-muted', `light-dark(oklch(${Math.round(42 + tokens.contrast * 0.1)}% 0 0), oklch(${Math.round(46 + tokens.contrast * 0.12)}% 0 0))`);
+        board.style.setProperty('--demo-line', `light-dark(oklch(${Math.round(86 - tokens.contrast * 0.08)}% 0 0), oklch(${Math.round(22 + tokens.contrast * 0.16)}% 0 0))`);
+        const code = tokenOutput();
+        if (tokenCode) tokenCode.textContent = code;
+        if (tokenCopy instanceof HTMLButtonElement) tokenCopy.dataset.copy = code;
+      };
+
+      const bindToken = (id, key) => {
+        const input = document.getElementById(`nc-${id}`);
+        if (!(input instanceof HTMLInputElement)) return;
+        const output = document.getElementById(`${id}-out`);
+        const unit = input.dataset.unit ?? '';
+        const run = () => {
+          tokens[key] = Number(input.value);
+          if (output) output.textContent = `${input.value}${unit}`;
+          paintTokens();
+        };
+        input.addEventListener('input', run);
+        run();
+      };
+
+      bindToken('accent', 'accent');
+      bindToken('radius', 'radius');
+      bindToken('density', 'density');
+      bindToken('contrast', 'contrast');
+
+      document.querySelector('[data-token-reset]')?.addEventListener('click', () => {
+        const defaults = { accent: 225, radius: 4, density: 16, contrast: 55 };
+        tokenFields.forEach((input) => {
+          const id = input.id.replace('nc-', '');
+          if (id in defaults) input.value = String(defaults[id]);
         });
-      }
-
-      const demo = document.getElementById('demo');
-      if (demo instanceof HTMLElement) {
-        const setAccent = (hue) => {
-          demo.style.setProperty(
-            '--nc-accent',
-            `light-dark(oklch(48% 0.12 ${hue}), oklch(78% 0.11 ${hue}))`,
-          );
-          demo.style.setProperty(
-            '--nc-accent-contrast',
-            `light-dark(oklch(99% 0 0), oklch(17% 0.012 ${hue}))`,
-          );
-        };
-
-        const setRadius = (px) => {
-          demo.style.setProperty('--nc-radius-md', `${px}px`);
-          demo.style.setProperty('--nc-radius-lg', `${px * 1.5}px`);
-        };
-
-        const setDensity = (px) => {
-          demo.style.setProperty('--nc-space-3', `${px * 0.75}px`);
-          demo.style.setProperty('--nc-space-4', `${px}px`);
-          demo.style.setProperty('--nc-space-5', `${px * 1.25}px`);
-        };
-
-        const setContrast = (level) => {
-          demo.style.setProperty(
-            '--nc-text',
-            `light-dark(oklch(${18 + level * 0.14}% 0 0), oklch(${60 + level * 0.4}% 0 0))`,
-          );
-          demo.style.setProperty(
-            '--nc-text-muted',
-            `light-dark(oklch(${44 + level * 0.12}% 0 0), oklch(${46 + level * 0.34}% 0 0))`,
-          );
-          demo.style.setProperty(
-            '--nc-border',
-            `light-dark(oklch(${90 - level * 0.12}% 0 0), oklch(${18 + level * 0.26}% 0 0))`,
-          );
-        };
-
-        const bind = (id, apply) => {
-          const input = document.getElementById(id);
-          if (!(input instanceof HTMLInputElement)) return;
-          const output = document.getElementById(input.dataset.output ?? '');
-          const unit = input.dataset.unit ?? '';
-          const run = () => {
-            apply(Number(input.value));
-            if (output) output.textContent = `${input.value}${unit}`;
-          };
-          input.addEventListener('input', run);
-          run();
-        };
-
-        bind('nc-accent', setAccent);
-        bind('nc-radius', setRadius);
-        bind('nc-density', setDensity);
-        bind('nc-contrast', setContrast);
-      }
+        Object.assign(tokens, defaults);
+        tokenFields.forEach((input) => input.dispatchEvent(new Event('input')));
+        paintTokens();
+      });
 
       const save = document.querySelector('[data-demo-save]');
       if (save instanceof HTMLButtonElement) {
@@ -614,6 +897,95 @@ const breakable = (value: string) => escapeHtml(value).replaceAll('/', '/<wbr>')
           }, 1200);
         });
       }
+
+      const menu = document.querySelector('[data-menu]');
+      const menuToggle = document.querySelector('[data-menu-toggle]');
+      const menuClose = document.querySelector('[data-menu-close]');
+      if (menu instanceof HTMLElement && menuToggle instanceof HTMLButtonElement) {
+        const openMenu = () => {
+          menu.hidden = false;
+          menuToggle.setAttribute('aria-expanded', 'true');
+          document.body.classList.add('menu-open');
+          menuClose?.focus();
+        };
+        const closeMenu = () => {
+          menu.hidden = true;
+          menuToggle.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('menu-open');
+          menuToggle.focus();
+        };
+        menuToggle.addEventListener('click', () => {
+          if (menu.hidden) openMenu();
+          else closeMenu();
+        });
+        menuClose?.addEventListener('click', closeMenu);
+        menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !menu.hidden) closeMenu();
+        });
+      }
+
+      const dialog = document.getElementById('native-dialog');
+      document.querySelector('[data-dialog-open]')?.addEventListener('click', () => {
+        if (dialog instanceof HTMLDialogElement) dialog.showModal();
+      });
+
+      const hasToggle = document.querySelector('[data-has-toggle]');
+      const hasState = document.querySelector('[data-has-state]');
+      if (hasToggle instanceof HTMLInputElement && hasState) {
+        hasToggle.addEventListener('change', () => {
+          hasState.textContent = hasToggle.checked ? (document.documentElement.lang === 'ru' ? 'Вкл' : 'On') : (document.documentElement.lang === 'ru' ? 'Выкл' : 'Off');
+        });
+      }
+
+      const popover = document.getElementById('native-popover');
+      popover?.querySelectorAll('[data-popover-close]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (popover instanceof HTMLElement) popover.hidePopover();
+        });
+      });
+
+      const specimen = document.getElementById('specimen-markup');
+      const bundle = document.getElementById('nc-bundle');
+      const rawHost = document.querySelector('[data-specimen="raw"]');
+      const styledHost = document.querySelector('[data-specimen="styled"]');
+
+      const mountSpecimen = (host, styled) => {
+        if (!(host instanceof HTMLElement) || !(specimen instanceof HTMLTemplateElement)) return;
+        const shadow = host.attachShadow({ mode: 'open' });
+        if (styled && bundle instanceof HTMLTemplateElement) {
+          shadow.append(bundle.content.cloneNode(true));
+          const extra = document.createElement('style');
+          extra.textContent = `
+            :host { display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; background: var(--nc-surface); color: var(--nc-text); font-family: var(--nc-font-sans); font-size: var(--nc-text-base); line-height: var(--nc-leading-normal); padding: 24px; }
+            .demo-card { padding: 20px; border: 1px solid var(--nc-border); background: var(--nc-surface-raised); }
+            .demo-btn { padding: 10px 16px; border: 0; border-radius: var(--nc-radius-md); background: var(--nc-accent); color: var(--nc-accent-contrast); font: 500 14px/1 var(--nc-font-sans); }
+            .demo-form { display: grid; gap: 10px; margin-top: 14px; }
+            .demo-form label { display: grid; gap: 4px; font: 500 12px/1.3 var(--nc-font-sans); color: var(--nc-text-muted); }
+            .demo-form input, .demo-form select { padding: 8px 10px; border: 1px solid var(--nc-border); border-radius: var(--nc-radius-sm); background: var(--nc-surface); color: var(--nc-text); font: inherit; }
+            .demo-form .demo-btn { justify-self: start; margin-top: 4px; }
+            .demo-card h3 { margin: 0 0 8px; }
+            .demo-card p { margin: 0 0 10px; color: var(--nc-text-muted); }
+            .demo-link { color: var(--nc-accent); }
+          `;
+          shadow.append(extra);
+        } else {
+          const rawStyle = document.createElement('style');
+          rawStyle.textContent = `
+            :host { all: initial; display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; background: #ffffff; color: #000000; padding: 24px; font-family: initial; }
+            .demo-card { display: block; }
+            .demo-form { display: block; margin-top: 12px; }
+            .demo-form label { display: block; margin-bottom: 8px; }
+            .demo-form input, .demo-form select { display: inline-block; }
+          `;
+          shadow.append(rawStyle);
+        }
+        shadow.append(specimen.content.cloneNode(true));
+      };
+
+      mountSpecimen(rawHost, false);
+      mountSpecimen(styledHost, true);
     </script>
+    <script type="module" src={momentSrc}></script>
   </body>
 </html>

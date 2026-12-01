@@ -1,0 +1,266 @@
+/* pinned-chapters, rebuilt for the NightCSS specimen page.
+   The section is two screens while live: the stage sticks for one screen and the four
+   plates open one at a time. At rest (phone, tablet, reduced motion, no script) it is a
+   2 x 2 sheet of plates, one screen on a tablet and two on a phone. */
+
+#cascade[data-moment="pinned-chapters"] {
+  --mo-hold: 1;
+}
+
+/* ---- at rest: a 2 x 2 sheet ---- */
+main > #cascade:not(.is-live) {
+  height: 100svh;
+  min-height: 0;
+  padding: var(--padt) 0 var(--padb);
+}
+
+#cascade .mo-pc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  height: 100%;
+}
+
+#cascade .mo-pc__text {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+#cascade .mo-pc__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  align-content: space-between;
+  flex: 1;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#cascade .mo-pc__step {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 8px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+#cascade .mo-pc__step h3 {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+#cascade .mo-pc__step p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+#cascade .mo-pc__visual {
+  display: block;
+  margin: 6px 0 0;
+  min-height: 0;
+  border: 0;
+  overflow: visible;
+}
+
+#cascade .mo-pc__visual .plate {
+  min-height: 210px;
+}
+
+#cascade .mo-pc__visuals {
+  display: none;
+}
+
+/* ---- live: the pin ---- */
+main > #cascade.is-live {
+  height: calc((var(--mo-hold) + 1) * 100svh);
+  padding: 0;
+}
+
+#cascade.is-live .mo-pc__grid {
+  position: sticky;
+  inset-block-start: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-content: start;
+  align-items: start;
+  height: 100svh;
+  padding-top: calc(var(--nav) + 48px);
+  padding-bottom: 64px;
+  overflow: clip;
+}
+
+#cascade.is-live .mo-pc__text {
+  grid-column: span 5;
+  display: grid;
+  align-content: start;
+  gap: 30px;
+  min-width: 0;
+}
+
+#cascade.is-live .mo-pc__steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 0;
+}
+
+#cascade.is-live .mo-pc__step {
+  display: block;
+  padding: 10px 0;
+  border: 0;
+  box-shadow: inset 2px 0 0 var(--line);
+}
+
+#cascade.is-live .mo-pc__step h3 {
+  display: block;
+  color: var(--muted);
+}
+
+#cascade.is-live .mo-pc__step p {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: 44ch;
+  margin: 0;
+  opacity: 0;
+  transition:
+    grid-template-rows 420ms var(--ease),
+    opacity 300ms ease;
+}
+
+#cascade.is-live .mo-pc__step p > .mo-pc__p-in {
+  min-height: 0;
+  overflow: hidden;
+}
+
+#cascade.is-live .mo-pc__step.is-on {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+#cascade.is-live .mo-pc__step.is-on h3 {
+  color: var(--ink);
+}
+
+#cascade.is-live .mo-pc__step.is-on p {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+#cascade.is-live .mo-pc__visuals {
+  grid-column: 7 / span 6;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: calc(100svh - var(--nav) - 104px);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+#cascade.is-live .mo-pc__visual {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transform: scale(1.02);
+  transition:
+    opacity 420ms ease,
+    transform 760ms var(--ease);
+}
+
+#cascade.is-live .mo-pc__visual.is-on {
+  opacity: 1;
+  transform: none;
+  z-index: 1;
+}
+
+#cascade.is-live .mo-pc__visual.is-past {
+  transform: scale(1);
+}
+
+#cascade.is-live .mo-pc__visual .plate {
+  min-height: 0;
+  height: 100%;
+}
+
+@media (max-width: 1023px) {
+  #cascade .mo-pc__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #cascade .mo-pc__visual .plate {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 639px) {
+  main > #cascade:not(.is-live) {
+    height: auto;
+    min-height: calc(2 * 100svh);
+  }
+
+  #cascade .mo-pc__steps {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-content: space-between;
+  }
+
+  #cascade .mo-pc__visual .plate {
+    min-height: 180px;
+  }
+}
+
+@media print {
+  #cascade.is-live {
+    height: auto;
+  }
+
+  #cascade.is-live .mo-pc__grid {
+    position: static;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  #cascade.is-live .mo-pc__step p {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  #cascade.is-live .mo-pc__visuals {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  #cascade.is-live .mo-pc__visual {
+    position: static;
+    opacity: 1;
+    transform: none;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cascade .mo-pc__step,
+  #cascade .mo-pc__step p,
+  #cascade .mo-pc__visual {
+    transition: none !important;
+  }
+}
