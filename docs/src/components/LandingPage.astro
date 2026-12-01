@@ -216,6 +216,55 @@ const momentSrc = `${base}assets/moments/moments.js`;
         </div>
       </section>
 
+      <section
+        class="section section--compare"
+        id="compare"
+        aria-labelledby="compare-title"
+      >
+        <div class="wrap">
+          <header class="sec-head">
+            <h2 id="compare-title">{c.compare.title}</h2>
+            <p class="lead" set:html={inline(c.compare.lede)} />
+          </header>
+
+          <div class="compare-table" data-ui>
+            <table>
+              <caption class="sr-only">{c.compare.title}</caption>
+              <thead>
+                <tr>
+                  {
+                    c.compare.headers.map((header) => (
+                      <th scope="col">{header}</th>
+                    ))
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  c.compare.rows.map((row) => (
+                    <tr class:list={{ "is-night": row.name === "NightCSS" }}>
+                      <th scope="row">{row.name}</th>
+                      {row.cells.map((cell, cellIndex) => (
+                        <td
+                          data-label={c.compare.headers[cellIndex + 1]}
+                          class:list={{
+                            "is-yes": cell === "✓",
+                            "is-no": cell === "—",
+                            "is-code": cell.startsWith("--"),
+                          }}
+                        >
+                          {cell.startsWith("--") ? <code>{cell}</code> : cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="fine compare-note">{c.compare.note}</p>
+        </div>
+      </section>
 
       <section class="section section--install" id="install" aria-labelledby="install-title">
         <div class="wrap">

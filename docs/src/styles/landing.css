@@ -1715,88 +1715,78 @@ main > section {
   background: none;
 }
 
-.size-ledger {
-  border-block-start: 1px solid var(--line);
+/* ---------------------------------------------------------------- compare */
+
+.compare-table {
+  border-block-start: 1px solid var(--line-strong);
+  overflow-x: auto;
 }
 
-.ledger-head,
-.ledger-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) 52px 52px 52px minmax(60px, 1fr);
-  gap: 8px;
-  align-items: center;
-  padding-block: 10px;
+.compare-table table {
+  inline-size: 100%;
+  min-inline-size: 820px;
+  border-collapse: collapse;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 16px 14px;
   border-block-end: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
 }
 
-.ledger-head {
+.compare-table thead th {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.ledger-head span:not(:first-child) {
-  text-align: end;
+.compare-table tbody th {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
 }
 
-.ledger-row {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  transition: background-color var(--dur) var(--ease);
+.compare-table tbody td {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-.ledger-row:hover {
-  background: color-mix(in srgb, var(--ink) 4%, transparent);
+.compare-table tbody td.is-yes {
+  color: var(--accent);
+  font-size: 16px;
 }
 
-.ledger-row .mod code {
-  padding: 0;
-  border: 0;
-  background: none;
+.compare-table tbody td.is-no {
+  color: var(--line-strong);
+}
+
+.compare-table tbody td code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  background: var(--surface);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
 }
 
-.ledger-row .num {
-  text-align: end;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.compare-table tbody tr.is-night {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
-.ledger-row .bar {
-  display: block;
-  block-size: 6px;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.ledger-row .bar span {
-  display: block;
-  inline-size: var(--w);
-  block-size: 100%;
-  background: var(--line-strong);
-  transition: inline-size 300ms var(--ease);
-}
-
-.ledger-row:hover .bar span {
-  background: var(--accent);
-}
-
-.ledger-row.is-total {
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
-}
-
-.ledger-row.is-total .mod code,
-.ledger-row.is-total .num {
+.compare-table tbody tr.is-night th,
+.compare-table tbody tr.is-night td {
   color: var(--ink);
   font-weight: 500;
 }
 
-.ledger-row.is-total .bar span {
-  background: var(--accent);
+.compare-note {
+  margin-block-start: 16px;
 }
 
 /* ---------------------------------------------------------------- native */
@@ -2518,8 +2508,62 @@ main > section {
     padding-block: 8px;
   }
 
-  .closing-links {
-    margin-block-start: 10px;
+  .size-ledger tbody .bar {
+    inline-size: 28%;
+    min-inline-size: 72px;
+  }
+
+  .compare-table {
+    overflow: visible;
+  }
+
+  .compare-table table {
+    min-inline-size: 0;
+  }
+
+  .compare-table thead {
+    display: none;
+  }
+
+  .compare-table tbody,
+  .compare-table tr,
+  .compare-table th,
+  .compare-table td {
+    display: block;
+  }
+
+  .compare-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    padding: 16px 0;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .compare-table tbody th,
+  .compare-table tbody td {
+    padding: 0;
+    border-block-end: 0;
+  }
+
+  .compare-table tbody th {
+    grid-column: 1 / -1;
+    font-size: 16px;
+  }
+
+  .compare-table tbody td {
+    font-size: 13.5px;
+  }
+
+  .compare-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-block-end: 3px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .footer-cols {

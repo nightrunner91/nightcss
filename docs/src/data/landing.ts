@@ -49,6 +49,7 @@ const en = {
     install: 'One line',
     cascade: 'Cascade',
     tokens: 'Tokens',
+    compare: 'Compare',
     native: 'Native',
     docs: 'Docs',
     github: 'GitHub',
@@ -210,6 +211,42 @@ const en = {
     treeLabel: 'Source tree',
     tree,
   },
+  compare: {
+    title: 'Compare the facts.',
+    lede: 'NightCSS sits between a bare reset and a full framework. Here is how it lines up.',
+    headers: [
+      'Foundation',
+      'Build step',
+      'JavaScript',
+      'Design tokens',
+      'Cascade layers',
+      'Container queries',
+      'Bundle (gzip)',
+    ],
+    rows: [
+      {
+        name: 'Tailwind CSS',
+        cells: ['config or CDN', '—', 'theme config', '✓', '✓', '~3–15 KB, used classes'],
+      },
+      {
+        name: 'Bootstrap',
+        cells: ['—', 'required', 'CSS variables', '—', '—', '~46 KB, CSS + JS'],
+      },
+      {
+        name: 'Pico CSS',
+        cells: ['—', 'optional', 'CSS variables', '✓', '—', '~9 KB'],
+      },
+      {
+        name: 'Open Props',
+        cells: ['—', '—', '--*', '—', '—', '~14 KB'],
+      },
+      {
+        name: 'NightCSS',
+        cells: ['—', '—', '--nc-*', '✓', '✓', '5.3 KB'],
+      },
+    ],
+    note: 'Sizes are approximate full-bundle gzip for the latest major versions; NightCSS is measured.',
+  },
   native: {
     folio: '05 / Native',
     title: 'Native HTML, no components.',
@@ -324,6 +361,7 @@ const ru = {
     install: 'Строка',
     cascade: 'Каскад',
     tokens: 'Токены',
+    compare: 'Сравнение',
     native: 'Платформа',
     docs: 'Документация',
     github: 'GitHub',
@@ -484,6 +522,42 @@ const ru = {
     note: 'Импортируйте один модуль — остальное не попадёт в браузер.',
     treeLabel: 'Дерево исходников',
     tree,
+  },
+  compare: {
+    title: 'Сравним факты.',
+    lede: 'NightCSS стоит между голым сбросом и полноценным фреймворком. Вот как он выглядит рядом с другими.',
+    headers: [
+      'Фундамент',
+      'Сборка',
+      'JavaScript',
+      'Дизайн-токены',
+      'Каскадные слои',
+      'Container queries',
+      'Бандл (gzip)',
+    ],
+    rows: [
+      {
+        name: 'Tailwind CSS',
+        cells: ['конфиг или CDN', '—', 'тема в конфиге', '✓', '✓', '~3–15 КБ, используемые классы'],
+      },
+      {
+        name: 'Bootstrap',
+        cells: ['—', 'обязательна', 'CSS-переменные', '—', '—', '~46 КБ, CSS + JS'],
+      },
+      {
+        name: 'Pico CSS',
+        cells: ['—', 'опционально', 'CSS-переменные', '✓', '—', '~9 КБ'],
+      },
+      {
+        name: 'Open Props',
+        cells: ['—', '—', '--*', '—', '—', '~14 КБ'],
+      },
+      {
+        name: 'NightCSS',
+        cells: ['—', '—', '--nc-*', '✓', '✓', '5,3 КБ'],
+      },
+    ],
+    note: 'Размеры — примерный полный бандл в gzip для последних мажорных версий; NightCSS измерен.',
   },
   native: {
     folio: '05 / Платформа',
