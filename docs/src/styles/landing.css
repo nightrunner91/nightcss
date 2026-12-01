@@ -1603,91 +1603,117 @@ main > section {
   font-size: 8.5px;
 }
 
-.board-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 0;
-  padding-block-start: 12px;
-  border-block-start: 1px solid var(--line);
+/* ---------------------------------------------------------------- size */
+
+.size-ledger {
+  border-block-start: 1px solid var(--line-strong);
 }
 
-.board-stats > div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 2px;
+.size-ledger table {
+  inline-size: 100%;
+  border-collapse: collapse;
 }
 
-.board-stats dt {
+.size-ledger th,
+.size-ledger td {
+  padding: 18px 16px;
+  border-block-end: 1px solid var(--line);
+  text-align: start;
+}
+
+.size-ledger thead th {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.board-stats dd {
-  margin: 0;
+.size-ledger thead th:not(:first-child) {
+  text-align: end;
+}
+
+.size-ledger tbody th {
+  font-weight: 400;
+}
+
+.size-ledger tbody .mod code {
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 15px;
 }
 
-/* ---------------------------------------------------------------- size */
-
-.big-number {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  margin: 18px 0 0;
-  color: var(--ink);
-}
-
-.big-number svg {
-  display: block;
-  inline-size: clamp(200px, 23vw, 320px);
-  block-size: auto;
-  overflow: visible;
-}
-
-.big-number text {
-  fill: var(--ink);
-  font-family: var(--font-display);
-  font-size: 180px;
-  letter-spacing: -0.05em;
-}
-
-.big-unit {
+.size-ledger tbody .num {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.size-ledger tbody .bar {
+  inline-size: 34%;
+  min-inline-size: 120px;
+}
+
+.size-ledger tbody .bar span {
+  display: block;
+  block-size: 10px;
+  inline-size: var(--w);
+  background: var(--line-strong);
+  transition: inline-size 300ms var(--ease);
+}
+
+.size-ledger tbody tr {
+  transition: background-color var(--dur) var(--ease);
+}
+
+.size-ledger tbody tr:hover {
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.size-ledger tbody tr:hover .bar span {
+  background: var(--accent);
+}
+
+.size-ledger tbody tr.is-total {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+
+.size-ledger tbody tr.is-total .mod code,
+.size-ledger tbody tr.is-total .num {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.size-ledger tbody tr.is-total .bar span {
+  background: var(--accent);
+}
+
+.size-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: start;
+  margin-block-start: 28px;
+}
+
+.size-note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .size-more {
-  margin: 8px 0 0;
-}
-
-.big-secondary {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-}
-
-.version {
-  margin: 6px 0 0;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0;
 }
 
 .tree-block {
-  margin-block-start: 24px;
+  margin: 0;
 }
 
 .tree-block > .mono {
@@ -1698,12 +1724,12 @@ main > section {
 
 .tree {
   margin: 0;
-  padding: 12px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 13px;
   line-height: 1.65;
   white-space: pre;
   overflow: auto;
@@ -2502,10 +2528,9 @@ main > section {
     align-self: center;
   }
 
-  .ledger-head,
-  .ledger-row {
-    grid-template-columns: minmax(0, 1fr) 36px 36px 36px minmax(44px, 0.8fr);
-    padding-block: 8px;
+  .size-ledger th,
+  .size-ledger td {
+    padding: 14px 10px;
   }
 
   .size-ledger tbody .bar {
@@ -2719,22 +2744,23 @@ main > section {
     padding-inline: 0;
   }
 
-  .ledger-head,
-  .ledger-row {
-    grid-template-columns: minmax(0, 1fr) 32px 40px 40px minmax(36px, 0.6fr);
-    gap: 4px;
+  .size-ledger th,
+  .size-ledger td {
+    padding: 12px 8px;
   }
 
-  .ledger-head {
-    font-size: 8px;
+  .size-ledger thead th {
+    font-size: 12px;
   }
 
-  .ledger-row {
-    font-size: 10px;
+  .size-ledger tbody .mod code,
+  .size-ledger tbody .num {
+    font-size: 13px;
   }
 
-  .ledger-row .mod code {
-    font-size: 10px;
+  .size-ledger tbody .bar,
+  .size-ledger .bar-head {
+    display: none;
   }
 
   .native-foot {
