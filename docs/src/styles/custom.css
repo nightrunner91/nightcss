@@ -4,6 +4,7 @@
    keep Starlight's own shell out of the way. */
 
 @import '../../../dist/nightcss.css';
+@import './fonts.css';
 
 :root {
   color-scheme: light;
@@ -17,6 +18,10 @@
   --nc-border: oklch(85% 0.012 85);
   --nc-border-strong: oklch(72% 0.012 85);
   --nc-ring: var(--nc-accent);
+
+  /* Same families as the landing page, so docs and landing read as one site. */
+  --nc-font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nc-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --nc-radius-sm: 2px;
   --nc-radius-md: 2px;

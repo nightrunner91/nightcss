@@ -6,14 +6,28 @@ import starlight from '@astrojs/starlight';
 //
 // Docs are bilingual (EN root + RU under /ru/); the landing page is a custom
 // Astro page at the site root (see src/pages/), not a Starlight template.
+const base = '/nightcss/';
+
+const fontPreloads = ['geist-latin', 'geist-cyrillic', 'geist-mono-latin'].map((name) => ({
+  tag: 'link',
+  attrs: {
+    rel: 'preload',
+    href: `${base}fonts/${name}.woff2`,
+    as: 'font',
+    type: 'font/woff2',
+    crossorigin: true,
+  },
+}));
+
 export default defineConfig({
   site: 'https://nightrunner91.github.io',
-  base: '/nightcss/',
+  base,
   devToolbar: { enabled: false },
   integrations: [
     starlight({
       title: 'NightCSS',
       description: 'Zero-build CSS foundation: layers, tokens, reset, utilities, and layout primitives.',
+      head: fontPreloads,
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },

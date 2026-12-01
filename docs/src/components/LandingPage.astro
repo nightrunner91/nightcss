@@ -96,28 +96,21 @@ const initialCode = tokenCode(225, 4, 16, 55);
     <link rel="icon" type="image/svg+xml" href={`${base}logo.svg`} />
     <link
       rel="preload"
-      href={`${base}fonts/prata-latin.woff2`}
+      href={`${base}fonts/geist-latin.woff2`}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href={`${base}fonts/prata-cyrillic.woff2`}
+      href={`${base}fonts/geist-cyrillic.woff2`}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href={`${base}fonts/golos-latin.woff2`}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href={`${base}fonts/jetbrains-latin.woff2`}
+      href={`${base}fonts/geist-mono-latin.woff2`}
       as="font"
       type="font/woff2"
       crossorigin
@@ -144,9 +137,9 @@ const initialCode = tokenCode(225, 4, 16, 55);
     <header class="nav site-header">
       <div class="wrap header-inner">
         <a class="skip-link" href="#main">{c.skip}</a>
-        <a class="brand" href={homeHref} aria-label="NightCSS">
+        <a class="brand" href={homeHref} aria-label="nightcss">
           <MoonMark id="brand-moon" class="brand-mark" />
-          <span class="brand-name">NightCSS</span>
+          <span class="brand-name">nightcss</span>
         </a>
 
         <div class="nav-actions">
@@ -698,7 +691,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
         </div>
       </section>
 
-
       <section
         class="section section--native"
         id="native"
@@ -953,7 +945,8 @@ const initialCode = tokenCode(225, 4, 16, 55);
         <p>{c.install.compare.specimen.body}</p>
         <p>
           <a class="demo-link" href="#install"
-            >{c.install.compare.specimen.link}</a>
+            >{c.install.compare.specimen.link}</a
+          >
         </p>
         <form class="demo-form" autocomplete="off">
           <label>
