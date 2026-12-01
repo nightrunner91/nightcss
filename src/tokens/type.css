@@ -4,6 +4,9 @@
   :root {
     --nc-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --nc-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --nc-font-base: var(--nc-font-sans);
+    --nc-font-headings: var(--nc-font-sans);
+    --nc-font-displays: var(--nc-font-sans);
 
     --nc-text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
     --nc-text-sm: clamp(0.875rem, 0.83rem + 0.2vw, 0.9375rem);
@@ -20,6 +23,12 @@
     --nc-leading-normal: 1.5;
     --nc-leading-relaxed: 1.625;
     --nc-leading-loose: 2;
+
+    --nc-line-height-1: 1;
+    --nc-line-height-25: 1.25;
+    --nc-line-height-50: 1.5;
+    --nc-line-height-75: 1.75;
+    --nc-line-height-2: 2;
 
     --nc-tracking-tighter: -0.05em;
     --nc-tracking-tight: -0.025em;

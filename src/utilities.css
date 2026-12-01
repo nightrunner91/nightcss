@@ -1,4 +1,7 @@
-/* Utility classes, bundled. */
+/* Utility classes, bundled.
+   The enumerable families (opacity, motion, radius sides, palette, responsive
+   variants, …) are generated at build time from `scripts/utilities.mjs`; the
+   rest are hand-written files below. */
 
 @import "./utilities/display.css";
 @import "./utilities/flex.css";
@@ -12,3 +15,4 @@
 @import "./utilities/overflow.css";
 @import "./utilities/interaction.css";
 @import "./utilities/a11y.css";
+@import "virtual:utilities";

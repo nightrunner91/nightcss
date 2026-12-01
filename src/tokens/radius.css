@@ -1,4 +1,6 @@
-/* Border-radius scale. */
+/* Border-radius scale. `small` / `base` / `large` / `circle` / `zero` are the
+   original NightVue names used by the `radius-*` utilities; `none`..`full` are
+   the semantic set used by `rounded-*`. */
 
 @layer nightcss.tokens {
   :root {
@@ -8,5 +10,11 @@
     --nc-radius-lg: 1rem;
     --nc-radius-xl: 1.5rem;
     --nc-radius-full: 9999px;
+
+    --nc-radius-zero: 0;
+    --nc-radius-small: 4px;
+    --nc-radius-base: 8px;
+    --nc-radius-large: 20px;
+    --nc-radius-circle: 100%;
   }
 }

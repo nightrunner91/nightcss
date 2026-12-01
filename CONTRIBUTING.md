@@ -48,9 +48,12 @@ npm run test:docs
 
 1. Keep the change inside the existing layering model: reset, tokens, base,
    layout, utilities. User CSS outside `@layer` must keep winning.
-2. Use tokens (`--nc-*`) and `color-mix(in oklch, …)` rather than new color
-   matrices or global Sass functions.
-3. Do not add `!important`, runtime JavaScript, or a build-time config file.
+2. Use tokens (`--nc-*`) and `color-mix(in oklch, …)` rather than precomputed
+   hex ladders. Enumerable families (scales, palette shades, breakpoint
+   suffixes) belong in `scripts/utilities.mjs`; they are generated at build time,
+   so the class and token surfaces cannot drift.
+3. Do not add `!important`, runtime JavaScript, or a consumer-facing config file.
+   The utility manifest is an authoring tool; published CSS stays prebuilt.
 4. Add or update the matching page under `docs/src/content/docs/` and its
    Russian counterpart under `docs/src/content/docs/ru/`. Keep the two versions
    in sync.

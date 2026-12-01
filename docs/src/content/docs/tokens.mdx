@@ -6,12 +6,14 @@ description: The --nc-* custom properties for color, type, space, radius, shadow
 NightCSS exposes its entire design system as `--nc-*` custom properties on `:root`.
 Override any of them to re-theme the foundation at runtime — no rebuild, no config.
 
-The color tokens use `light-dark()`, so a single value expresses both the light and
-dark palette, and the theme follows the operating system's `color-scheme` by default.
+The semantic color tokens use `light-dark()`, so a single value expresses both the
+light and dark palette, and the theme follows the operating system's `color-scheme`
+by default. The named palette is static and lives alongside them.
 
 ## Color
 
-Semantic colors only — there is no `blue-500`-style matrix. The `ring` token aliases
+Semantic colors are the default theme. The named palette sits below and
+is exposed for the `bg-*` / `clr-*` / `fill-*` utilities. The `ring` token aliases
 the accent by default.
 
 <div class="swatches" aria-hidden="true">
@@ -33,6 +35,30 @@ the accent by default.
 | `--nc-border` | Borders and dividers |
 | `--nc-ring` | Focus ring (defaults to `--nc-accent`) |
 
+### Named palette
+
+The named palette is exposed as tokens for the `bg-*` / `clr-*` / `fill-*`
+utilities. Basic colours and grays are static; the theme aliases point at them, so
+redefining `--nc-pine` retints `--nc-primary`.
+
+| Group | Tokens |
+|---|---|
+| Basic | `--nc-red`, `--nc-pink`, `--nc-orange`, `--nc-yellow`, `--nc-green`, `--nc-brown`, `--nc-teal`, `--nc-cyan`, `--nc-blue`, `--nc-pine` |
+| Grays | `--nc-white`, `--nc-gray-1` … `--nc-gray-10`, `--nc-black` |
+| Theme | `--nc-primary`, `--nc-secondary`, `--nc-success`, `--nc-info`, `--nc-warning`, `--nc-danger`, `--nc-light`, `--nc-dark` |
+
+### Gradients
+
+| Token | Shape |
+|---|---|
+| `--nc-gradient-primary-success` | `145deg`, primary → success |
+| `--nc-gradient-primary-light-3-primary` | top → bottom, primary → light primary |
+| `--nc-gradient-red-yellow-blue` | left → right, red → yellow → blue |
+| `--nc-gradient-info-transparent` | `90deg`, info → transparent |
+
+The stops reference palette tokens, so one override re-tints the gradient. See
+[Color & Gradients](../utilities/color-gradients/) for the classes.
+
 ## Typography
 
 The type scale is fluid: every step is a `clamp()` that grows smoothly with the
@@ -46,6 +72,21 @@ viewport instead of jumping at breakpoints.
 | `--nc-leading-none` … `--nc-leading-loose` | Line heights `1` … `2` |
 | `--nc-tracking-tighter` … `--nc-tracking-widest` | Letter spacing `-0.05em` … `0.1em` |
 | `--nc-weight-normal` … `--nc-weight-bold` | Font weights `400`, `500`, `600`, `700` |
+| `--nc-line-height-1/25/50/75/2` | Line heights `1`, `1.25`, `1.5`, `1.75`, `2` |
+| `--nc-font-base`, `--nc-font-headings`, `--nc-font-displays` | Alias the sans stack; override to load display faces |
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-type-row"><span class="text-4xl leading-none">Aa</span><code>text-4xl</code></div>
+  <div class="doc-type-row"><span class="text-3xl leading-none">Aa</span><code>text-3xl</code></div>
+  <div class="doc-type-row"><span class="text-2xl leading-none">Aa</span><code>text-2xl</code></div>
+  <div class="doc-type-row"><span class="text-xl leading-none">Aa</span><code>text-xl</code></div>
+  <div class="doc-type-row"><span class="text-lg leading-none">Aa</span><code>text-lg</code></div>
+  <div class="doc-type-row"><span class="text-base leading-none">Aa</span><code>text-base</code></div>
+  <div class="doc-type-row"><span class="text-sm leading-none">Aa</span><code>text-sm</code></div>
+  <div class="doc-type-row"><span class="text-xs leading-none">Aa</span><code>text-xs</code></div>
+</div>
+
+Usage and pairing guidance: [Typography](../utilities/typography/).
 
 ## Space
 
@@ -59,6 +100,20 @@ A 4px step scale, `0` through `24`.
 | `--nc-space-12` | `3rem` |
 | `--nc-space-24` | `6rem` |
 
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-space-row"><code>space-1</code><span class="doc-space-bar" style="inline-size: var(--nc-space-1)"></span></div>
+  <div class="doc-space-row"><code>space-2</code><span class="doc-space-bar" style="inline-size: var(--nc-space-2)"></span></div>
+  <div class="doc-space-row"><code>space-3</code><span class="doc-space-bar" style="inline-size: var(--nc-space-3)"></span></div>
+  <div class="doc-space-row"><code>space-4</code><span class="doc-space-bar" style="inline-size: var(--nc-space-4)"></span></div>
+  <div class="doc-space-row"><code>space-8</code><span class="doc-space-bar" style="inline-size: var(--nc-space-8)"></span></div>
+  <div class="doc-space-row"><code>space-12</code><span class="doc-space-bar" style="inline-size: var(--nc-space-12)"></span></div>
+  <div class="doc-space-row"><code>space-24</code><span class="doc-space-bar" style="inline-size: var(--nc-space-24)"></span></div>
+</div>
+
+Each step is `0.25rem` at the default root size. Use the number that matches the
+rhythm, not the one that "looks about right": `space-4` is `1rem`, `space-8` is
+`2rem`, `space-12` is `3rem`.
+
 ## Radius
 
 | Token | Value |
@@ -69,6 +124,23 @@ A 4px step scale, `0` through `24`.
 | `--nc-radius-lg` | `1rem` |
 | `--nc-radius-xl` | `1.5rem` |
 | `--nc-radius-full` | `9999px` |
+| `--nc-radius-zero` | `0` |
+| `--nc-radius-small` | `4px` |
+| `--nc-radius-base` | `8px` |
+| `--nc-radius-large` | `20px` |
+| `--nc-radius-circle` | `100%` |
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)">
+  <div class="doc-radius rounded-none">none</div>
+  <div class="doc-radius rounded-sm">sm</div>
+  <div class="doc-radius rounded-md">md</div>
+  <div class="doc-radius rounded-lg">lg</div>
+  <div class="doc-radius rounded-xl">xl</div>
+  <div class="doc-radius rounded-full">full</div>
+</div>
+
+How to combine radius with borders, shadows, and media:
+[Borders, Radius & Shadows](../utilities/surfaces/).
 
 ## Shadow
 
@@ -78,6 +150,17 @@ A 4px step scale, `0` through `24`.
 | `--nc-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06)` |
 | `--nc-shadow-md` | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)` |
 | `--nc-shadow-lg` | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)` |
+| `--nc-shadow-level-1` … `--nc-shadow-level-5` | Five-level elevation ladder |
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)">
+  <div class="doc-shadow shadow-xs">xs</div>
+  <div class="doc-shadow shadow-sm">sm</div>
+  <div class="doc-shadow shadow-md">md</div>
+  <div class="doc-shadow shadow-lg">lg</div>
+</div>
+
+The default shadows are neutral black. On dark surfaces, pair them with a border
+or override the token; see [Borders, Radius & Shadows](../utilities/surfaces/#dark-mode).
 
 ## Motion
 
@@ -89,6 +172,12 @@ built on these tokens respects the user's preference automatically.
 | `--nc-duration-fast` / `--nc-duration-base` / `--nc-duration-slow` | `150ms` / `250ms` / `400ms` |
 | `--nc-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` |
 | `--nc-ease-emphasized` | `cubic-bezier(0, 0, 0.2, 1)` |
+| `--nc-speed-shortest` … `--nc-speed-lazy` | `150ms` … `750ms`, duration ladder |
+| `--nc-timing-linear`, `--nc-timing-standard`, `--nc-timing-sharp`, … | The ten easing curves |
+
+The speed tokens collapse under `prefers-reduced-motion`, like the duration tokens.
+
+Transition and animation patterns: [Motion](../utilities/motion/).
 
 ## Z-index
 

@@ -20,6 +20,18 @@ const fixture = `
   font-family: nc.nc-font('sans');
 }
 
+.legacy {
+  padding-block: nc.nc-space(2);
+  line-height: nc.nc-line-height(75);
+  border-radius: nc.nc-radius('large');
+  box-shadow: nc.nc-shadow('level-3');
+  background: nc.nc-gradient('primary_success');
+  border-color: nc.nc-shade-level(nc.nc-palette('primary'), 'light', 3);
+  opacity: nc.nc-opacity(5);
+  transition: nc.nc-motion(transform, slow, standard);
+  font-family: nc.nc-font('headings');
+}
+
 .demo .icon { @include nc.icon-size(20px); }
 .demo .trunc { @include nc.text-truncate(200px); }
 @include nc.font-face('Demo', 'demo-regular');

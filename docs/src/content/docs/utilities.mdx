@@ -1,162 +1,120 @@
 ---
 title: Utilities
-description: Tailwind-compatible utility classes, semantic colors, and the token escape hatch.
+description: The class reference — token-backed utility families, compact aliases, and breakpoint variants.
 ---
 
-NightCSS ships utility classes with Tailwind-compatible muscle memory, but without
-a build step and without the `bg-primary-light-3`-style color matrix. Every scale
-utility reads a short custom property with a token fallback, so arbitrary values
-work inline.
+NightCSS utilities are small, single-purpose classes. Each one sets one property,
+reads a `--nc-*` token for its value, and lives in the `nightcss.utilities` layer.
+Because the layer comes last in the cascade order, utilities beat the reset and
+the base styles, while your own unlayered CSS still beats both.
 
 <div class="flex items-center justify-between gap-4 rounded-lg border" style="padding: var(--nc-space-4); margin-block: var(--nc-space-4)">
   <span class="text-lg font-semibold">Built from utilities</span>
   <span class="text-sm text-muted">flex &middot; gap-4 &middot; rounded-lg</span>
 </div>
 
-## Display
+## How a utility is built
 
-`block`, `inline-block`, `inline`, `hidden`, `contents`, `flow-root`.
+```css
+/* The value lives in the token layer. */
+--nc-space-4: 1rem;
 
-## Flexbox
-
-Direction, wrapping, growth, and alignment — plus the full `gap-*` scale.
-
-```html
-<div class="flex items-center justify-between gap-4">
-  <span>Left</span>
-  <span>Right</span>
-</div>
+/* The class is a thin reference with a per-element knob. */
+.p-4 { padding: var(--p, var(--nc-space-4)); }
 ```
 
-| Classes |
-|---|
-| `flex`, `inline-flex` |
-| `flex-row`, `flex-row-reverse`, `flex-col`, `flex-col-reverse` |
-| `flex-wrap`, `flex-wrap-reverse`, `flex-nowrap` |
-| `flex-1`, `flex-auto`, `flex-none` |
-| `items-start`, `items-center`, `items-end`, `items-baseline`, `items-stretch` |
-| `justify-start`, `justify-center`, `justify-end`, `justify-between`, `justify-around`, `justify-evenly` |
-| `gap-0` … `gap-24` |
+That gives you three levels of control:
 
-## Spacing
-
-Padding and margin on the 4px scale, plus vertical rhythm with `space-y-*`.
+1. **Theme** — override `--nc-space-4` once on `:root` or a theme.
+2. **One element** — set `--p` inline or in component CSS.
+3. **Class** — choose a different step, such as `p-6`.
 
 ```html
-<div class="p-4">
-  <div class="space-y-3">
-    <p>One</p>
-    <p>Two</p>
-    <p>Three</p>
-  </div>
-</div>
+<div class="p-4">Token value</div>
+<div class="p-4" style="--p: 37px">One-off value</div>
 ```
 
-| Classes |
-|---|
-| `p-*`, `px-*`, `py-*` (0 … 24) |
-| `m-*`, `mx-*`, `my-*` (0 … 24) |
-| `space-y-0` … `space-y-24` |
+## Knobs
 
-### Arbitrary values
+Most families read one short property. The property overrides the whole family on
+the element where it is set.
+
+| Family | Knob |
+|---|---|
+| Padding, margin, offset | `--p`, `--m`, `--inset` |
+| Gap | `--gap` |
+| Width, height, min/max | `--w`, `--h`, `--min-w`, `--max-w`, `--min-h`, `--max-h` |
+| Type | `--text-size`, `--font-size`, `--font-weight`, `--line-height`, `--spacing` |
+| Color | `--bg`, `--clr`, `--fill` |
+| Surfaces | `--radius`, `--shadow`, `--gradient` |
+| Opacity | `--opacity` |
+| Motion | `--speed`, `--timing` |
+| Stacking and rotation | `--z`, `--rotate` |
+
+## Breakpoint variants
+
+Generated families accept a breakpoint between the prefix and the value:
+
+| Suffix | Min width |
+|---|---|
+| `sm` | `640px` |
+| `md` | `768px` |
+| `lg` | `1024px` |
+| `xl` | `1280px` |
+| `2xl` | `1536px` |
 
 ```html
-<div class="p-4" style="--p: 37px">…</div>
-<div class="space-y-4" style="--space-y: 0.75rem">…</div>
+<div class="d-none d-md-block opacity-8 opacity-lg-10 p-2 p-lg-6">…</div>
 ```
 
-## Sizing
+Breakpoint rules sit later in the stylesheet than the base rules, in the same
+layer, so they win without `!important`. A breakpoint class always uses the scale
+value; the short knob applies to the base class. Families that do not list a
+`Responsive` row are base-only — write a media query when you need one.
 
-Width and height on the spacing scale, plus `auto`, `full`, `screen`, `min`,
-`max`, and `fit` variants.
+## Family map
 
-```html
-<div class="w-full max-w-prose h-24">…</div>
-```
+Every family has its own page, with the full class list, the matching tokens, and
+working examples.
 
-| Classes |
-|---|
-| `w-0` … `w-24`, `w-auto`, `w-full`, `w-screen`, `w-min`, `w-max`, `w-fit` |
-| `h-0` … `h-24`, `h-auto`, `h-full`, `h-screen`, `h-min`, `h-max`, `h-fit` |
-| `min-w-0`, `min-w-full`, `min-w-min`, `min-w-max`, `min-w-fit` |
-| `max-w-none`, `max-w-full`, `max-w-min`, `max-w-max`, `max-w-fit`, `max-w-prose` |
-| `min-h-0`, `min-h-full`, `min-h-screen` |
+| Family | Page | Also written as | Breakpoints |
+|---|---|---|---|
+| Display, flex, alignment | [Display & Flex](../utilities/display-and-flex/) | `flex`, `items-*`, `justify-*` | Yes |
+| Grid and row/col layout | [Grid](../utilities/grid/) | `grid`, `grid-cols-*`, `col-span-*` | Row/col only |
+| Padding, margin, offsets | [Spacing](../utilities/spacing/) | `p-*`, `m-*` | Shorthands |
+| Width and height | [Sizing](../utilities/sizing/) | `w-full`, `h-screen` | Yes |
+| Position and z-index | [Position & Z-index](../utilities/position/) | `relative`, `inset-0` | Yes |
+| Type scale and text | [Typography](../utilities/typography/) | `text-lg`, `leading-*`, `tracking-*` | Text families |
+| Color and gradients | [Color & Gradients](../utilities/color-gradients/) | `bg-surface`, `text-muted` | No |
+| Borders, radius, shadows | [Borders, Radius & Shadows](../utilities/surfaces/) | `border`, `rounded-*`, `shadow-*` | Radius |
+| Opacity and rotation | [Opacity & Rotation](../utilities/effects/) | — | Opacity only |
+| Transitions and easing | [Motion](../utilities/motion/) | — | No |
 
-## Typography
+## Naming styles
 
-```html
-<p class="text-lg font-semibold leading-tight tracking-tight text-balance">
-  A balanced heading line.
-</p>
-```
+Many families offer two spellings for the same job. The compact spelling is
+shorter in markup; the long spelling mirrors the CSS property and is the one that
+usually ships breakpoint variants. Both are stable, and both can be mixed in one
+project.
 
-| Classes |
-|---|
-| `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, `text-4xl` |
-| `font-sans`, `font-mono`, `font-normal`, `font-medium`, `font-semibold`, `font-bold` |
-| `leading-none`, `leading-tight`, `leading-snug`, `leading-normal`, `leading-relaxed`, `leading-loose` |
-| `tracking-tighter`, `tracking-tight`, `tracking-normal`, `tracking-wide`, `tracking-wider`, `tracking-widest` |
-| `text-left`, `text-center`, `text-right`, `text-start`, `text-end` |
-| `truncate`, `text-balance`, `text-pretty` |
+| Compact | Long |
+|---|---|
+| `flex` | `d-flex` |
+| `flex-col` | `flex-column` |
+| `items-center` | `align-items-center` |
+| `justify-between` | `justify-content-between` |
+| `leading-tight` | `line-height-25` |
+| `font-semibold` | `font-weight-600` |
 
-## Color
+The two spellings do not always share a scale. `rounded-lg` is `1rem` while
+`radius-large` is `20px`; `shadow-md` and `shadow-level-3` are different
+elevations. Both ladders are documented on their own pages, so choose the one
+that matches the design.
 
-Semantic tokens only — no `blue-500` matrix.
+## Conventions
 
-| Classes |
-|---|
-| `bg-surface`, `bg-surface-raised`, `bg-accent`, `bg-transparent` |
-| `text-default`, `text-muted`, `text-accent`, `text-accent-contrast` |
-| `ring-accent` |
-
-## Border & radius
-
-```html
-<div class="border rounded-lg">…</div>
-<div class="border-2 border-accent rounded-full">…</div>
-```
-
-| Classes |
-|---|
-| `border`, `border-2`, `border-4`, `border-0` |
-| `border-default`, `border-accent`, `border-transparent` |
-| `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
-
-## Shadow
-
-| Classes |
-|---|
-| `shadow-none`, `shadow-xs`, `shadow-sm`, `shadow-md`, `shadow-lg` |
-
-## Position
-
-| Classes |
-|---|
-| `static`, `relative`, `absolute`, `fixed`, `sticky` |
-| `inset-0`, `inset-x-0`, `inset-y-0` |
-
-## Overflow
-
-| Classes |
-|---|
-| `overflow-auto`, `overflow-hidden`, `overflow-visible`, `overflow-scroll`, `overflow-clip` |
-| `overflow-x-auto`, `overflow-x-hidden`, `overflow-y-auto`, `overflow-y-hidden` |
-
-## Interaction
-
-| Classes |
-|---|
-| `cursor-pointer`, `cursor-default`, `cursor-not-allowed`, `cursor-text`, `cursor-wait` |
-| `pointer-events-none`, `pointer-events-auto` |
-| `select-none`, `select-text`, `select-all` |
-
-## Accessibility
-
-| Classes |
-|---|
-| `sr-only` — visually hidden, available to screen readers |
-| `not-sr-only` — undo `sr-only` |
-
-```html
-<h2 class="sr-only">Screen-reader-only heading</h2>
-```
+- Spacing steps run `0` through `24` on a 4px scale.
+- Sizing uses logical properties: `inline-size` and `block-size`, not `width` and
+  `height`. In horizontal writing modes they map to the same thing.
+- A bare `border` is `1px solid var(--nc-border)`.
+- Nothing uses `!important`. Specificity comes from the layer order.

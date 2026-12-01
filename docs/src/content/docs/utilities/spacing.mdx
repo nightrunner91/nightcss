@@ -1,0 +1,115 @@
+---
+title: Spacing
+description: Padding, margin, auto margins, and vertical rhythm on a 4px scale.
+---
+
+Spacing utilities run `0` through `24` on the same 4px scale as the
+`--nc-space-*` tokens. `--nc-space-4` is `1rem`, so `p-4` is one rem of padding
+in every direction.
+
+## Padding
+
+| Class pattern | Property |
+|---|---|
+| `p-*` | `padding` |
+| `px-*` | `padding-inline` |
+| `py-*` | `padding-block` |
+| `pt-*` | `padding-top` |
+| `pr-*` | `padding-right` |
+| `pb-*` | `padding-bottom` |
+| `pl-*` | `padding-left` |
+
+```html
+<div class="p-4">One rem all around</div>
+<div class="px-6 py-3">Wider than it is tall</div>
+<div class="pt-0 pb-8">No top padding, two rems at the bottom</div>
+```
+
+## Margin
+
+| Class pattern | Property |
+|---|---|
+| `m-*` | `margin` |
+| `mx-*` | `margin-inline` |
+| `my-*` | `margin-block` |
+| `mt-*` | `margin-top` |
+| `mr-*` | `margin-right` |
+| `mb-*` | `margin-bottom` |
+| `ml-*` | `margin-left` |
+
+```html
+<div class="m-0">No margin</div>
+<div class="mx-auto">Centered by inline margins</div>
+<div class="mb-4">Space below</div>
+```
+
+Auto margins: `m-auto`, `mx-auto`, `my-auto`, `mt-auto`, `mr-auto`, `mb-auto`,
+`ml-auto`. `mx-auto` on a width-capped block is the usual centering trick:
+
+```html
+<main class="mx-auto max-w-50">Centered content</main>
+```
+
+## Vertical rhythm
+
+`space-y-0` through `space-y-24` add a bottom margin to every child except the
+last. They are the quickest way to give a stack of cards or paragraphs one gap:
+
+```html
+<div class="space-y-3">
+  <p>One</p>
+  <p>Two</p>
+  <p>Three</p>
+</div>
+```
+
+`space-y-*` is compact-only. For a configurable gap that also works with a
+container query, use the `stack` primitive and its `--stack-gap`.
+
+## Knobs
+
+Padding reads `--p`; margin reads `--m`; the rhythm utility reads `--space-y`.
+
+```html
+<div class="p-4" style="--p: 37px">One-off padding</div>
+<div class="space-y-4" style="--space-y: 0.75rem">…</div>
+```
+
+## Responsive spacing
+
+The shorthand families accept breakpoint suffixes:
+
+```html
+<div class="p-2 p-md-4 p-lg-6">Grows with the viewport</div>
+<div class="mx-2 mx-lg-auto">Centered from 1024px</div>
+```
+
+Responsive forms exist for `p-*`, `px-*`, `py-*`, `m-*`, `mx-*`, `my-*`, and the
+auto margins. Individual sides (`pt-*`, `mb-*`, …) are base-only to keep the
+bundle small; write a media query for the rare responsive side.
+
+## When to use margin and when to use gap
+
+Prefer `gap` on a flex or grid parent over margins on children. A gap belongs to
+the layout, survives wrapping, and cannot collapse. Reach for `space-y-*` when
+the children are prose or a plain vertical list.
+
+```html
+<!-- Better: the gap belongs to the layout. -->
+<div class="stack" style="--stack-gap: var(--nc-space-4)">…</div>
+
+<!-- Fine: one-off rhythm between paragraphs. -->
+<div class="space-y-3">…</div>
+```
+
+## Negative space
+
+There are no negative spacing classes. When a surface has to escape its parent's
+padding, use a negative margin in your own CSS:
+
+```css
+.full-bleed {
+  inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+```

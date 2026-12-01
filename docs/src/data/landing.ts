@@ -17,11 +17,11 @@ const nativeHref = {
 
 const sizeRows = [
   ['reset.css', '0.5', '0.3', '0.2', '0.3'],
-  ['tokens.css', '2.8', '1.0', '0.9', '1.0'],
+  ['tokens.css', '5.3', '1.7', '1.4', '1.7'],
   ['base.css', '2.4', '0.8', '0.6', '0.8'],
   ['layout.css', '3.5', '0.9', '0.6', '0.9'],
-  ['utilities.css', '17.9', '2.8', '2.0', '2.8'],
-  ['nightcss.css', '27.1', '5.3', '4.0', '5.3'],
+  ['utilities.css', '158.5', '19.8', '8.7', '19.8'],
+  ['nightcss.css', '170.2', '23.1', '11.2', '23.1'],
 ];
 
 const tree = [
@@ -30,7 +30,7 @@ const tree = [
   '├── tokens/          8 files',
   '├── base/            3 files',
   '├── layout/          8 files',
-  '├── utilities/      13 files',
+  '├── utilities/      12 files + generated',
   '└── index.css',
 ];
 
@@ -39,10 +39,10 @@ const en = {
   meta: {
     title: 'NightCSS — the CSS foundation in one file',
     description:
-      'A reset, design tokens, layout primitives and utilities in 5.3 KB gzip. One stylesheet, no config, no JavaScript, no build step.',
+      'A reset, design tokens, layout primitives and utilities in 23.1 KB gzip. One stylesheet, no config, no JavaScript, no build step.',
     ogTitle: 'NightCSS — the CSS foundation in one file',
     ogDescription:
-      'A reset, design tokens, layout primitives and utilities in one 5.3 KB CSS file. No config, no JavaScript, no build step.',
+      'A reset, design tokens, layout primitives and utilities in one 23.1 KB CSS file. No config, no JavaScript, no build step.',
   },
   skip: 'Skip to content',
   nav: {
@@ -64,14 +64,14 @@ const en = {
     kicker: 'Zero-build CSS foundation',
     titleBefore: 'The CSS foundation',
     titleAccent: 'in one file.',
-    lede: 'A reset, design tokens, layout primitives and utilities in 5.3 KB gzip. No config, no JavaScript, no build step.',
+    lede: 'A reset, design tokens, layout primitives and utilities in 23.1 KB gzip. No config, no JavaScript, no build step.',
     copy: 'Copy',
     copied: 'Copied',
     copyFailed: 'Select and copy',
     primary: { label: 'Get started', href: docs.en },
     secondary: { label: 'View source', href: github },
     facts: [
-      { value: '5.3 KB', label: 'gzip' },
+      { value: '23.1 KB', label: 'gzip' },
       { value: '0', label: 'dependencies' },
       { value: '6', label: 'modules' },
       { value: 'MIT', label: 'licence' },
@@ -125,7 +125,7 @@ const en = {
       saved: 'Saved',
       chips: ['light-dark()', 'oklch()', 'clamp()'],
       stats: [
-        { value: '5.3 KB', label: 'gzip' },
+        { value: '23.1 KB', label: 'gzip' },
         { value: '0', label: 'runtime' },
       ],
     },
@@ -138,10 +138,10 @@ const en = {
   size: {
     title: 'The build, measured.',
     lede: 'The 1.0.0 build, minified. Raw, gzip and brotli, in kilobytes.',
-    total: '5.3',
+    total: '23.1',
     unit: 'KB gzip',
-    secondary: '27.1 KB raw · 4.0 KB brotli',
-    version: 'v1.0.0 · minified',
+    secondary: '170.6 KB raw · 11.2 KB brotli',
+    version: 'Current build · minified',
     headers: ['Module', 'Raw', 'gzip', 'brotli', 'gzip bar'],
     rows: sizeRows,
     note: 'Import one module and the rest never reaches the browser.',
@@ -179,7 +179,7 @@ const en = {
       },
       {
         name: 'NightCSS',
-        cells: ['—', '—', '--nc-*', '✓', '✓', '5.3 KB'],
+        cells: ['—', '—', '--nc-*', '✓', '✓', '23.1 KB'],
       },
     ],
     note: 'Sizes are approximate full-bundle gzip for the latest major versions; NightCSS is measured.',
@@ -281,10 +281,10 @@ const ru = {
   meta: {
     title: 'NightCSS — CSS-фундамент в одном файле',
     description:
-      'Сброс, дизайн-токены, layout-примитивы и утилиты в 5,3 КБ gzip. Один файл стилей, без конфига, без JavaScript, без сборки.',
+      'Сброс, дизайн-токены, layout-примитивы и утилиты в 23,1 КБ gzip. Один файл стилей, без конфига, без JavaScript, без сборки.',
     ogTitle: 'NightCSS — CSS-фундамент в одном файле',
     ogDescription:
-      'Сброс, дизайн-токены, layout-примитивы и утилиты в одном CSS-файле на 5,3 КБ. Без конфига, без JavaScript, без сборки.',
+      'Сброс, дизайн-токены, layout-примитивы и утилиты в одном CSS-файле на 23,1 КБ. Без конфига, без JavaScript, без сборки.',
   },
   skip: 'Перейти к содержимому',
   nav: {
@@ -306,14 +306,14 @@ const ru = {
     kicker: 'CSS-фундамент без сборки',
     titleBefore: 'CSS-фундамент',
     titleAccent: 'в одном файле.',
-    lede: 'Сброс, дизайн-токены, layout-примитивы и утилиты в 5,3 КБ gzip. Без конфига, без JavaScript, без сборки.',
+    lede: 'Сброс, дизайн-токены, layout-примитивы и утилиты в 23,1 КБ gzip. Без конфига, без JavaScript, без сборки.',
     copy: 'Копировать',
     copied: 'Скопировано',
     copyFailed: 'Скопируйте вручную',
     primary: { label: 'Начать', href: docs.ru },
     secondary: { label: 'Исходники', href: github },
     facts: [
-      { value: '5,3 КБ', label: 'gzip' },
+      { value: '23,1 КБ', label: 'gzip' },
       { value: '0', label: 'зависимостей' },
       { value: '6', label: 'модулей' },
       { value: 'MIT', label: 'лицензия' },
@@ -367,7 +367,7 @@ const ru = {
       saved: 'Сохранено',
       chips: ['light-dark()', 'oklch()', 'clamp()'],
       stats: [
-        { value: '5,3 КБ', label: 'gzip' },
+        { value: '23,1 КБ', label: 'gzip' },
         { value: '0', label: 'рантайм' },
       ],
     },
@@ -380,9 +380,9 @@ const ru = {
   size: {
     title: 'Сборка, измеренная.',
     lede: 'Сборка 1.0.0 после минификации. Raw, gzip и brotli, в килобайтах.',
-    total: '5,3',
+    total: '23,1',
     unit: 'КБ gzip',
-    secondary: '27,1 КБ raw · 4,0 КБ brotli',
+    secondary: '170,6 КБ raw · 11,2 КБ brotli',
     version: 'v1.0.0 · минифицировано',
     headers: ['Модуль', 'Raw', 'gzip', 'brotli', 'gzip'],
     rows: sizeRows,
@@ -421,7 +421,7 @@ const ru = {
       },
       {
         name: 'NightCSS',
-        cells: ['—', '—', '--nc-*', '✓', '✓', '5,3 КБ'],
+        cells: ['—', '—', '--nc-*', '✓', '✓', '23,1 КБ'],
       },
     ],
     note: 'Размеры — примерный полный бандл в gzip для последних мажорных версий; NightCSS измерен.',

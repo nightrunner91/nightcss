@@ -1,0 +1,85 @@
+---
+title: Прозрачность и поворот
+description: Шкала прозрачности и индивидуальные утилиты поворота.
+---
+
+Прозрачность и поворот — небольшие семейства эффектов. Оба используют буквальные
+шкалы с коротким knob, поэтому разовое значение не требует нового класса.
+
+## Прозрачность
+
+Шкала порядковая: `0` — полностью прозрачный, дальше шаги идут по 10%, начиная с
+5%.
+
+| Класс | Прозрачность |
+|---|---|
+| `opacity-0` | `0%` |
+| `opacity-1` | `5%` |
+| `opacity-2` | `15%` |
+| `opacity-3` | `25%` |
+| `opacity-4` | `35%` |
+| `opacity-5` | `45%` |
+| `opacity-6` | `55%` |
+| `opacity-7` | `65%` |
+| `opacity-8` | `75%` |
+| `opacity-9` | `85%` |
+| `opacity-10` | `95%` |
+
+```html
+<div class="opacity-5">45% opacity</div>
+<div class="opacity-5" style="--opacity: .4">40% opacity</div>
+```
+
+Адаптив: `opacity-sm-5`, `opacity-md-5`, …, `opacity-2xl-5`.
+
+Прозрачность гасит весь элемент, включая детей. Когда прозрачным должен быть
+только цвет, смешайте цвет:
+
+```css
+.meta {
+  color: color-mix(in oklch, var(--nc-text) 60%, var(--nc-surface));
+}
+```
+
+Не используйте прозрачность, чтобы сделать вторичный текст тише: она снижает
+контраст всего внутри. Берите `text-muted`.
+
+## Поворот
+
+| Класс | `rotate` |
+|---|---|
+| `rotate-minus-270` | `-270deg` |
+| `rotate-minus-180` | `-180deg` |
+| `rotate-minus-90` | `-90deg` |
+| `rotate-0` | `0deg` |
+| `rotate-plus-90` | `90deg` |
+| `rotate-plus-180` | `180deg` |
+| `rotate-plus-270` | `270deg` |
+| `rotate-plus-360` | `360deg` |
+
+```html
+<div class="rotate-plus-90">90°</div>
+<div class="rotate-minus-90">-90°</div>
+<div class="rotate-plus-180">180°</div>
+<div class="rotate-0">0°</div>
+```
+
+Утилиты используют индивидуальное свойство `rotate:`, а не `transform`, поэтому
+складываются с `translate` и `scale`, а не перезаписывают их:
+
+```css
+.chevron {
+  rotate: var(--rotate, 90deg);
+  transition: rotate var(--nc-duration-fast) var(--nc-ease-standard);
+}
+```
+
+Задайте `--rotate` для разового угла и `transform-origin`, когда точка вращения
+не должна быть центром:
+
+```html
+<div class="rotate-plus-90" style="--rotate: 15deg; transform-origin: top left">…</div>
+```
+
+У поворота нет вариантов для брейкпоинтов. Анимированный поворот должен быть
+коротким и уважать `prefers-reduced-motion`; см. [Движение](../motion/).

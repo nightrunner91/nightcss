@@ -7,14 +7,16 @@ NightCSS выставляет всю дизайн-систему как custom p
 Переопределите любое из них, чтобы перенастроить фундамент в рантайме — без
 пересборки и без конфига.
 
-Цветовые токены используют `light-dark()`, поэтому одно значение выражает и
-светлую, и тёмную палитру, а тема по умолчанию следует за `color-scheme`
-операционной системы.
+Семантические цветовые токены используют `light-dark()`, поэтому одно значение
+выражает и светлую, и тёмную палитру, а тема по умолчанию следует за
+`color-scheme` операционной системы. Именованная палитра статична и
+живёт рядом.
 
 ## Цвет
 
-Только семантические цвета — никакой матрицы в духе `blue-500`. Токен `ring` по
-умолчанию ссылается на акцент.
+Семантические цвета — тема по умолчанию. Именованная палитра идёт ниже
+и доступна для утилит `bg-*` / `clr-*` / `fill-*`. Токен `ring` по умолчанию
+ссылается на акцент.
 
 <div class="swatches" aria-hidden="true">
   <div class="swatch"><span style="background: var(--nc-accent)"></span>accent</div>
@@ -35,6 +37,30 @@ NightCSS выставляет всю дизайн-систему как custom p
 | `--nc-border` | Границы и разделители |
 | `--nc-ring` | Кольцо фокуса (по умолчанию `--nc-accent`) |
 
+### Именованная палитра
+
+Именованная палитра доступна токенами для утилит `bg-*` / `clr-*` / `fill-*`.
+Базовые цвета и серые статичны; тематические алиасы ссылаются на них, поэтому
+переопределение `--nc-pine` перекрашивает `--nc-primary`.
+
+| Группа | Токены |
+|---|---|
+| Базовые | `--nc-red`, `--nc-pink`, `--nc-orange`, `--nc-yellow`, `--nc-green`, `--nc-brown`, `--nc-teal`, `--nc-cyan`, `--nc-blue`, `--nc-pine` |
+| Серые | `--nc-white`, `--nc-gray-1` … `--nc-gray-10`, `--nc-black` |
+| Тематические | `--nc-primary`, `--nc-secondary`, `--nc-success`, `--nc-info`, `--nc-warning`, `--nc-danger`, `--nc-light`, `--nc-dark` |
+
+### Градиенты
+
+| Токен | Форма |
+|---|---|
+| `--nc-gradient-primary-success` | `145deg`, primary → success |
+| `--nc-gradient-primary-light-3-primary` | сверху вниз, primary → светлый primary |
+| `--nc-gradient-red-yellow-blue` | слева направо, red → yellow → blue |
+| `--nc-gradient-info-transparent` | `90deg`, info → transparent |
+
+Стопы ссылаются на токены палитры, поэтому одно переопределение перекрашивает
+градиент. Классы — в [«Цвете и градиентах»](../utilities/color-gradients/).
+
 ## Типографика
 
 Типографический масштаб флюидный: каждый шаг — это `clamp()`, который плавно
@@ -48,6 +74,21 @@ NightCSS выставляет всю дизайн-систему как custom p
 | `--nc-leading-none` … `--nc-leading-loose` | Межстрочные интервалы `1` … `2` |
 | `--nc-tracking-tighter` … `--nc-tracking-widest` | Трекинг `-0.05em` … `0.1em` |
 | `--nc-weight-normal` … `--nc-weight-bold` | Насыщенность `400`, `500`, `600`, `700` |
+| `--nc-line-height-1/25/50/75/2` | Межстрочные `1`, `1.25`, `1.5`, `1.75`, `2` |
+| `--nc-font-base`, `--nc-font-headings`, `--nc-font-displays` | Алиасы sans-стека; переопределите, чтобы подключить display-шрифты |
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-type-row"><span class="text-4xl leading-none">Aa</span><code>text-4xl</code></div>
+  <div class="doc-type-row"><span class="text-3xl leading-none">Aa</span><code>text-3xl</code></div>
+  <div class="doc-type-row"><span class="text-2xl leading-none">Aa</span><code>text-2xl</code></div>
+  <div class="doc-type-row"><span class="text-xl leading-none">Aa</span><code>text-xl</code></div>
+  <div class="doc-type-row"><span class="text-lg leading-none">Aa</span><code>text-lg</code></div>
+  <div class="doc-type-row"><span class="text-base leading-none">Aa</span><code>text-base</code></div>
+  <div class="doc-type-row"><span class="text-sm leading-none">Aa</span><code>text-sm</code></div>
+  <div class="doc-type-row"><span class="text-xs leading-none">Aa</span><code>text-xs</code></div>
+</div>
+
+Использование и сочетания — в [«Типографике»](../utilities/typography/).
 
 ## Отступы
 
@@ -61,6 +102,20 @@ NightCSS выставляет всю дизайн-систему как custom p
 | `--nc-space-12` | `3rem` |
 | `--nc-space-24` | `6rem` |
 
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-space-row"><code>space-1</code><span class="doc-space-bar" style="inline-size: var(--nc-space-1)"></span></div>
+  <div class="doc-space-row"><code>space-2</code><span class="doc-space-bar" style="inline-size: var(--nc-space-2)"></span></div>
+  <div class="doc-space-row"><code>space-3</code><span class="doc-space-bar" style="inline-size: var(--nc-space-3)"></span></div>
+  <div class="doc-space-row"><code>space-4</code><span class="doc-space-bar" style="inline-size: var(--nc-space-4)"></span></div>
+  <div class="doc-space-row"><code>space-8</code><span class="doc-space-bar" style="inline-size: var(--nc-space-8)"></span></div>
+  <div class="doc-space-row"><code>space-12</code><span class="doc-space-bar" style="inline-size: var(--nc-space-12)"></span></div>
+  <div class="doc-space-row"><code>space-24</code><span class="doc-space-bar" style="inline-size: var(--nc-space-24)"></span></div>
+</div>
+
+Каждый шаг — `0.25rem` при дефолтном корневом размере. Берите число, которое
+соответствует ритму, а не то, что «примерно выглядит»: `space-4` — это `1rem`,
+`space-8` — `2rem`, `space-12` — `3rem`.
+
 ## Радиус
 
 | Токен | Значение |
@@ -71,6 +126,23 @@ NightCSS выставляет всю дизайн-систему как custom p
 | `--nc-radius-lg` | `1rem` |
 | `--nc-radius-xl` | `1.5rem` |
 | `--nc-radius-full` | `9999px` |
+| `--nc-radius-zero` | `0` |
+| `--nc-radius-small` | `4px` |
+| `--nc-radius-base` | `8px` |
+| `--nc-radius-large` | `20px` |
+| `--nc-radius-circle` | `100%` |
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)">
+  <div class="doc-radius rounded-none">none</div>
+  <div class="doc-radius rounded-sm">sm</div>
+  <div class="doc-radius rounded-md">md</div>
+  <div class="doc-radius rounded-lg">lg</div>
+  <div class="doc-radius rounded-xl">xl</div>
+  <div class="doc-radius rounded-full">full</div>
+</div>
+
+Как сочетать радиус с границами, тенями и media:
+[«Границы, радиус и тени»](../utilities/surfaces/).
 
 ## Тени
 
@@ -80,6 +152,17 @@ NightCSS выставляет всю дизайн-систему как custom p
 | `--nc-shadow-sm` | `0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06)` |
 | `--nc-shadow-md` | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)` |
 | `--nc-shadow-lg` | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)` |
+| `--nc-shadow-level-1` … `--nc-shadow-level-5` | Шкала высоты из пяти уровней |
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)">
+  <div class="doc-shadow shadow-xs">xs</div>
+  <div class="doc-shadow shadow-sm">sm</div>
+  <div class="doc-shadow shadow-md">md</div>
+  <div class="doc-shadow shadow-lg">lg</div>
+</div>
+
+Дефолтные тени нейтрально-чёрные. На тёмных поверхностях добавьте границу или
+переопределите токен; см. [«Границы, радиус и тени»](../utilities/surfaces/).
 
 ## Движение
 
@@ -92,6 +175,12 @@ NightCSS выставляет всю дизайн-систему как custom p
 | `--nc-duration-fast` / `--nc-duration-base` / `--nc-duration-slow` | `150ms` / `250ms` / `400ms` |
 | `--nc-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` |
 | `--nc-ease-emphasized` | `cubic-bezier(0, 0, 0.2, 1)` |
+| `--nc-speed-shortest` … `--nc-speed-lazy` | `150ms` … `750ms`, шкала длительностей |
+| `--nc-timing-linear`, `--nc-timing-standard`, `--nc-timing-sharp`, … | Десять кривых |
+
+Токены скорости схлопываются при `prefers-reduced-motion`, как и duration-токены.
+
+Паттерны переходов и анимаций — в [«Движении»](../utilities/motion/).
 
 ## Z-index
 

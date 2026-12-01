@@ -1,0 +1,235 @@
+---
+title: Borders, Radius & Shadows
+description: Edges, corner rounding, and elevation — the three properties every surface needs.
+---
+
+Cards, panels, popovers, inputs, and modals are surfaces. NightCSS does not ship a
+`.card` component; it ships the four properties a surface needs — background,
+border, radius, and shadow — as tokens and utilities. Compose them in markup, or
+write one small class when the same surface repeats.
+
+## Borders
+
+Borders separate surfaces when a shadow would be too heavy, and they survive dark
+mode where a black shadow disappears.
+
+```html
+<div class="border rounded-lg p-4">1px border</div>
+<div class="border-2 rounded-lg p-4">2px border</div>
+<div class="border-4 rounded-lg p-4">4px border</div>
+<div class="border-0 bg-accent text-accent-contrast rounded-lg p-4">No border</div>
+```
+
+| Class | Effect |
+|---|---|
+| `border` | `1px solid var(--nc-border)` |
+| `border-2` / `border-4` | Wider border, same colour |
+| `border-0` | Removes the width |
+| `border-default` | Resets the colour to `--nc-border` |
+| `border-accent` | Uses `--nc-accent` |
+| `border-transparent` | Keeps the width, hides the line |
+
+A surface usually needs either a border or a shadow, not both at full strength:
+
+```html
+<div class="bg-surface-raised border rounded-lg p-4">Flat surface</div>
+<div class="bg-surface-raised rounded-lg shadow-sm p-4">Raised surface</div>
+<div class="bg-surface-raised border rounded-lg shadow-xs p-4">Quiet raised surface</div>
+```
+
+## Radius
+
+Two ladders share the same property. The semantic ladder is tuned for UI:
+
+| Token | Class | Value | Use for |
+|---|---|---|---|
+| `--nc-radius-none` | `rounded-none` | `0` | Tables, full-bleed media |
+| `--nc-radius-sm` | `rounded-sm` | `0.25rem` | Inputs, small chips, inline code |
+| `--nc-radius-md` | `rounded-md` | `0.5rem` | Buttons, fields, menu items |
+| `--nc-radius-lg` | `rounded-lg` | `1rem` | Cards, panels, dialogs |
+| `--nc-radius-xl` | `rounded-xl` | `1.5rem` | Hero panels, large media |
+| `--nc-radius-full` | `rounded-full` | `9999px` | Pills, avatars, circles |
+
+The named ladder is geometric and includes side variants:
+
+| Size | Class | Value |
+|---|---|---|
+| `zero` | `radius-zero` | `0` |
+| `small` | `radius-small` | `4px` |
+| `base` | `radius-base` | `8px` |
+| `large` | `radius-large` | `20px` |
+| `circle` | `radius-circle` | `100%` |
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)">
+  <div class="doc-radius rounded-none">none</div>
+  <div class="doc-radius rounded-sm">sm</div>
+  <div class="doc-radius rounded-md">md</div>
+  <div class="doc-radius rounded-lg">lg</div>
+  <div class="doc-radius rounded-xl">xl</div>
+  <div class="doc-radius rounded-full">full</div>
+</div>
+
+Combine a size with a side: `radius-t-*`, `radius-r-*`, `radius-b-*`, `radius-l-*`,
+and the corners `radius-tl-*`, `radius-tr-*`, `radius-bl-*`, `radius-br-*`.
+
+```html
+<div class="radius-large">All corners</div>
+<div class="radius-t-large">Top corners only</div>
+<div class="radius-br-circle">One round corner</div>
+```
+
+Responsive: `radius-md-large`, `radius-tl-md-small`, `radius-b-lg-circle`. The
+breakpoint goes after the side.
+
+The semantic `rounded-*` classes set all four corners and read the `--radius`
+knob. For one corner in your own CSS, use the logical properties:
+
+```css
+.panel {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+```
+
+Nesting matters. A rounded card with an image inside needs `overflow-hidden` or
+the `frame` primitive, otherwise the image corners stay square:
+
+```html
+<article class="border rounded-lg overflow-hidden">
+  <div class="frame" style="--frame-ratio: 16 / 9">
+    <img src="…" alt="…" />
+  </div>
+  <div class="p-4">…</div>
+</article>
+```
+
+## Shadows
+
+The semantic ladder is a small elevation scale:
+
+| Token | Class | Use for |
+|---|---|---|
+| `--nc-shadow-xs` | `shadow-xs` | Inputs, pressed buttons, quiet cards |
+| `--nc-shadow-sm` | `shadow-sm` | Cards, sticky headers |
+| `--nc-shadow-md` | `shadow-md` | Dropdowns, popovers, floating panels |
+| `--nc-shadow-lg` | `shadow-lg` | Modals, hero panels, the top layer |
+
+The named ladder is five Material-style levels:
+
+| Class | Character |
+|---|---|
+| `shadow-level-1` | A tight, quiet edge |
+| `shadow-level-2` | A lifted card |
+| `shadow-level-3` | A panel above the page |
+| `shadow-level-4` | A dialog |
+| `shadow-level-5` | The topmost layer |
+
+```html
+<div class="shadow-level-1">1</div>
+<div class="shadow-level-3">3</div>
+<div class="shadow-level-5">5</div>
+```
+
+A shadow is an elevation cue, not decoration. Pick the lowest level that separates
+the surface from what is behind it. If the surface is inline with the page, a
+border is usually enough.
+
+Both ladders read the `--shadow` knob, so one instance can be re-tinted without a
+new class:
+
+```html
+<div class="shadow-lg rounded-xl p-6" style="--shadow: 0 18px 40px color-mix(in oklch, var(--nc-accent) 24%, transparent)">
+  A floating panel with an accent glow.
+</div>
+```
+
+### Dark mode
+
+The default shadows are neutral black, which is correct on light surfaces and
+nearly invisible on dark ones. On dark surfaces, pair the shadow with a border, or
+add a lighter inner highlight:
+
+```css
+.card {
+  border: 1px solid var(--nc-border);
+  box-shadow: inset 0 1px 0 color-mix(in oklch, var(--nc-text) 8%, transparent);
+}
+```
+
+The inner highlight uses `--nc-text`, so it is dark on a light page and light on a
+dark page. The border does the separation; the shadow only adds a subtle edge.
+
+## The complete card
+
+```html
+<article class="bg-surface-raised border rounded-lg shadow-sm p-4">
+  <p class="text-xs spacing-wider text-muted">RAISED</p>
+  <h3 class="text-xl">Project notes</h3>
+  <p class="text-sm text-muted">A quiet surface with a border and a small shadow.</p>
+</article>
+```
+
+<div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); margin-block: var(--nc-space-4)">
+  <article class="doc-hover-card bg-surface-raised border rounded-lg shadow-sm p-4">
+    <p class="doc-label" style="margin: 0">Raised</p>
+    <h3 class="text-xl" style="margin-block: var(--nc-space-1) var(--nc-space-2)">Project notes</h3>
+    <p class="text-sm text-muted" style="margin: 0">A quiet surface with a border and a small shadow.</p>
+  </article>
+  <article class="doc-hover-card bg-accent text-accent-contrast rounded-lg shadow-md p-4">
+    <p class="text-xs font-weight-500 spacing-wider" style="margin: 0">ACCENT</p>
+    <div class="text-xl font-semibold text-accent-contrast" style="margin-block: var(--nc-space-1) var(--nc-space-2)">Inverted surface</div>
+    <p class="text-sm" style="margin: 0">Use <code>text-accent-contrast</code> on an accent background.</p>
+  </article>
+</div>
+
+The recipe is four decisions:
+
+1. **Background** — `bg-surface`, `bg-surface-raised`, or `bg-accent`.
+2. **Border** — `border` when the surface needs an edge in dark mode.
+3. **Radius** — usually `rounded-lg` for cards.
+4. **Shadow** — `shadow-sm` for a card, `shadow-md` or `shadow-lg` for something
+   that floats above the page.
+
+## Hover and focus
+
+Hover lift belongs to the surface; the transition belongs to
+[Motion](../motion/). Keep it short and animate only `transform`, `box-shadow`, and
+colour:
+
+```css
+.card {
+  transition:
+    transform var(--nc-duration-fast) var(--nc-ease-standard),
+    box-shadow var(--nc-duration-fast) var(--nc-ease-standard),
+    border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nc-shadow-md);
+  border-color: var(--nc-accent);
+}
+```
+
+Focus is handled by the base layer: `:focus-visible` draws a 2px outline with
+`--nc-ring`. Do not replace it with a hover style. If you need a ring on a custom
+control, use `ring-accent` or the same token:
+
+```css
+.control:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--nc-ring);
+}
+```
+
+## Common mistakes
+
+- **A shadow on every card.** If everything floats, nothing does. Use borders for
+  most cards and reserve shadows for things that really sit above the page.
+- **Radius on the parent but not the media.** Add `overflow-hidden` or `frame`.
+- **Accent background with `text-muted`.** Use `text-accent-contrast`; muted text
+  is tuned for the page surface, not the accent.
+- **A dark shadow on a dark page.** Add a border or use a lighter highlight.
+- **A custom class for every card.** If the same four utilities repeat, write one
+  `.card` class in your own CSS. NightCSS intentionally leaves that decision to
+  you.

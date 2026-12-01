@@ -1,0 +1,204 @@
+---
+title: Сетка
+description: Нативные примитивы CSS Grid и 12-колоночная сетка row/col с адаптивными вариантами.
+---
+
+В NightCSS две сетки. Нативная — `.grid`, `.grid-cols-*` и `.col-span-*` — по
+умолчанию для новых раскладок. 12-колоночная сетка `row` / `col` — flexbox с
+суффиксами брейкпоинтов; она нужна, когда вы переносите разметку, которая уже
+говорит колонками.
+
+## Нативная сетка
+
+`.grid` задаёт `display: grid`. `.grid-cols-1`…`.grid-cols-24` создают равные
+колонки через `repeat(n, minmax(0, 1fr))`, поэтому длинный контент не разрывает
+трек. `.col-span-1`…`.col-span-24` размещают элемент на несколько треков.
+
+```html
+<div class="grid grid-cols-3 gap-4">
+  <div>One</div>
+  <div>Two</div>
+  <div class="col-span-2">Spans two</div>
+</div>
+```
+
+<div class="grid grid-cols-3 gap-4" style="margin-block: var(--nc-space-4)">
+  <div class="bg-surface-raised border rounded-md p-4">One</div>
+  <div class="bg-surface-raised border rounded-md p-4">Two</div>
+  <div class="bg-accent text-accent-contrast rounded-md p-4 col-span-2">Spans two</div>
+</div>
+
+Для отступов используйте `gap-*`. Не ставьте margin детям грида: gap — это и
+есть раскладка, а margin с ней конфликтует.
+
+### 12-колоночная страница
+
+```html
+<div class="grid grid-cols-12 gap-4">
+  <main class="col-span-8">Primary content</main>
+  <aside class="col-span-4">Secondary content</aside>
+</div>
+```
+
+<div class="grid grid-cols-12 gap-4" style="margin-block: var(--nc-space-4)">
+  <div class="col-span-8 bg-surface-raised border rounded-md p-4">
+    <p class="doc-label" style="margin: 0">main · col-span-8</p>
+    <p style="margin-block: var(--nc-space-1) 0">Primary content.</p>
+  </div>
+  <aside class="col-span-4 bg-surface-raised border rounded-md p-4">
+    <p class="doc-label" style="margin: 0">aside · col-span-4</p>
+    <p style="margin-block: var(--nc-space-1) 0">Secondary content.</p>
+  </aside>
+</div>
+
+На телефоне двенадцать колонок слишком узкие. Адаптивную версию пишите в CSS:
+
+```css
+.page {
+  display: grid;
+  gap: var(--nc-space-4);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .page > main {
+    grid-column: span 8;
+  }
+
+  .page > aside {
+    grid-column: span 4;
+  }
+}
+```
+
+Порядок в DOM остаётся прежним: сначала main, потом aside. На узких экранах оба
+блока складываются. Не используйте `order`, чтобы менять визуальный порядок,
+если порядок DOM при этом неверен для клавиатуры и скринридеров.
+
+### Авто-сетка карточек
+
+Самый полезный паттерн не требует брейкпоинтов. Пусть колонки подстраиваются:
+
+```html
+<div
+  class="grid gap-4"
+  style="grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr))"
+>
+  <article>Alpha</article>
+  <article>Beta</article>
+  <article>Gamma</article>
+</div>
+```
+
+<div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); margin-block: var(--nc-space-4)">
+  <article class="bg-surface-raised border rounded-lg p-4">
+    <h3 class="text-lg" style="margin-block: 0 var(--nc-space-1)">Alpha</h3>
+    <p class="text-sm text-muted" style="margin: 0">Fits as many columns as the container allows.</p>
+  </article>
+  <article class="bg-surface-raised border rounded-lg p-4">
+    <h3 class="text-lg" style="margin-block: 0 var(--nc-space-1)">Beta</h3>
+    <p class="text-sm text-muted" style="margin: 0">No media query.</p>
+  </article>
+  <article class="bg-surface-raised border rounded-lg p-4">
+    <h3 class="text-lg" style="margin-block: 0 var(--nc-space-1)">Gamma</h3>
+    <p class="text-sm text-muted" style="margin: 0">The track minimum is the breakpoint.</p>
+  </article>
+</div>
+
+`min(14rem, 100%)` — важная часть: в контейнере уже `14rem` трек становится
+`100%` и не переполняет его. Используйте `auto-fill` вместо `auto-fit`, если
+пустые треки должны сохранять ширину карточки.
+
+### Container queries
+
+Media query по вьюпорту — неправильный инструмент для компонента, который
+появляется в разных местах. Container query реагирует на реально доступное
+место:
+
+```css
+.card-grid {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--nc-space-4);
+}
+
+@container (min-width: 40rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+```
+
+Container queries не читают custom properties, поэтому `--nc-breakpoint-*`
+внутри `@container` не работает. Пишите буквальное значение.
+
+## Сетка row/col
+
+Сетка `row` / `col` — 12-колоночный flexbox. `row` переносит детей и выносит
+gutter'ы отрицательным inline-margin; каждая колонка добавляет
+`--nc-space-2` inline-padding.
+
+| Класс | Эффект |
+|---|---|
+| `row` | `display: flex; flex-wrap: wrap` с отрицательными gutter'ами |
+| `col` | Равная гибкая колонка |
+| `col-1` … `col-12` | Фиксированная ширина, `1/12`…`12/12` |
+| `offset-0` … `offset-12` | Левый margin в двенадцатых |
+| `order-1` … `order-12` | Значение `order` |
+
+```html
+<div class="row">
+  <div class="col-4">4/12</div>
+  <div class="col-8">8/12</div>
+</div>
+```
+
+<div class="row" style="margin-block: var(--nc-space-4)">
+  <div class="col-4"><div class="bg-surface-raised border rounded-md p-4">4/12</div></div>
+  <div class="col-8"><div class="bg-surface-raised border rounded-md p-4">8/12</div></div>
+</div>
+
+Адаптив: `col-md-6`, `offset-lg-2`, `order-xl-1` и так далее. Брейкпоинт идёт
+перед числом, шаблон одинаков на каждом шаге.
+
+```html
+<div class="row">
+  <div class="col-12 col-md-6 col-lg-4">…</div>
+  <div class="col-12 col-md-6 col-lg-4">…</div>
+  <div class="col-12 col-md-12 col-lg-4">…</div>
+</div>
+```
+
+:::note
+`row` и `col` лучше всего работают для простых раскладок с равными gutter'ами.
+Для дашбордов и пересекающихся треков нативный CSS Grid понятнее и требует
+меньше классов. [Layout-примитивы](../../layout/) закрывают типовые оболочки —
+`sidebar`, `switcher`, `container` и `frame`.
+:::
+
+## Брейкпоинты
+
+| Токен | Значение |
+|---|---|
+| `--nc-breakpoint-sm` | `640px` |
+| `--nc-breakpoint-md` | `768px` |
+| `--nc-breakpoint-lg` | `1024px` |
+| `--nc-breakpoint-xl` | `1280px` |
+| `--nc-breakpoint-2xl` | `1536px` |
+
+В обычном CSS пишите значение (`48rem` — это `768px` при корневом размере по
+умолчанию). В Sass используйте `nc-media-up("md")`.
+
+## Доступность
+
+- Держите порядок DOM осмысленным. Grid может разместить элементы где угодно, но
+  не исправит порядок табуляции.
+- Не используйте `order` на интерактивном контенте, чтобы развернуть его.
+- Проверяйте на `320px` и при масштабе 200%. `minmax(0, 1fr)` и `min()`
+  предотвращают большинство переполнений, но длинным неразрывным строкам всё
+  ещё нужен `overflow-wrap`.
+- Сетка — не таблица. Не используйте её для табличных данных, которым нужна
+  семантика строк и колонок.

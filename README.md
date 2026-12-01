@@ -46,7 +46,7 @@
 
 NightCSS is a drop-in CSS foundation. Link one stylesheet and your page gets a modern reset, sensible defaults for headings, forms, and media, and a complete set of `--nc-*` design tokens for color, typography, spacing, and dark mode. It is plain CSS built on `@layer` and custom properties: you theme it by overriding variables, and your own unlayered styles always win.
 
-It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript. NightCSS is a reimagining of the author's earlier [NightVue](https://github.com/nightrunner91/nightvue) and [NightPack](https://github.com/nightrunner91/nightpack) projects for modern web development in 2026-2027.
+It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript.
 
 > [!NOTE]
 > `1.0.0` is the first stable release. Class names, `--nc-*` tokens, layer names, and package exports are now frozen public API: a rename or removal is a major release. The API is enforced by `tests/api-snapshot.json` in CI.
@@ -59,8 +59,9 @@ It sits between a bare reset and a full framework — more than a reset, because
 - **Runtime theming** — light/dark through `light-dark()` and `color-scheme`, with `[data-theme]` overrides.
 - **Modern reset and base** — Andy Bell-school reset plus sensible element, form, and media defaults.
 - **Token escape hatch** — every scale utility reads a `--nc-*` variable with a fallback, so arbitrary values work without a build.
-- **Utility classes** — Tailwind-compatible muscle memory: spacing, sizing, flexbox, typography, color, border, shadow, position, overflow, interaction, and a11y.
+- **Utility classes** — display, flex, grid, spacing, sizing, typography, color, gradients, borders, radius, shadows, opacity, rotation, motion, and z-index. Every family reads a `--nc-*` token, accepts an inline knob, and the generated families ship breakpoint variants.
 - **Layout primitives** — `container`, `grid`, `stack`, `cluster`, `sidebar`, `switcher`, `cover`, and `frame`, implemented with `gap`, `flex-wrap`, and `min()`/`clamp()` instead of media queries.
+- **Documentation** — a bilingual class reference grouped by layout, typography, colour, surfaces, and motion, with live examples and copyable markup.
 
 ## Tech Stack
 
@@ -274,7 +275,7 @@ The theme follows the operating system's `color-scheme` automatically via `light
 
 ## Lineage
 
-NightCSS is a reimagining of the author's earlier projects for modern CSS. It keeps the ideas worth keeping — the 4px spacing scale, the type and shadow scales — and drops the dead weight: the `!important`-laden color matrix, the flex grid with negative margins, and the legacy Sass API.
+NightCSS is a reimagining of the author's earlier projects for modern CSS. It keeps the ideas worth keeping — the 4px spacing scale, the generated utility families, the type and shadow scales — and modernizes the implementation: `@layer` instead of `!important`, `--nc-*` tokens instead of compile-time hex values, and `color-mix()` instead of a precomputed shade matrix.
 
 | Project | Status | Legacy demo |
 |---|---|---|

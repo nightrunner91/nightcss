@@ -1,0 +1,256 @@
+---
+title: Движение
+description: Токены длительности и кривых, шкалы speed и timing, паттерны с учётом prefers-reduced-motion.
+---
+
+Движение в NightCSS строится из двух вещей: семантические токены длительности и
+кривых для рукописных переходов и утилиты `speed-*` / `timing-*` для
+повторяющихся пар. Переходу всё ещё нужно свойство, поэтому `transition-property`
+задаётся в вашем CSS или компоненте.
+
+:::note
+Значения токенов — в [Дизайн-токенах](../../tokens/). Эта страница показывает
+паттерны, которые закрывают большинство интерфейсов.
+:::
+
+## Длительности и кривые
+
+| Токен | Значение | Для чего |
+|---|---|---|
+| `--nc-duration-fast` | `150ms` | Наведение, фокус, нажатие |
+| `--nc-duration-base` | `250ms` | Панели, выпадающие меню, смена темы |
+| `--nc-duration-slow` | `400ms` | Появления, крупные перемещения |
+| `--nc-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Большинство движения UI |
+| `--nc-ease-emphasized` | `cubic-bezier(0, 0, 0.2, 1)` | Появления и акцент |
+
+Наведите или сфокусируйте чип, чтобы сравнить длительности:
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-motion">
+    <span class="doc-motion-item" style="--demo-duration: var(--nc-duration-fast)">fast 150ms</span>
+    <span class="doc-motion-item" style="--demo-duration: var(--nc-duration-base)">base 250ms</span>
+    <span class="doc-motion-item" style="--demo-duration: var(--nc-duration-slow)">slow 400ms</span>
+  </div>
+</div>
+
+При `prefers-reduced-motion: reduce` токены длительности схлопываются в `0.01ms`.
+Всё, что их читает, становится практически мгновенным без дополнительного кода.
+
+## Шкалы speed и timing
+
+Шкалы покрывают более мелкие шаги, чем семантический набор. Применяйте их к
+переходу, у которого уже есть свойство:
+
+| Класс | Длительность |
+|---|---|
+| `speed-shortest` | `150ms` |
+| `speed-shorter` | `200ms` |
+| `speed-short` | `250ms` |
+| `speed-base` | `300ms` |
+| `speed-slow` | `375ms` |
+| `speed-slower` | `500ms` |
+| `speed-lazy` | `750ms` |
+
+| Класс | Функция сглаживания |
+|---|---|
+| `timing-linear` | `linear` |
+| `timing-ease` | `cubic-bezier(.25, .1, .25, 1)` |
+| `timing-ease-in` | `cubic-bezier(.42, 0, 1, 1)` |
+| `timing-ease-out` | `cubic-bezier(0, 0, .58, 1)` |
+| `timing-ease-in-out` | `cubic-bezier(.42, 0, .58, 1)` |
+| `timing-standard` | `cubic-bezier(.4, 0, .2, 1)` |
+| `timing-emphasized` | `cubic-bezier(0, 0, .2, 1)` |
+| `timing-decelerated` | `cubic-bezier(0, 0, .2, 1)` |
+| `timing-accelerated` | `cubic-bezier(.4, 0, 1, 1)` |
+| `timing-sharp` | `cubic-bezier(.4, 0, .6, 1)` |
+
+```html
+<button class="speed-short timing-standard" style="transition-property: background-color, color">
+  Сохранить
+</button>
+```
+
+Каждая скорость схлопывается при `prefers-reduced-motion: reduce`. Для разовых
+значений knob'ы `--speed` и `--timing` работают инлайн:
+
+```html
+<div class="speed-short" style="--speed: 120ms">…</div>
+```
+
+Вариантов для брейкпоинтов у движения нет. Движение не должно зависеть от размера
+вьюпорта.
+
+## Стандартный переход
+
+Перечисляйте свойства, которые меняете. Избегайте `transition: all`, который
+анимирует layout и paint, которых вы не планировали:
+
+```css
+.card {
+  transition:
+    transform var(--nc-duration-fast) var(--nc-ease-standard),
+    box-shadow var(--nc-duration-fast) var(--nc-ease-standard),
+    border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nc-shadow-md);
+  border-color: var(--nc-accent);
+}
+```
+
+<div class="doc-grid doc-grid--wide" style="margin-block: var(--nc-space-4)">
+  <article class="doc-hover-card bg-surface-raised border rounded-lg shadow-sm p-4">
+    <p class="doc-label" style="margin: 0">Наведите</p>
+    <h3 class="text-xl" style="margin-block: var(--nc-space-1) var(--nc-space-2)">Подъём</h3>
+    <p class="text-sm text-muted" style="margin: 0">Transform и тень, 150ms.</p>
+  </article>
+  <article class="doc-hover-card bg-surface-raised border rounded-lg shadow-sm p-4">
+    <p class="doc-label" style="margin: 0">Тот же рецепт</p>
+    <h3 class="text-xl" style="margin-block: var(--nc-space-1) var(--nc-space-2)">Другая карточка</h3>
+    <p class="text-sm text-muted" style="margin: 0">Движение согласовано, потому что согласованы токены.</p>
+  </article>
+</div>
+
+Для цветовой обратной связи анимируйте `color`, `background-color` и
+`border-color`:
+
+```css
+.link {
+  color: var(--nc-text-muted);
+  transition: color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.link:hover {
+  color: var(--nc-accent);
+}
+```
+
+## Нажатые состояния
+
+Держите нажатие короче наведения. Нажатие должно ощущаться мгновенным:
+
+```css
+.button {
+  transition:
+    transform var(--nc-duration-fast) var(--nc-ease-standard),
+    background-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+```
+
+## Появления
+
+Для разового появления подойдёт keyframe. Держите расстояние небольшим, а
+длительность — меньше `400ms`:
+
+```css
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.enter {
+  animation: fade-up var(--nc-duration-slow) var(--nc-ease-emphasized) both;
+}
+```
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-animate-in">
+    <p class="doc-label" style="margin: 0">Появление</p>
+    <p style="margin-block: var(--nc-space-1) 0">Этот блок один раз всплывает при загрузке страницы.</p>
+  </div>
+</div>
+
+Добавьте выход для reduced motion, когда анимация декоративная:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+}
+```
+
+Токены длительности уже схлопываются, но `animation: none` убирает движение
+полностью — некоторым пользователям нужно именно это.
+
+## Диалоги и поповеры
+
+Для элементов, которые входят в верхний слой, `@starting-style` позволяет
+браузеру анимировать из предоткрытого состояния без JavaScript:
+
+```css
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--nc-duration-base) var(--nc-ease-standard),
+    transform var(--nc-duration-base) var(--nc-ease-standard);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+```
+
+Тот же паттерн работает для `[popover]:popover-open`. Разметка — в
+[Нативных паттернах](../../native-patterns/).
+
+## View transitions
+
+View Transitions API — прогрессивное улучшение. Включается одним правилом:
+
+```css
+@view-transition {
+  navigation: auto;
+}
+```
+
+Назовите элементы, которые должны перетекать между навигациями:
+
+```css
+.card img {
+  view-transition-name: cover;
+}
+```
+
+Если браузер не поддерживает API, страница навигируется обычно. Не помещайте
+важное состояние в переход.
+
+## Производительность
+
+- Анимируйте `transform` и `opacity`, где возможно; они могут идти на
+  композиторе.
+- Не анимируйте `width`, `height`, `top`, `left` и `margin`. Они вызывают
+  layout на каждом кадре.
+- Держите обратную связь в диапазоне `150ms`–`250ms`. Дольше кнопка ощущается
+  вялой, и это лучше оставить появлениям.
+- Не анимируйте зацикленный фон под основным текстом.
+- Используйте `will-change` только на элементе, который вот-вот сдвинется, и
+  убирайте после; это не общий переключатель производительности.
+
+## Доступность
+
+- Уважайте `prefers-reduced-motion` для всего, что двигается, масштабируется или
+  параллаксит.
+- Не делайте наведение единственным способом узнать о действии; клавиатуре и
+  тачу нужна та же информация.
+- Кольцо фокуса должно появляться сразу. Цвет можно анимировать, но кольцо не
+  задерживайте.
+- Мигание, строб и крупный параллакс не стоят риска. Держите движение сдержанным
+  и осмысленным.

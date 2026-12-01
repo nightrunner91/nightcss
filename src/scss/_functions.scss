@@ -65,6 +65,11 @@
   @return _nc-var('font-#{$key}', $value);
 }
 
+@function nc-line-height($key) {
+  $value: _nc-get(tokens.$nc-line-height, $key, 'line-height');
+  @return _nc-var('line-height-#{$key}', $value);
+}
+
 // --- Surfaces & effects ---------------------------------------------------
 
 @function nc-radius($key) {
@@ -94,6 +99,29 @@
   @return _nc-var('ease-#{$key}', $value);
 }
 
+@function nc-speed($key) {
+  $value: _nc-get(tokens.$nc-speed, $key, 'speed');
+  @return _nc-var('speed-#{$key}', $value);
+}
+
+@function nc-timing($key) {
+  $value: _nc-get(tokens.$nc-timing, $key, 'timing');
+  @return _nc-var('timing-#{$key}', $value);
+}
+
+// Compose a transition from the NightVue speed/timing ladders:
+//   transition: nc-motion(transform, slow, standard);
+@function nc-motion($property, $speed: 'base', $timing: 'standard', $delay: null) {
+  $speed-value: _nc-get(tokens.$nc-speed, $speed, 'speed');
+  $timing-value: _nc-get(tokens.$nc-timing, $timing, 'timing');
+
+  $result: #{$property} var(--nc-speed-#{$speed}, #{$speed-value}) var(--nc-timing-#{$timing}, #{$timing-value});
+  @if $delay {
+    $result: #{$result} #{$delay};
+  }
+  @return $result;
+}
+
 // Compose a full transition from motion tokens:
 //   transition: nc-transition(transform, base, emphasized);
 @function nc-transition($property, $duration: 'base', $ease: 'standard', $delay: null) {
@@ -112,6 +140,34 @@
 @function nc-color($key) {
   $value: _nc-get(tokens.$nc-color, $key, 'color');
   @return _nc-var('#{$key}', $value);
+}
+
+@function nc-palette($key) {
+  $value: _nc-get(tokens.$nc-palette, $key, 'palette');
+  @return _nc-var('#{$key}', $value);
+}
+
+@function nc-gradient($key) {
+  $value: _nc-get(tokens.$nc-gradient, $key, 'gradient');
+  $token: _nc-get(tokens.$nc-gradient-tokens, $key, 'gradient token');
+  @return _nc-var('gradient-#{$token}', $value);
+}
+
+@function nc-opacity($key) {
+  @return _nc-get(tokens.$nc-opacity, $key, 'opacity');
+}
+
+// Mix a palette colour toward white (`light`) or black (`dark`) at a
+// NightVue shade level, e.g. `nc-shade-level(nc-palette('primary'), 'light', 3)`.
+@function nc-shade-level($color, $mode: 'light', $level: 3) {
+  $weight: _nc-get(tokens.$nc-shade-levels, $level, 'shade level');
+  $target: white;
+  @if $mode == 'dark' {
+    $target: black;
+  } @else if $mode != 'light' {
+    @error 'Unknown shade mode "#{$mode}". Use "light" or "dark".';
+  }
+  @return color-mix(in oklch, #{$color}, #{$target} #{$weight});
 }
 
 // Mix two colors in oklch at runtime — replaces a precomputed light/dark/sat/

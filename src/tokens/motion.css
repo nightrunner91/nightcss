@@ -1,5 +1,8 @@
 /* Motion tokens. Durations collapse to near-zero under prefers-reduced-motion,
-   so anything built on these tokens respects the user's preference automatically. */
+   so anything built on these tokens respects the user's preference automatically.
+   `--nc-speed-*` and `--nc-timing-*` are the original NightVue ladders used by
+   the `speed-*` / `timing-*` utilities; the shorter `--nc-duration-*` / `--nc-ease-*`
+   names stay as the semantic set. */
 
 @layer nightcss.tokens {
   :root {
@@ -8,6 +11,25 @@
     --nc-duration-slow: 400ms;
     --nc-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
     --nc-ease-emphasized: cubic-bezier(0, 0, 0.2, 1);
+
+    --nc-speed-shortest: 150ms;
+    --nc-speed-shorter: 200ms;
+    --nc-speed-short: 250ms;
+    --nc-speed-base: 300ms;
+    --nc-speed-slow: 375ms;
+    --nc-speed-slower: 500ms;
+    --nc-speed-lazy: 750ms;
+
+    --nc-timing-linear: linear;
+    --nc-timing-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --nc-timing-ease-in: cubic-bezier(0.42, 0, 1, 1);
+    --nc-timing-ease-out: cubic-bezier(0, 0, 0.58, 1);
+    --nc-timing-ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+    --nc-timing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --nc-timing-emphasized: cubic-bezier(0, 0, 0.2, 1);
+    --nc-timing-decelerated: cubic-bezier(0, 0, 0.2, 1);
+    --nc-timing-accelerated: cubic-bezier(0.4, 0, 1, 1);
+    --nc-timing-sharp: cubic-bezier(0.4, 0, 0.6, 1);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -15,6 +37,14 @@
       --nc-duration-fast: 0.01ms;
       --nc-duration-base: 0.01ms;
       --nc-duration-slow: 0.01ms;
+
+      --nc-speed-shortest: 0.01ms;
+      --nc-speed-shorter: 0.01ms;
+      --nc-speed-short: 0.01ms;
+      --nc-speed-base: 0.01ms;
+      --nc-speed-slow: 0.01ms;
+      --nc-speed-slower: 0.01ms;
+      --nc-speed-lazy: 0.01ms;
     }
   }
 }

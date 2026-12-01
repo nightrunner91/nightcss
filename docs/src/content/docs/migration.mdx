@@ -4,13 +4,16 @@ description: Migrating from NightVue and NightPack to NightCSS.
 ---
 
 NightCSS is the CSS layer of [NightVue](https://github.com/nightrunner91/nightvue)
-and [NightPack](https://github.com/nightrunner91/nightpack), reimagined for modern
-CSS. The two projects are archived; this guide maps the old API to the new one.
+and [NightPack](https://github.com/nightrunner91/nightpack), rebuilt for modern
+CSS. The two projects are archived; this guide maps their API to the current one.
+For day-to-day work, start with the [Utilities](../utilities/) reference — this
+page is only for ports.
 
 The old projects shared one SCSS core (`src/styles/@core`). NightCSS keeps the
-ideas — the 4px spacing scale, the type and shadow scales — and drops the
-dead-weight: the `!important`-laden color matrix, the flex grid with negative
-margins, and the legacy Sass API.
+ideas — the 4px spacing scale, the generated utility families, the type and shadow
+scales — and modernizes the implementation: `@layer` instead of `!important`,
+`--nc-*` tokens instead of compile-time hex values, and `color-mix()` instead of a
+precomputed shade matrix.
 
 ## Legacy demos
 
@@ -21,22 +24,68 @@ NightCSS is where the CSS layer continues.
 
 ## Class naming
 
-The old bootstrap-style classes become Tailwind-compatible utilities. The
-`clr-*`/`bg-*` color matrix is gone entirely; NightCSS exposes semantic tokens
-only, and tints are `color-mix()` calls instead of precomputed `-light-3` shades.
+Most old class names still work. For the families with two spellings, the table
+shows both the long name and the compact alias; most projects can mix them.
 
-| Old | New |
+| Old | Available as |
 |---|---|
-| `clr-primary`, `bg-primary`, … | `text-accent`, `text-muted`, `text-default` |
-| `bg-primary-light-3`, … | `color-mix(in oklch, var(--nc-accent) 92%, white)` in your CSS |
-| `m-*`, `p-*` (bootstrap scale) | `m-*`, `p-*` on the 4px `--nc-space-*` scale |
-| `m-sm`, `p-md`, … | `m-*`, `p-*` with a number, e.g. `p-4` |
-| `.row`, `.col`, `.offset-*`, `.order-*` | native grid: `.grid`, `.grid-cols-*`, `.col-span-*` |
+| `clr-primary`, `bg-primary`, `fill-primary` | same palette classes, now token-backed |
+| `bg-primary-light-3`, `clr-primary-dark-2` | same names, computed with `color-mix()` |
+| `m-*`, `p-*` | same names on the 4px `--nc-space-*` scale |
+| `.row`, `.col-*`, `.offset-*`, `.order-*` | same names, or native `.grid`, `.grid-cols-*`, `.col-span-*` |
+| `shadow-level-1` … `shadow-level-5` | same names, or `shadow-xs` … `shadow-lg` |
+| `radius-small/base/large/circle` | same names, or `rounded-sm/md/lg/full` |
+| `radius-t-*`, `radius-tl-*`, … | same names |
+| `gradient-*` | same names, now backed by `--nc-gradient-*` tokens |
+| `speed-*`, `timing-*` | same names, backed by `--nc-speed-*` / `--nc-timing-*` |
+| `opacity-0` … `opacity-10` | same names and values |
+| `rotate-plus-90`, `rotate-minus-90`, … | same names, using the `rotate:` property |
+| `z-minus-1`, `z-0`, `z-plus-12` | same names |
+| `top-*`, `right-*`, `bottom-*`, `left-*` | same names |
+| `d-flex`, `justify-content-*`, `align-items-*` | same names, or `flex`, `justify-*`, `items-*` |
+| `text-uppercase`, `text-underline`, `white-space-*` | same names |
+| responsive `m-sm-4`, `d-lg-none`, `radius-md-large`, … | same suffix pattern on the new breakpoints |
+
+## Feature map
+
+The old README was a 1,700-line manual: it had to explain every Sass map, every
+generated class, and every Vue integration because the library generated a large
+API from configuration. The [Utilities](../utilities/) section is now the class
+reference, grouped by job:
+
+| You want to… | Read |
+|---|---|
+| Find a class by family | [Utilities overview](../utilities/) |
+| Set a type scale, weight, leading, or measure | [Typography](../utilities/typography/) |
+| Round a corner, add a border, or choose a shadow | [Borders, Radius & Shadows](../utilities/surfaces/) |
+| Tint a colour or build a gradient | [Color & Gradients](../utilities/color-gradients/) |
+| Add a hover transition or an entrance | [Motion](../utilities/motion/) |
+| Build a 12-column page or a card grid | [Grid](../utilities/grid/) |
+
+What is still different:
+
+- **`-sat-*` and `-desat-*` are not classes.** The light/dark shade ladder is
+  generated with `color-mix()`. For chroma changes, use relative colour syntax or
+  the Sass `nc-shade-level()` helper; 1,600 precomputed classes would not earn
+  their weight.
+- **Breakpoints moved.** The old 576/768/992/1200/1400 set becomes
+  640/768/1024/1280/1536, so `-sm` … `-2xl` suffixes shift their thresholds.
+- **Side and offset spacing is base-only.** The shorthand `p-*`, `px-*`, `py-*`,
+  `m-*`, `mx-*`, `my-*`, and auto margins keep responsive suffixes; individual
+  sides and `top/right/bottom/left` do not. A media query covers the rare case.
+- **No `!important`.** Utilities live in a layer. Responsive rules come later in
+  the same layer, so they still win over base classes, but your unlayered component
+  CSS wins over both by design.
+- **The Vue layout system, `<SvgIcon>`, and the icon sprite loader.** They were
+  Vue-specific and are not part of a CSS foundation.
+- **`.container` has a modern implementation.** The row/col grid is available as
+  `.row`, `.col`, and `.col-*`, but `.container` is the min()-based wrapper, not a
+  per-breakpoint `$containers` map.
 
 ## Breakpoints
 
-The old 576/768/992/1200/1400 breakpoints become the Tailwind-style set. Old
-media helper variables map to the Sass breakpoint mixins.
+The old 576/768/992/1200/1400 breakpoints become the NightCSS set. Old media
+helper variables map to the Sass breakpoint mixins.
 
 | Old | New |
 |---|---|
@@ -59,11 +108,16 @@ module system.
 | Old | New |
 |---|---|
 | `@import "variables"` | `@use "nightcss/scss" as nc` |
-| `map-get($colors, "primary")` | `sass:map` + `nc.nc-color("accent")` |
-| `color("primary")` | `nc.nc-color("accent")` |
+| `map-get($colors, "primary")` | `map.get(nc.$nc-palette, "primary")` |
+| `color("primary")` | `nc.nc-palette("primary")` (or `nc.nc-color("accent")` for semantics) |
 | `spacer(4)` | `nc.nc-space(4)` |
-| `lighten($c, 10%)` / `mix(...)` | `nc.nc-tint(...)` / `nc.nc-shade(...)` / `nc.nc-mix(...)` |
-| `container()`, `row()`, `col()`, `offset()`, `order()` | removed — use native grid primitives |
+| `radius("large")` | `nc.nc-radius("large")` |
+| `shadow("level-3")` | `nc.nc-shadow("level-3")` |
+| `gradient("primary_success")` | `nc.nc-gradient("primary_success")` |
+| `transition($prop, $speed)` | `nc.nc-motion($prop, $speed, $timing)` |
+| `opacity(5)` | `nc.nc-opacity(5)` |
+| `lighten($c, 10%)` / `mix(...)` | `nc.nc-tint(...)` / `nc.nc-shade(...)` / `nc.nc-shade-level(...)` |
+| `container()`, `row()`, `col()`, `offset()`, `order()` | use the `.row` / `.col-*` classes or native grid primitives |
 | `font-face()`, `icon-size()`, `text-truncate()` | kept, unchanged |
 | `!important` everywhere | none — `@layer` gives predictable specificity |
 
@@ -86,8 +140,11 @@ token:
 
 ## What to do
 
-1. Replace `clr-*`/`bg-*` color classes with semantic utilities.
-2. Replace `.row`/`.col` grids with `.grid`, `.grid-cols-*`, `.col-span-*`.
-3. Map old breakpoints to `sm`/`md`/`lg`/`xl`/`2xl`.
+1. Keep `clr-*`/`bg-*` classes if you like them, or switch to the semantic
+   `text-*`/`bg-surface` utilities. Both are supported.
+2. Keep `.row`/`.col-*` for existing markup; prefer `.grid`, `.grid-cols-*`, and
+   `.col-span-*` for new layouts.
+3. Recheck breakpoint thresholds: `sm` … `2xl` are 640/768/1024/1280/1536.
 4. Port SCSS to `nightcss/scss` on `@use`/`@forward`.
 5. Drop `!important`; your unlayered CSS now wins by default.
+6. Read the [Utilities](../utilities/) reference for the current class map.

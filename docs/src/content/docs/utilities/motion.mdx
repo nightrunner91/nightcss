@@ -1,0 +1,255 @@
+---
+title: Motion
+description: Duration and easing tokens, the speed and timing ladders, and reduced-motion-safe patterns.
+---
+
+Motion in NightCSS is built from two things: semantic duration/easing tokens for
+hand-written transitions, and the `speed-*` / `timing-*` utilities for repeated
+pairs. A transition still needs a property, so set `transition-property` in your
+CSS or component.
+
+:::note
+The token values are in [Design Tokens](../../tokens/). This page shows the patterns
+that cover most interfaces.
+:::
+
+## Durations and easings
+
+| Token | Value | Use for |
+|---|---|---|
+| `--nc-duration-fast` | `150ms` | Hover, focus, pressed states |
+| `--nc-duration-base` | `250ms` | Panels, dropdowns, theme changes |
+| `--nc-duration-slow` | `400ms` | Entrances, larger movements |
+| `--nc-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Most UI motion |
+| `--nc-ease-emphasized` | `cubic-bezier(0, 0, 0.2, 1)` | Entrances and emphasis |
+
+Hover or focus a chip to compare durations:
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-motion">
+    <span class="doc-motion-item" style="--demo-duration: var(--nc-duration-fast)">fast 150ms</span>
+    <span class="doc-motion-item" style="--demo-duration: var(--nc-duration-base)">base 250ms</span>
+    <span class="doc-motion-item" style="--demo-duration: var(--nc-duration-slow)">slow 400ms</span>
+  </div>
+</div>
+
+Under `prefers-reduced-motion: reduce`, the duration tokens collapse to `0.01ms`.
+Anything that reads them becomes effectively instant without extra code.
+
+## Speed and timing ladders
+
+The ladders cover finer steps than the semantic set. Apply them to a transition
+that already has a property:
+
+| Class | Duration |
+|---|---|
+| `speed-shortest` | `150ms` |
+| `speed-shorter` | `200ms` |
+| `speed-short` | `250ms` |
+| `speed-base` | `300ms` |
+| `speed-slow` | `375ms` |
+| `speed-slower` | `500ms` |
+| `speed-lazy` | `750ms` |
+
+| Class | Timing function |
+|---|---|
+| `timing-linear` | `linear` |
+| `timing-ease` | `cubic-bezier(.25, .1, .25, 1)` |
+| `timing-ease-in` | `cubic-bezier(.42, 0, 1, 1)` |
+| `timing-ease-out` | `cubic-bezier(0, 0, .58, 1)` |
+| `timing-ease-in-out` | `cubic-bezier(.42, 0, .58, 1)` |
+| `timing-standard` | `cubic-bezier(.4, 0, .2, 1)` |
+| `timing-emphasized` | `cubic-bezier(0, 0, .2, 1)` |
+| `timing-decelerated` | `cubic-bezier(0, 0, .2, 1)` |
+| `timing-accelerated` | `cubic-bezier(.4, 0, 1, 1)` |
+| `timing-sharp` | `cubic-bezier(.4, 0, .6, 1)` |
+
+```html
+<button class="speed-short timing-standard" style="transition-property: background-color, color">
+  Save
+</button>
+```
+
+Every speed collapses under `prefers-reduced-motion: reduce`. For one-off values,
+the `--speed` and `--timing` knobs work inline:
+
+```html
+<div class="speed-short" style="--speed: 120ms">…</div>
+```
+
+There are no breakpoint variants for motion. Motion should not depend on viewport
+size.
+
+## The standard transition
+
+List the properties you are changing. Avoid `transition: all`, which animates
+layout and paint work you did not intend:
+
+```css
+.card {
+  transition:
+    transform var(--nc-duration-fast) var(--nc-ease-standard),
+    box-shadow var(--nc-duration-fast) var(--nc-ease-standard),
+    border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nc-shadow-md);
+  border-color: var(--nc-accent);
+}
+```
+
+<div class="doc-grid doc-grid--wide" style="margin-block: var(--nc-space-4)">
+  <article class="doc-hover-card bg-surface-raised border rounded-lg shadow-sm p-4">
+    <p class="doc-label" style="margin: 0">Hover me</p>
+    <h3 class="text-xl" style="margin-block: var(--nc-space-1) var(--nc-space-2)">A lift</h3>
+    <p class="text-sm text-muted" style="margin: 0">Transform and shadow, 150ms.</p>
+  </article>
+  <article class="doc-hover-card bg-surface-raised border rounded-lg shadow-sm p-4">
+    <p class="doc-label" style="margin: 0">Same recipe</p>
+    <h3 class="text-xl" style="margin-block: var(--nc-space-1) var(--nc-space-2)">Another card</h3>
+    <p class="text-sm text-muted" style="margin: 0">The motion is consistent because the tokens are.</p>
+  </article>
+</div>
+
+For colour-only feedback, transition `color`, `background-color`, and
+`border-color`:
+
+```css
+.link {
+  color: var(--nc-text-muted);
+  transition: color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.link:hover {
+  color: var(--nc-accent);
+}
+```
+
+## Pressed states
+
+Keep the press shorter than the hover. A press should feel immediate:
+
+```css
+.button {
+  transition:
+    transform var(--nc-duration-fast) var(--nc-ease-standard),
+    background-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+```
+
+## Entrances
+
+For a one-off entrance, a keyframe is fine. Keep the distance small and the
+duration under `400ms`:
+
+```css
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.enter {
+  animation: fade-up var(--nc-duration-slow) var(--nc-ease-emphasized) both;
+}
+```
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <div class="doc-animate-in">
+    <p class="doc-label" style="margin: 0">Entrance</p>
+    <p style="margin-block: var(--nc-space-1) 0">This block fades up once when the page loads.</p>
+  </div>
+</div>
+
+Add the reduced-motion escape when the animation is decorative:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+}
+```
+
+The duration tokens already collapse, but `animation: none` removes the movement
+entirely, which is what some users need.
+
+## Dialogs and popovers
+
+For elements that enter the top layer, `@starting-style` lets the browser animate
+from a pre-open state without JavaScript:
+
+```css
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--nc-duration-base) var(--nc-ease-standard),
+    transform var(--nc-duration-base) var(--nc-ease-standard);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+```
+
+The same pattern works for `[popover]:popover-open`. See
+[Native Patterns](../../native-patterns/) for the markup.
+
+## View transitions
+
+The View Transitions API is a progressive enhancement. Opt in with one rule:
+
+```css
+@view-transition {
+  navigation: auto;
+}
+```
+
+Name the elements that should morph across navigations:
+
+```css
+.card img {
+  view-transition-name: cover;
+}
+```
+
+If the browser does not support it, the page navigates normally. Do not put
+essential state in the transition.
+
+## Performance
+
+- Animate `transform` and `opacity` where possible; they can run on the
+  compositor.
+- Avoid animating `width`, `height`, `top`, `left`, and `margin`. They trigger
+  layout on every frame.
+- Keep feedback transitions at `150ms`–`250ms`. Longer feels sluggish for a
+  button and is better reserved for an entrance.
+- Do not animate a looping background behind body copy.
+- Use `will-change` only on an element that is about to move, and remove it
+  afterwards; it is not a general performance switch.
+
+## Accessibility
+
+- Respect `prefers-reduced-motion` for anything that moves, scales, or parallaxes.
+- Do not make hover the only way to discover an action; keyboard and touch users
+  need the same information.
+- A focus ring should appear immediately. Transition the colour if you like, but
+  do not delay the ring.
+- Flashing, strobing, and large parallax effects are not worth the risk. Keep
+  motion subtle and purposeful.

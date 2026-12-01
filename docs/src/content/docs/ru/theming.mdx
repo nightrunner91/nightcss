@@ -61,8 +61,7 @@ NightCSS настраивается целиком через custom properties.
 ## Escape hatch
 
 Каждая scale-утилита читает короткое custom property с фолбэком на токен, поэтому
-произвольные значения работают инлайн — это ответ zero-build на arbitrary values
-из Tailwind:
+произвольные значения работают инлайн, без шага сборки:
 
 ```html
 <div class="p-4" style="--p: 37px">…</div>
@@ -76,9 +75,12 @@ NightCSS настраивается целиком через custom properties.
 | Промежуток (`gap-*`) | `--gap` |
 | Вертикальный ритм (`space-y-*`) | `--space-y` |
 | Ширина / высота (`w-*`, `h-*`) | `--w`, `--h` |
-| Min/max размеры | `--min-w`, `--max-w`, `--min-h` |
 | Радиус (`rounded-*`) | `--radius` |
 | Размер шрифта (`text-*`) | `--text-size` |
 | Тень (`shadow-*`) | `--shadow` |
+
+Семейства `min-w-*`, `max-w-*` и `min-h-*` — фиксированные пресеты, а не
+переменные. Для произвольного min/max размера напишите `min-inline-size`,
+`max-inline-size` или `min-block-size` в своём CSS.
 
 Полный список семейств утилит — в разделе [Утилиты](../utilities/).

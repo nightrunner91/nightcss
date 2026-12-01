@@ -28,15 +28,21 @@ marked `!default`, so a project can override values before `@use`:
 |---|---|
 | `$nc-breakpoints` | `sm`, `md`, `lg`, `xl`, `2xl` |
 | `$nc-space` | `0` … `24` (4px steps) |
-| `$nc-font` | `sans`, `mono` |
+| `$nc-font` | `sans`, `mono`, `base`, `headings`, `displays` |
 | `$nc-text` | `xs`, `sm`, `base`, `lg`, `xl`, `2xl`, `3xl`, `4xl` |
 | `$nc-leading` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` |
+| `$nc-line-height` | `1`, `25`, `50`, `75`, `2` |
 | `$nc-tracking` | `tighter`, `tight`, `normal`, `wide`, `wider`, `widest` |
 | `$nc-weight` | `normal`, `medium`, `semibold`, `bold` |
-| `$nc-radius` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
-| `$nc-shadow` | `xs`, `sm`, `md`, `lg` |
+| `$nc-radius` | `none`, `sm`, `md`, `lg`, `xl`, `full`, `zero`, `small`, `base`, `large`, `circle` |
+| `$nc-shadow` | `xs`, `sm`, `md`, `lg`, `level-1` … `level-5` |
 | `$nc-duration` | `fast`, `base`, `slow` |
 | `$nc-ease` | `standard`, `emphasized` |
+| `$nc-speed` | `shortest`, `shorter`, `short`, `base`, `slow`, `slower`, `lazy` |
+| `$nc-timing` | `linear`, `ease`, `standard`, `sharp`, … (ten curves) |
+| `$nc-opacity` | `0` … `10` (ordinal opacity map) |
+| `$nc-palette` | Named palette and theme aliases |
+| `$nc-gradient` | `primary_success`, `primary-light-3_primary`, `red_yellow_blue`, `info_transparent` |
 | `$nc-z` | `base`, `dropdown`, `sticky`, `overlay`, `modal`, `toast` |
 | `$nc-color` | `accent`, `accent-contrast`, `surface`, `surface-raised`, `text`, `text-muted`, `border`, `ring` |
 
@@ -64,6 +70,7 @@ its own, while the custom property keeps it themeable at runtime.
 | `nc.nc-space($keys...)` | One to four space values |
 | `nc.nc-text($key)` | Fluid type-scale value |
 | `nc.nc-leading($key)` | Line height |
+| `nc.nc-line-height($key)` | Line-height step (`1`, `25`, `50`, `75`, `2`) |
 | `nc.nc-tracking($key)` | Letter spacing |
 | `nc.nc-weight($key)` | Font weight |
 | `nc.nc-font($key)` | Font-family stack |
@@ -72,14 +79,20 @@ its own, while the custom property keeps it themeable at runtime.
 | `nc.nc-z($key)` | Z-index |
 | `nc.nc-duration($key)` | Duration |
 | `nc.nc-ease($key)` | Easing |
-| `nc.nc-transition($property, $duration, $ease, $delay)` | Full transition |
+| `nc.nc-speed($key)` | Duration ladder |
+| `nc.nc-timing($key)` | Easing ladder |
+| `nc.nc-transition($property, $duration, $ease, $delay)` | Full semantic transition |
+| `nc.nc-motion($property, $speed, $timing, $delay)` | Full transition from the speed/timing ladders |
+| `nc.nc-opacity($key)` | Opacity percentage |
+| `nc.nc-palette($key)` | Named palette colour |
+| `nc.nc-gradient($key)` | Named gradient |
 | `nc.nc-color($key)` | Semantic color token |
 | `nc.nc-breakpoint($key)` | Literal breakpoint value |
 
 ## Color helpers
 
-Colors mix in `oklch` at runtime with `color-mix()`, replacing the legacy
-light/dark/sat/desat shade matrix:
+Colors mix in `oklch` at runtime with `color-mix()`. The helpers cover tinting,
+shading, and the named light/dark ladder:
 
 ```scss
 .button {
@@ -98,12 +111,22 @@ light/dark/sat/desat shade matrix:
 | `nc.nc-mix($a, $b, $weight)` | `color-mix(in oklch, a w, b)` |
 | `nc.nc-tint($color, $weight)` | Color mixed toward white |
 | `nc.nc-shade($color, $weight)` | Color mixed toward black |
+| `nc.nc-shade-level($color, $mode, $level)` | Named light/dark shade, level `1`…`5` |
+
+```scss
+.badge {
+  background: nc.nc-palette("primary");
+  color: nc.nc-shade-level(nc.nc-palette("primary"), "light", 4);
+  border-color: nc.nc-shade-level(nc.nc-palette("primary"), "dark", 2);
+}
+```
 
 ## Mixins
 
-The legacy flex-grid mixins (`container`/`row`/`col`/`offset`/`order`) are gone:
-NightCSS uses native CSS Grid via the layout primitives. What remains are small,
-framework-agnostic helpers.
+The flex-grid mixins (`container`/`row`/`col`/`offset`/`order`) are not provided.
+The classes `.row` / `.col-*` are available in the CSS bundle; native CSS Grid via
+the layout primitives is the recommended path for new code. What remains are
+small, framework-agnostic helpers.
 
 ### Breakpoints
 

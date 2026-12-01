@@ -1,0 +1,29 @@
+/* Named gradient tokens from the original NightVue `$gradients` map.
+   Stops reference the palette tokens, so redefining a colour re-tints every
+   gradient that uses it. Override one gradient by setting its `--nc-gradient-*`
+   property on a theme or component. */
+
+@layer nightcss.tokens {
+  :root {
+    --nc-gradient-primary-success: linear-gradient(
+      145deg,
+      color-mix(in oklch, var(--nc-primary), white 20%) 10%,
+      color-mix(in oklch, var(--nc-success), white 10%) 80%
+    );
+
+    --nc-gradient-primary-light-3-primary: linear-gradient(
+      to bottom,
+      var(--nc-primary),
+      color-mix(in oklch, var(--nc-primary), white 30%)
+    );
+
+    --nc-gradient-red-yellow-blue: linear-gradient(
+      to right,
+      var(--nc-red),
+      var(--nc-yellow),
+      var(--nc-blue)
+    );
+
+    --nc-gradient-info-transparent: linear-gradient(90deg, var(--nc-info), transparent);
+  }
+}

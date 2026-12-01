@@ -59,8 +59,7 @@ utility and component that reads it.
 ## The escape hatch
 
 Every scale utility reads a short custom property with a token fallback, so
-arbitrary values work inline — the zero-build answer to Tailwind's arbitrary
-values:
+arbitrary values work inline, with no build step:
 
 ```html
 <div class="p-4" style="--p: 37px">…</div>
@@ -74,9 +73,12 @@ values:
 | Gap (`gap-*`) | `--gap` |
 | Vertical rhythm (`space-y-*`) | `--space-y` |
 | Width / height (`w-*`, `h-*`) | `--w`, `--h` |
-| Min/max dimensions | `--min-w`, `--max-w`, `--min-h` |
 | Border radius (`rounded-*`) | `--radius` |
 | Font size (`text-*`) | `--text-size` |
 | Box shadow (`shadow-*`) | `--shadow` |
+
+The `min-w-*`, `max-w-*`, and `min-h-*` families are fixed presets, not
+variable-backed. For an arbitrary min/max dimension, write `min-inline-size`,
+`max-inline-size`, or `min-block-size` in your own CSS.
 
 See [Utilities](../utilities/) for the full list of utility families.

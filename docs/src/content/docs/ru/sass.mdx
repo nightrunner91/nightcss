@@ -29,15 +29,21 @@ description: Карты токенов, функции-аксессоры, цв�
 |---|---|
 | `$nc-breakpoints` | `sm`, `md`, `lg`, `xl`, `2xl` |
 | `$nc-space` | `0` … `24` (шаг 4px) |
-| `$nc-font` | `sans`, `mono` |
+| `$nc-font` | `sans`, `mono`, `base`, `headings`, `displays` |
 | `$nc-text` | `xs`, `sm`, `base`, `lg`, `xl`, `2xl`, `3xl`, `4xl` |
 | `$nc-leading` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` |
+| `$nc-line-height` | `1`, `25`, `50`, `75`, `2` |
 | `$nc-tracking` | `tighter`, `tight`, `normal`, `wide`, `wider`, `widest` |
 | `$nc-weight` | `normal`, `medium`, `semibold`, `bold` |
-| `$nc-radius` | `none`, `sm`, `md`, `lg`, `xl`, `full` |
-| `$nc-shadow` | `xs`, `sm`, `md`, `lg` |
+| `$nc-radius` | `none`, `sm`, `md`, `lg`, `xl`, `full`, `zero`, `small`, `base`, `large`, `circle` |
+| `$nc-shadow` | `xs`, `sm`, `md`, `lg`, `level-1` … `level-5` |
 | `$nc-duration` | `fast`, `base`, `slow` |
 | `$nc-ease` | `standard`, `emphasized` |
+| `$nc-speed` | `shortest`, `shorter`, `short`, `base`, `slow`, `slower`, `lazy` |
+| `$nc-timing` | `linear`, `ease`, `standard`, `sharp`, … (десять кривых) |
+| `$nc-opacity` | `0` … `10` (порядковая карта прозрачности) |
+| `$nc-palette` | Именованная палитра и тематические алиасы |
+| `$nc-gradient` | `primary_success`, `primary-light-3_primary`, `red_yellow_blue`, `info_transparent` |
 | `$nc-z` | `base`, `dropdown`, `sticky`, `overlay`, `modal`, `toast` |
 | `$nc-color` | `accent`, `accent-contrast`, `surface`, `surface-raised`, `text`, `text-muted`, `border`, `ring` |
 
@@ -65,6 +71,7 @@ description: Карты токенов, функции-аксессоры, цв�
 | `nc.nc-space($keys...)` | От одного до четырёх значений отступа |
 | `nc.nc-text($key)` | Значение флюидного масштаба |
 | `nc.nc-leading($key)` | Межстрочный интервал |
+| `nc.nc-line-height($key)` | Межстрочный шаг (`1`, `25`, `50`, `75`, `2`) |
 | `nc.nc-tracking($key)` | Трекинг |
 | `nc.nc-weight($key)` | Насыщенность шрифта |
 | `nc.nc-font($key)` | Шрифтовой стек |
@@ -73,14 +80,20 @@ description: Карты токенов, функции-аксессоры, цв�
 | `nc.nc-z($key)` | Z-index |
 | `nc.nc-duration($key)` | Длительность |
 | `nc.nc-ease($key)` | Кривая easing |
-| `nc.nc-transition($property, $duration, $ease, $delay)` | Полный transition |
+| `nc.nc-speed($key)` | Шкала длительностей |
+| `nc.nc-timing($key)` | Шкала easing |
+| `nc.nc-transition($property, $duration, $ease, $delay)` | Полный семантический transition |
+| `nc.nc-motion($property, $speed, $timing, $delay)` | Полный transition из шкал speed/timing |
+| `nc.nc-opacity($key)` | Процент прозрачности |
+| `nc.nc-palette($key)` | Цвет именованной палитры |
+| `nc.nc-gradient($key)` | Именованный градиент |
 | `nc.nc-color($key)` | Семантический цветовой токен |
 | `nc.nc-breakpoint($key)` | Буквальное значение брейкпоинта |
 
 ## Цветовые хелперы
 
-Цвета смешиваются в `oklch` в рантайме через `color-mix()`, заменяя легаси-матрицу
-светлых/тёмных/насыщенных/ненасыщенных оттенков:
+Цвета смешиваются в `oklch` в рантайме через `color-mix()`. Хелперы закрывают
+тонирование, затемнение и именованную шкалу light/dark:
 
 ```scss
 .button {
@@ -99,12 +112,22 @@ description: Карты токенов, функции-аксессоры, цв�
 | `nc.nc-mix($a, $b, $weight)` | `color-mix(in oklch, a w, b)` |
 | `nc.nc-tint($color, $weight)` | Цвет, смешанный к белому |
 | `nc.nc-shade($color, $weight)` | Цвет, смешанный к чёрному |
+| `nc.nc-shade-level($color, $mode, $level)` | Именованный оттенок light/dark, уровень `1`…`5` |
+
+```scss
+.badge {
+  background: nc.nc-palette("primary");
+  color: nc.nc-shade-level(nc.nc-palette("primary"), "light", 4);
+  border-color: nc.nc-shade-level(nc.nc-palette("primary"), "dark", 2);
+}
+```
 
 ## Миксины
 
-Легаси-миксины flex-сетки (`container`/`row`/`col`/`offset`/`order`) убраны:
-NightCSS использует нативный CSS Grid через layout-примитивы. Остались небольшие,
-независимые от фреймворка хелперы.
+Миксины flex-сетки (`container`/`row`/`col`/`offset`/`order`) не предоставляются.
+Классы `.row` / `.col-*` есть в CSS-бандле; для нового кода рекомендуется
+нативный CSS Grid через layout-примитивы. Остались небольшие, независимые от
+фреймворка хелперы.
 
 ### Брейкпоинты
 

@@ -1,10 +1,49 @@
-/* Semantic color tokens. The theme follows the OS color-scheme via light-dark();
-   force a theme with [data-theme="light"] / [data-theme="dark"] (see themes/). */
+/* Color tokens. The semantic theme follows the OS color-scheme via light-dark();
+   force a theme with [data-theme="light"] / [data-theme="dark"] (see themes/).
+   The named palette below is the original NightVue map, kept static so the
+   legacy utility families can reference it directly. */
 
 @layer nightcss.tokens {
   :root {
     color-scheme: light dark;
 
+    /* Basic palette. */
+    --nc-red: #f44336;
+    --nc-pink: #ec407a;
+    --nc-orange: #ff9800;
+    --nc-yellow: #ffee58;
+    --nc-green: #47b05b;
+    --nc-brown: #795548;
+    --nc-teal: #009688;
+    --nc-cyan: #00bcd4;
+    --nc-blue: #2196f3;
+    --nc-pine: #17765a;
+
+    /* Grays. */
+    --nc-white: #fff;
+    --nc-gray-1: #eaeaea;
+    --nc-gray-2: #d5d5d5;
+    --nc-gray-3: #bfbfbf;
+    --nc-gray-4: #aaa;
+    --nc-gray-5: #959595;
+    --nc-gray-6: #ccc;
+    --nc-gray-7: #6a6a6a;
+    --nc-gray-8: #555;
+    --nc-gray-9: #404040;
+    --nc-gray-10: #2b2b2b;
+    --nc-black: #000;
+
+    /* Theme aliases from the NightVue map. */
+    --nc-primary: var(--nc-pine);
+    --nc-secondary: var(--nc-blue);
+    --nc-success: var(--nc-green);
+    --nc-info: var(--nc-teal);
+    --nc-warning: var(--nc-yellow);
+    --nc-danger: var(--nc-red);
+    --nc-light: var(--nc-gray-2);
+    --nc-dark: var(--nc-gray-8);
+
+    /* Semantic theme. */
     --nc-accent: light-dark(oklch(52% 0.13 168), oklch(72% 0.12 168));
     --nc-accent-contrast: light-dark(oklch(100% 0 0), oklch(16% 0.02 168));
     --nc-surface: light-dark(oklch(100% 0 0), oklch(19% 0 0));

@@ -1,0 +1,119 @@
+---
+title: Sizing
+description: Width, height, percentages, viewport units, and min/max constraints.
+---
+
+Sizing utilities come in two numeric scales. Steps `0` through `24` use the 4px
+spacing scale, exactly like padding. Steps `25`, `50`, `75`, and `100` are
+percentages. The two ranges meet at `24` and `25`, so read the number carefully:
+`w-24` is six rems, `w-25` is a quarter of the parent.
+
+## Fixed steps
+
+| Class pattern | Property |
+|---|---|
+| `w-0` … `w-24` | `inline-size` on the 4px scale |
+| `h-0` … `h-24` | `block-size` on the 4px scale |
+
+```html
+<div class="w-24">Six rems wide</div>
+<div class="h-16">Four rems tall</div>
+```
+
+Compact keywords:
+
+| Class | Value |
+|---|---|
+| `w-auto`, `h-auto` | `auto` |
+| `w-full`, `h-full` | `100%` |
+| `w-screen` | `100vw` |
+| `h-screen` | `100dvh` |
+| `w-min`, `h-min` | `min-content` |
+| `w-max`, `h-max` | `max-content` |
+| `w-fit`, `h-fit` | `fit-content` |
+
+## Percentages
+
+| Class pattern | Value |
+|---|---|
+| `w-25`, `w-50`, `w-75`, `w-100` | `25%` … `100%` of the parent |
+| `h-25`, `h-50`, `h-75`, `h-100` | `25%` … `100%` of the parent |
+| `max-w-*`, `min-w-*`, `max-h-*`, `min-h-*` | Same four steps, as constraints |
+
+```html
+<div class="w-50">Half the parent</div>
+<div class="min-h-100">At least the parent's height</div>
+```
+
+## Viewport units
+
+| Class pattern | Value |
+|---|---|
+| `vw-25` … `vw-100` | Viewport width |
+| `vh-25` … `vh-100` | Viewport height |
+| `max-vw-*`, `min-vw-*` | Viewport-width constraints |
+| `max-vh-*`, `min-vh-*` | Viewport-height constraints |
+
+```html
+<section class="min-h-100">Full-height section</section>
+<div class="max-vw-75">Never wider than three quarters of the viewport</div>
+```
+
+## Constraints
+
+| Class | Value |
+|---|---|
+| `min-w-0`, `min-h-0` | `0` |
+| `min-w-full`, `min-h-full` | `100%` |
+| `min-w-min`, `min-w-max`, `min-w-fit` | Content keywords |
+| `min-h-screen` | `100dvh` |
+| `min-w-auto`, `min-h-auto` | `auto` |
+| `max-w-none` | `none` |
+| `max-w-full`, `max-w-min`, `max-w-max`, `max-w-fit` | Keywords |
+| `max-w-prose` | `65ch` |
+
+`max-w-prose` is the readable-measure helper: it caps a block at 65 characters,
+which is the right default for articles.
+
+```html
+<article class="max-w-prose mx-auto">…</article>
+```
+
+## Knobs
+
+Each family has its own property:
+
+| Family | Knob |
+|---|---|
+| `w-*`, `vw-*` | `--w` |
+| `h-*`, `vh-*` | `--h` |
+| `min-w-*`, `min-vw-*` | `--min-w` |
+| `max-w-*`, `max-vw-*` | `--max-w` |
+| `min-h-*`, `min-vh-*` | `--min-h` |
+| `max-h-*`, `max-vh-*` | `--max-h` |
+
+```html
+<div class="w-50" style="--w: 42ch">One-off width</div>
+```
+
+The compact keywords (`w-full`, `h-screen`, `max-w-prose`, …) do not read a knob;
+they set the value directly.
+
+## Responsive sizing
+
+Percentage and viewport classes accept breakpoint suffixes. The breakpoint goes
+after the prefix:
+
+```html
+<div class="w-100 w-md-50 w-lg-25">Full width, then half, then a quarter</div>
+<div class="min-h-50 min-h-lg-100">Grows to full height on a laptop</div>
+```
+
+`min-w-auto` and `min-h-auto` also have responsive forms. Fixed 4px steps and the
+compact keywords are base-only.
+
+:::note
+For a responsive shell, the `cover`, `frame`, and `switcher` primitives often
+express the intent better than a stack of width classes. See
+[Layout Primitives](../../layout/).
+:::

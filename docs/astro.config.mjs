@@ -67,17 +67,68 @@ export default defineConfig({
           ],
         },
         {
-          label: 'CSS',
-          translations: { ru: 'CSS' },
+          label: 'Utilities',
+          translations: { ru: 'Утилиты' },
           items: [
-            { label: 'Utilities', translations: { ru: 'Утилиты' }, link: '/utilities/' },
+            { label: 'Overview', translations: { ru: 'Обзор' }, link: '/utilities/' },
             {
-              label: 'Layout Primitives',
-              translations: { ru: 'Layout-примитивы' },
-              link: '/layout/',
+              label: 'Layout',
+              translations: { ru: 'Раскладка' },
+              items: [
+                {
+                  label: 'Display & Flex',
+                  translations: { ru: 'Display и Flex' },
+                  link: '/utilities/display-and-flex/',
+                },
+                { label: 'Grid', translations: { ru: 'Сетка' }, link: '/utilities/grid/' },
+                { label: 'Spacing', translations: { ru: 'Отступы' }, link: '/utilities/spacing/' },
+                { label: 'Sizing', translations: { ru: 'Размеры' }, link: '/utilities/sizing/' },
+                {
+                  label: 'Position & Z-index',
+                  translations: { ru: 'Позиция и Z-index' },
+                  link: '/utilities/position/',
+                },
+              ],
             },
-            { label: 'Sass Subpackage', translations: { ru: 'Sass-пакет' }, link: '/sass/' },
+            {
+              label: 'Type & Color',
+              translations: { ru: 'Типографика и цвет' },
+              items: [
+                {
+                  label: 'Typography',
+                  translations: { ru: 'Типографика' },
+                  link: '/utilities/typography/',
+                },
+                {
+                  label: 'Color & Gradients',
+                  translations: { ru: 'Цвет и градиенты' },
+                  link: '/utilities/color-gradients/',
+                },
+              ],
+            },
+            {
+              label: 'Surfaces & Motion',
+              translations: { ru: 'Поверхности и движение' },
+              items: [
+                {
+                  label: 'Borders, Radius & Shadows',
+                  translations: { ru: 'Границы, радиус и тени' },
+                  link: '/utilities/surfaces/',
+                },
+                {
+                  label: 'Opacity & Rotation',
+                  translations: { ru: 'Прозрачность и поворот' },
+                  link: '/utilities/effects/',
+                },
+                { label: 'Motion', translations: { ru: 'Движение' }, link: '/utilities/motion/' },
+              ],
+            },
           ],
+        },
+        {
+          label: 'Layout Primitives',
+          translations: { ru: 'Layout-примитивы' },
+          link: '/layout/',
         },
         {
           label: 'Guides',
@@ -88,6 +139,7 @@ export default defineConfig({
               translations: { ru: 'Нативные паттерны' },
               link: '/native-patterns/',
             },
+            { label: 'Sass Subpackage', translations: { ru: 'Sass-пакет' }, link: '/sass/' },
             { label: 'Migration', translations: { ru: 'Миграция' }, link: '/migration/' },
           ],
         },

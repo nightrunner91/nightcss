@@ -1,0 +1,357 @@
+---
+title: Color & Gradients
+description: Semantic roles, the named palette, tints and shades, and gradients built from tokens.
+---
+
+Color comes in two layers. Semantic roles describe what a colour is for —
+accent, surface, text, border — and follow the light/dark theme. The named palette
+is a fixed set of colours for cases that need a specific hue: charts, illustrations,
+status chips, or a brand accent that is not the primary one.
+
+Both are `--nc-*` tokens, so either can be overridden at runtime.
+
+:::note
+The token list is in [Design Tokens](../../tokens/). This page is about using colour,
+not memorising it.
+:::
+
+## Semantic roles
+
+<div class="swatches" aria-hidden="true">
+  <div class="swatch"><span style="background: var(--nc-accent)"></span>accent</div>
+  <div class="swatch"><span style="background: var(--nc-accent-contrast)"></span>accent-contrast</div>
+  <div class="swatch"><span style="background: var(--nc-surface-raised); border: 1px solid var(--nc-border)"></span>surface-raised</div>
+  <div class="swatch"><span style="background: var(--nc-text)"></span>text</div>
+  <div class="swatch"><span style="background: var(--nc-text-muted)"></span>text-muted</div>
+  <div class="swatch"><span style="background: var(--nc-border)"></span>border</div>
+</div>
+
+| Token | Utility | Use for |
+|---|---|---|
+| `--nc-surface` | `bg-surface` | Page background |
+| `--nc-surface-raised` | `bg-surface-raised` | Cards, code blocks, wells |
+| `--nc-accent` | `bg-accent` / `text-accent` | Primary actions and brand |
+| `--nc-accent-contrast` | `text-accent-contrast` | Text and icons on accent |
+| `--nc-text` | `text-default` | Primary copy |
+| `--nc-text-muted` | `text-muted` | Secondary copy, metadata |
+| `--nc-border` | `border-default` | Dividers and edges |
+| `--nc-ring` | `ring-accent` | Focus ring |
+
+The pairing rule is simple: **an accent background gets `text-accent-contrast`**.
+It is not always white — in the dark theme the accent is lighter and the contrast
+colour is dark.
+
+```html
+<button class="bg-accent text-accent-contrast rounded-md border-0 p-2">Save</button>
+<p class="text-muted">Secondary copy stays on the surface, not on the accent.</p>
+```
+
+## Named palette
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)" aria-hidden="true">
+  <div><div style="background: var(--nc-red); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>red</code></div>
+  <div><div style="background: var(--nc-orange); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>orange</code></div>
+  <div><div style="background: var(--nc-yellow); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>yellow</code></div>
+  <div><div style="background: var(--nc-green); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>green</code></div>
+  <div><div style="background: var(--nc-teal); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>teal</code></div>
+  <div><div style="background: var(--nc-cyan); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>cyan</code></div>
+  <div><div style="background: var(--nc-blue); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>blue</code></div>
+  <div><div style="background: var(--nc-pine); block-size: 3rem; border-radius: var(--nc-radius-sm)"></div><code>pine</code></div>
+</div>
+
+| Group | Names |
+|---|---|
+| Base | `red`, `pink`, `orange`, `yellow`, `green`, `brown`, `teal`, `cyan`, `blue`, `pine` |
+| Neutral | `white`, `gray-1` … `gray-10`, `black` |
+| Theme | `primary`, `secondary`, `success`, `info`, `warning`, `danger`, `light`, `dark` |
+
+Each name has three utilities:
+
+| Property | Class pattern | Example |
+|---|---|---|
+| Background | `bg-{name}` | `bg-primary` |
+| Text | `clr-{name}` | `clr-gray-7` |
+| SVG fill | `fill-{name}` | `fill-success` |
+
+```html
+<div class="bg-primary">primary</div>
+<p class="clr-secondary">secondary text</p>
+<svg class="fill-success" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" /></svg>
+```
+
+The theme aliases point at the base palette, so changing one token retints every
+class that uses it:
+
+```css
+:root {
+  --nc-pine: oklch(52% 0.14 165);
+}
+```
+
+There is no numeric ramp like `blue-500`. The palette is a fixed named set, and
+mixing is done with `color-mix()`.
+
+## Shades
+
+The eight theme colours also have a light/dark ladder, levels `1` through `5`
+(10% to 50% mixed toward white or black):
+
+```html
+<div class="bg-primary">primary</div>
+<div class="bg-primary-light-3">lighter</div>
+<div class="bg-primary-dark-3">darker</div>
+<div class="clr-secondary-light-2">text</div>
+<div class="fill-success-dark-4">icon</div>
+```
+
+The shades are computed at runtime with `color-mix(in oklch, …)`, so they follow
+the palette token and stay in the current theme. They are close to the classic
+`lighten()` / `darken()` steps, not byte-identical, because the mix happens in
+OKLCH in the browser.
+
+Knobs: `--bg`, `--clr`, `--fill`.
+
+## Tints and shades
+
+For anything outside the fixed ladder, mix in CSS. Mix with the surface for an
+opaque tint, or with `transparent` for an alpha tint:
+
+```css
+.tint {
+  background: color-mix(in oklch, var(--nc-accent) 12%, var(--nc-surface));
+}
+
+.alpha-tint {
+  background: color-mix(in oklch, var(--nc-accent) 16%, transparent);
+}
+
+.shade {
+  background: color-mix(in oklch, var(--nc-accent) 78%, black);
+}
+```
+
+<div class="doc-grid doc-grid--wide" style="margin-block: var(--nc-space-4)">
+  <div class="doc-alert">
+    <strong style="display: block; margin-block-end: var(--nc-space-1)">Opaque tint</strong>
+    <span class="text-sm">Mixes with <code>--nc-surface</code>, so it stays solid over anything.</span>
+  </div>
+  <div style="padding: var(--nc-space-3) var(--nc-space-4); border: 1px solid var(--nc-border); border-radius: var(--nc-radius-md); background: color-mix(in oklch, var(--nc-accent) 16%, transparent)">
+    <strong style="display: block; margin-block: 0 var(--nc-space-1)">Alpha tint</strong>
+    <span class="text-sm">Mixes with <code>transparent</code>, so the background shows through.</span>
+  </div>
+  <div style="padding: var(--nc-space-3) var(--nc-space-4); border-radius: var(--nc-radius-md); background: color-mix(in oklch, var(--nc-accent) 78%, black); color: white">
+    <strong style="display: block; margin-block: 0 var(--nc-space-1)">Shade</strong>
+    <span class="text-sm">Mix toward black for a deeper, heavier tone.</span>
+  </div>
+</div>
+
+Use `in oklch` so the hue stays stable while lightness changes. Mixing in `srgb`
+works too, but it tends to go grey in the middle.
+
+A few useful patterns:
+
+```css
+/* Hover fill for a quiet button */
+.button:hover {
+  background: color-mix(in oklch, var(--nc-accent) 10%, var(--nc-surface));
+}
+
+/* Selected row */
+.row-selected {
+  background: color-mix(in oklch, var(--nc-accent) 12%, transparent);
+}
+
+/* Soft border */
+.panel {
+  border-color: color-mix(in oklch, var(--nc-accent) 30%, var(--nc-border));
+}
+```
+
+For chroma changes, use relative colour syntax rather than a precomputed class:
+
+```css
+.saturated {
+  color: oklch(from var(--nc-primary) l calc(c * 1.2) h);
+}
+```
+
+## Opacity versus a transparent colour
+
+`opacity` fades the whole element, including its children. `color-mix()` fades
+only the colour. Use `opacity` for disabled states and entering elements; use a
+mixed colour when the text inside should stay crisp.
+
+```html
+<button class="bg-accent text-accent-contrast rounded-md border-0 p-2" style="opacity: 0.5">
+  Disabled action
+</button>
+```
+
+Do not use `opacity` to make text quieter; it lowers contrast for everything
+inside. Use `text-muted` or a mixed text colour instead. See
+[Opacity & Rotation](../effects/) for the scale.
+
+## SVG colour
+
+`fill-*` classes colour an SVG from the palette. For icons that should follow the
+surrounding text, use `currentColor` and set the text colour on the parent:
+
+```html
+<a href="#" class="text-accent">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+    <circle cx="8" cy="8" r="6" />
+  </svg>
+  Accent icon
+</a>
+```
+
+## Gradients
+
+Four named gradients ship as classes. Each reads a `--nc-gradient-*` token, so a
+theme override re-tints it.
+
+| Class | Shape |
+|---|---|
+| `gradient-primary_success` | `145deg`, primary → success |
+| `gradient-primary-light-3_primary` | top → bottom, primary → light primary |
+| `gradient-red_yellow_blue` | left → right, red → yellow → blue |
+| `gradient-info_transparent` | `90deg`, info → transparent |
+
+```html
+<div class="gradient-primary_success" style="min-height: 6rem"></div>
+```
+
+Override one instance with `--gradient`, or redefine its token:
+
+```css
+.hero {
+  --nc-gradient-primary-success: linear-gradient(135deg, var(--nc-accent), var(--nc-info));
+}
+```
+
+For anything else, build the gradient from tokens. Direction, stops, and
+dark-mode behaviour are design decisions worth seeing in your stylesheet.
+
+### A soft accent wash
+
+<div class="doc-gradient doc-gradient--tall" style="background: linear-gradient(135deg, color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)), var(--nc-surface) 62%); margin-block: var(--nc-space-4)"></div>
+
+```css
+.hero {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)),
+    var(--nc-surface) 62%
+  );
+}
+```
+
+The mix keeps the accent from overwhelming the page. Use a stronger mix for a
+promo panel, a weaker one for a page header.
+
+### A surface sheen
+
+```css
+.panel {
+  background: linear-gradient(
+    to bottom,
+    var(--nc-surface-raised),
+    var(--nc-surface)
+  );
+}
+```
+
+This reads as a subtle material change rather than a "gradient", and both stops
+are tokens, so it works in both themes.
+
+### Gradient text
+
+Set the text colour to transparent **only** when `background-clip: text` is
+supported, and keep a solid fallback:
+
+```css
+.gradient-text {
+  color: var(--nc-accent);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .gradient-text {
+    background: linear-gradient(
+      90deg,
+      var(--nc-accent),
+      color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+```
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <span class="doc-gradient-text" style="background: linear-gradient(90deg, var(--nc-accent), color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))); -webkit-background-clip: text; background-clip: text; color: transparent">Gradient text</span>
+</div>
+
+Keep gradient text for short display lines. It lowers contrast and is hard to read
+at body sizes.
+
+### An image scrim
+
+```html
+<div class="relative overflow-hidden rounded-lg" style="aspect-ratio: 16 / 9">
+  <img src="…" alt="…" style="inline-size: 100%; block-size: 100%; object-fit: cover" />
+  <div class="absolute inset-0" style="background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent 62%)"></div>
+  <p class="absolute" style="inset-block-end: 1rem; inset-inline: 1rem; color: white">Text over a scrim</p>
+</div>
+```
+
+The scrim is what makes white text legible. Do not put text directly on a busy
+photo and hope.
+
+### A radial glow
+
+```css
+.glow {
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      color-mix(in oklch, var(--nc-accent) 28%, transparent),
+      transparent 58%
+    ),
+    var(--nc-surface);
+}
+```
+
+### A gradient border
+
+```css
+.gradient-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--nc-surface), var(--nc-surface)) padding-box,
+    linear-gradient(90deg, var(--nc-accent), transparent) border-box;
+}
+```
+
+## Theming
+
+Every example above reads `--nc-accent`, so overriding the accent re-themes it:
+
+```html
+<div style="--nc-accent: oklch(62% 0.19 25)">
+  <div class="gradient-primary_success">…</div>
+</div>
+```
+
+See [Theming](../../theming/) for the full override model.
+
+## Accessibility
+
+- Do not put body text on a gradient without a solid scrim or a solid panel.
+- Check contrast against the lightest and darkest stop, not the average.
+- `text-accent` on `bg-surface` is not automatically accessible; the default
+  accent is tuned for links, not for small text on every surface.
+- Do not use colour alone to convey state. Pair it with text, an icon, or a
+  border.
+- `color-mix()` and `light-dark()` are modern CSS; keep a meaningful fallback for
+  critical UI.

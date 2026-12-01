@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'lightningcss';
+import { renderUtilities } from './utilities.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = path.join(root, 'src');
@@ -31,7 +32,16 @@ const targets = {
 
 // Inline @import statements recursively. A tiny, predictable resolver beats
 // a bundler here: it preserves the @layer order statement and import order.
+// `virtual:utilities` is generated from the utility manifest at build time;
+// the source tree stays free of generated files.
+let generatedUtilities;
+
 function resolveImports(filename, seen = new Set()) {
+  if (filename === 'virtual:utilities') {
+    generatedUtilities ??= renderUtilities();
+    return generatedUtilities;
+  }
+
   filename = path.resolve(filename);
   if (seen.has(filename)) return '';
   seen.add(filename);
@@ -39,7 +49,11 @@ function resolveImports(filename, seen = new Set()) {
   let src = readFileSync(filename, 'utf8');
   src = src.replace(
     /@import\s+(?:url\(\s*)?["']([^"']+)["']\s*\)?\s*;/g,
-    (_match, specifier) => resolveImports(path.resolve(path.dirname(filename), specifier), seen),
+    (_match, specifier) =>
+      resolveImports(
+        specifier.startsWith('virtual:') ? specifier : path.resolve(path.dirname(filename), specifier),
+        seen,
+      ),
   );
   return src;
 }

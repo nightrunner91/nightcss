@@ -357,6 +357,13 @@ nav.sidebar ul ul li {
   text-transform: uppercase;
 }
 
+/* Long token names wrap inside table cells instead of turning the table into
+   a horizontal scroll region (which axe flags as unreachable by keyboard). */
+.sl-markdown-content :is(th, td) code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* Asides: note takes the accent; the rest keep their semantic colours. */
 .starlight-aside {
   border-radius: var(--nc-radius-lg);
@@ -453,4 +460,186 @@ footer .meta {
   block-size: 2.5rem;
   border-radius: var(--nc-radius-sm);
   border: 1px solid var(--nc-border);
+}
+
+/* Recipe specimens. These are docs chrome, not part of the shipped library:
+   they give the examples a consistent surface to sit on. */
+
+.doc-specimen {
+  padding: var(--nc-space-4);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+  background: var(--nc-surface-raised);
+}
+
+.doc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(6.25rem, 100%), 1fr));
+  gap: var(--nc-space-3);
+}
+
+.doc-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+
+.doc-label {
+  font-family: var(--nc-font-mono);
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+}
+
+.doc-radius {
+  display: grid;
+  place-items: center;
+  min-block-size: 4.5rem;
+  padding: var(--nc-space-2);
+  border: 1px solid var(--nc-border);
+  background: color-mix(in oklch, var(--nc-accent) 10%, var(--nc-surface));
+  font-family: var(--nc-font-mono);
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text);
+}
+
+.doc-shadow {
+  display: grid;
+  place-items: center;
+  min-block-size: 4.5rem;
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface);
+  font-family: var(--nc-font-mono);
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+}
+
+.doc-type-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nc-space-3);
+  padding-block: var(--nc-space-2);
+  border-block-end: 1px solid var(--nc-border);
+}
+
+.doc-type-row:last-child {
+  border-block-end: 0;
+}
+
+.doc-type-row code {
+  flex: none;
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+}
+
+.doc-space-row {
+  display: flex;
+  align-items: center;
+  gap: var(--nc-space-3);
+  padding-block: var(--nc-space-1);
+}
+
+.doc-space-row code {
+  flex: none;
+  inline-size: 5.5rem;
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+}
+
+.doc-space-bar {
+  block-size: 0.625rem;
+  border-radius: var(--nc-radius-full);
+  background: var(--nc-accent);
+}
+
+.doc-motion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nc-space-3);
+}
+
+.doc-motion-item {
+  padding: var(--nc-space-2) var(--nc-space-3);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface);
+  font-family: var(--nc-font-mono);
+  font-size: var(--nc-text-xs);
+  color: var(--nc-text-muted);
+  transition: transform var(--demo-duration, var(--nc-duration-base))
+    var(--demo-ease, var(--nc-ease-standard));
+}
+
+.doc-motion-item:hover,
+.doc-motion-item:focus-visible {
+  border-color: var(--nc-accent);
+  color: var(--nc-text);
+  transform: translateX(0.75rem);
+}
+
+.doc-hover-card {
+  transition:
+    transform var(--nc-duration-fast) var(--nc-ease-standard),
+    box-shadow var(--nc-duration-fast) var(--nc-ease-standard),
+    border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+
+.doc-hover-card:hover {
+  border-color: var(--nc-accent);
+  box-shadow: var(--nc-shadow-md);
+  transform: translateY(-3px);
+}
+
+.doc-gradient {
+  min-block-size: 6rem;
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-lg);
+}
+
+.doc-gradient--tall {
+  min-block-size: 10rem;
+}
+
+.doc-gradient-text {
+  font-size: var(--nc-text-4xl);
+  font-weight: var(--nc-weight-bold);
+  line-height: 1;
+}
+
+.doc-alert {
+  padding: var(--nc-space-3) var(--nc-space-4);
+  border: 1px solid color-mix(in oklch, var(--nc-accent) 28%, var(--nc-border));
+  border-radius: var(--nc-radius-md);
+  background: color-mix(in oklch, var(--nc-accent) 10%, var(--nc-surface));
+}
+
+.doc-animate-in {
+  animation: doc-fade-up var(--nc-duration-slow) var(--nc-ease-emphasized) both;
+}
+
+@keyframes doc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-animate-in {
+    animation: none;
+  }
+
+  .doc-motion-item,
+  .doc-hover-card {
+    transition: none;
+  }
+
+  .doc-motion-item:hover,
+  .doc-hover-card:hover {
+    transform: none;
+  }
 }

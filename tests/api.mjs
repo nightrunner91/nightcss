@@ -11,8 +11,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const css = readFileSync(path.join(root, 'dist', 'nightcss.css'), 'utf8');
 const snapshotPath = path.join(root, 'tests', 'api-snapshot.json');
 
-const classPattern = /(?<![\w-])\.([a-z][a-z0-9-]*)/g;
-const tokenPattern = /(--[a-z0-9-]+)\s*:/g;
+const classPattern = /(?<![\w-])\.([a-z][a-z0-9_-]*)/g;
+const tokenPattern = /(--[a-z0-9_-]+)\s*:/g;
 
 const classes = [...new Set([...css.matchAll(classPattern)].map((m) => m[1]))].sort();
 const customProperties = [...new Set([...css.matchAll(tokenPattern)].map((m) => m[1]))]

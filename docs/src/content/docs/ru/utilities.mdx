@@ -1,162 +1,118 @@
 ---
 title: Утилиты
-description: Utility-классы, совместимые с Tailwind, семантические цвета и escape hatch токенов.
+description: Справочник классов — семейства утилит на токенах, компактные алиасы и варианты для брейкпоинтов.
 ---
 
-NightCSS поставляет utility-классы с мышечной памятью Tailwind, но без шага
-сборки и без цветовой матрицы в духе `bg-primary-light-3`. Каждая scale-утилита
-читает короткое custom property с фолбэком на токен, поэтому произвольные
-значения работают инлайн.
+Утилиты NightCSS — маленькие классы с одной задачей. Каждый задаёт одно
+свойство, берёт значение из токена `--nc-*` и живёт в слое
+`nightcss.utilities`. Слой идёт последним в порядке каскада, поэтому утилиты
+побеждают сброс и базовые стили, а ваш собственный CSS вне слоёв побеждает и их.
 
 <div class="flex items-center justify-between gap-4 rounded-lg border" style="padding: var(--nc-space-4); margin-block: var(--nc-space-4)">
   <span class="text-lg font-semibold">Собрано из утилит</span>
   <span class="text-sm text-muted">flex &middot; gap-4 &middot; rounded-lg</span>
 </div>
 
-## Display
+## Как устроена утилита
 
-`block`, `inline-block`, `inline`, `hidden`, `contents`, `flow-root`.
+```css
+/* Значение живёт в слое токенов. */
+--nc-space-4: 1rem;
 
-## Flexbox
-
-Направление, перенос, рост и выравнивание — плюс полная шкала `gap-*`.
-
-```html
-<div class="flex items-center justify-between gap-4">
-  <span>Слева</span>
-  <span>Справа</span>
-</div>
+/* Класс — тонкая ссылка с knob для одного элемента. */
+.p-4 { padding: var(--p, var(--nc-space-4)); }
 ```
 
-| Классы |
-|---|
-| `flex`, `inline-flex` |
-| `flex-row`, `flex-row-reverse`, `flex-col`, `flex-col-reverse` |
-| `flex-wrap`, `flex-wrap-reverse`, `flex-nowrap` |
-| `flex-1`, `flex-auto`, `flex-none` |
-| `items-start`, `items-center`, `items-end`, `items-baseline`, `items-stretch` |
-| `justify-start`, `justify-center`, `justify-end`, `justify-between`, `justify-around`, `justify-evenly` |
-| `gap-0` … `gap-24` |
+Отсюда три уровня контроля:
 
-## Отступы
-
-Padding и margin на шкале 4px, плюс вертикальный ритм через `space-y-*`.
+1. **Тема** — переопределите `--nc-space-4` один раз на `:root` или в теме.
+2. **Один элемент** — задайте `--p` инлайном или в CSS компонента.
+3. **Класс** — выберите другую ступень, например `p-6`.
 
 ```html
-<div class="p-4">
-  <div class="space-y-3">
-    <p>Один</p>
-    <p>Два</p>
-    <p>Три</p>
-  </div>
-</div>
+<div class="p-4">Значение из токена</div>
+<div class="p-4" style="--p: 37px">Разовое значение</div>
 ```
 
-| Классы |
-|---|
-| `p-*`, `px-*`, `py-*` (0 … 24) |
-| `m-*`, `mx-*`, `my-*` (0 … 24) |
-| `space-y-0` … `space-y-24` |
+## Knob'ы
 
-### Произвольные значения
+У большинства семейств есть короткое свойство. Оно переопределяет всё семейство
+на элементе, где задано.
+
+| Семейство | Knob |
+|---|---|
+| Padding, margin, смещения | `--p`, `--m`, `--inset` |
+| Gap | `--gap` |
+| Ширина, высота, min/max | `--w`, `--h`, `--min-w`, `--max-w`, `--min-h`, `--max-h` |
+| Типографика | `--text-size`, `--font-size`, `--font-weight`, `--line-height`, `--spacing` |
+| Цвет | `--bg`, `--clr`, `--fill` |
+| Поверхности | `--radius`, `--shadow`, `--gradient` |
+| Прозрачность | `--opacity` |
+| Движение | `--speed`, `--timing` |
+| Слои и поворот | `--z`, `--rotate` |
+
+## Варианты для брейкпоинтов
+
+Сгенерированные семейства принимают брейкпоинт между префиксом и значением:
+
+| Суффикс | Min width |
+|---|---|
+| `sm` | `640px` |
+| `md` | `768px` |
+| `lg` | `1024px` |
+| `xl` | `1280px` |
+| `2xl` | `1536px` |
 
 ```html
-<div class="p-4" style="--p: 37px">…</div>
-<div class="space-y-4" style="--space-y: 0.75rem">…</div>
+<div class="d-none d-md-block opacity-8 opacity-lg-10 p-2 p-lg-6">…</div>
 ```
 
-## Размеры
+Правила брейкпоинтов идут в stylesheet позже базовых, в том же слое, поэтому
+побеждают без `!important`. Класс с брейкпоинтом всегда использует значение
+шкалы; короткий knob действует на базовый класс. Семейства без строки
+`Responsive` — базовые: для адаптива напишите media query.
 
-Ширина и высота на шкале отступов, плюс варианты `auto`, `full`, `screen`,
-`min`, `max` и `fit`.
+## Карта семейств
 
-```html
-<div class="w-full max-w-prose h-24">…</div>
-```
+У каждого семейства своя страница: полный список классов, токены и живые примеры.
 
-| Классы |
-|---|
-| `w-0` … `w-24`, `w-auto`, `w-full`, `w-screen`, `w-min`, `w-max`, `w-fit` |
-| `h-0` … `h-24`, `h-auto`, `h-full`, `h-screen`, `h-min`, `h-max`, `h-fit` |
-| `min-w-0`, `min-w-full`, `min-w-min`, `min-w-max`, `min-w-fit` |
-| `max-w-none`, `max-w-full`, `max-w-min`, `max-w-max`, `max-w-fit`, `max-w-prose` |
-| `min-h-0`, `min-h-full`, `min-h-screen` |
+| Семейство | Страница | Также пишется как | Брейкпоинты |
+|---|---|---|---|
+| Display, flex, выравнивание | [Display и Flex](../utilities/display-and-flex/) | `flex`, `items-*`, `justify-*` | Да |
+| Сетка и row/col | [Сетка](../utilities/grid/) | `grid`, `grid-cols-*`, `col-span-*` | Только row/col |
+| Отступы и смещения | [Отступы](../utilities/spacing/) | `p-*`, `m-*` | Сокращения |
+| Ширина и высота | [Размеры](../utilities/sizing/) | `w-full`, `h-screen` | Да |
+| Позиция и z-index | [Позиция и Z-index](../utilities/position/) | `relative`, `inset-0` | Да |
+| Шкала и текст | [Типографика](../utilities/typography/) | `text-lg`, `leading-*`, `tracking-*` | Текстовые семейства |
+| Цвет и градиенты | [Цвет и градиенты](../utilities/color-gradients/) | `bg-surface`, `text-muted` | Нет |
+| Границы, радиус, тени | [Границы, радиус и тени](../utilities/surfaces/) | `border`, `rounded-*`, `shadow-*` | Радиус |
+| Прозрачность и поворот | [Прозрачность и поворот](../utilities/effects/) | — | Только opacity |
+| Переходы и кривые | [Движение](../utilities/motion/) | — | Нет |
 
-## Типографика
+## Стили именования
 
-```html
-<p class="text-lg font-semibold leading-tight tracking-tight text-balance">
-  Сбалансированная строка заголовка.
-</p>
-```
+У многих семейств два написания одной задачи. Компактное короче в разметке;
+длинное повторяет CSS-свойство и обычно имеет варианты для брейкпоинтов. Оба
+стабильны и смешиваются в одном проекте.
 
-| Классы |
-|---|
-| `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, `text-3xl`, `text-4xl` |
-| `font-sans`, `font-mono`, `font-normal`, `font-medium`, `font-semibold`, `font-bold` |
-| `leading-none`, `leading-tight`, `leading-snug`, `leading-normal`, `leading-relaxed`, `leading-loose` |
-| `tracking-tighter`, `tracking-tight`, `tracking-normal`, `tracking-wide`, `tracking-wider`, `tracking-widest` |
-| `text-left`, `text-center`, `text-right`, `text-start`, `text-end` |
-| `truncate`, `text-balance`, `text-pretty` |
+| Компактное | Длинное |
+|---|---|
+| `flex` | `d-flex` |
+| `flex-col` | `flex-column` |
+| `items-center` | `align-items-center` |
+| `justify-between` | `justify-content-between` |
+| `leading-tight` | `line-height-25` |
+| `font-semibold` | `font-weight-600` |
 
-## Цвет
+Шкалы двух написаний не всегда совпадают. `rounded-lg` — это `1rem`, а
+`radius-large` — `20px`; `shadow-md` и `shadow-level-3` — разные уровни высоты.
+Обе лестницы описаны на своих страницах, выбирайте ту, что соответствует
+дизайну.
 
-Только семантические токены — никакой матрицы `blue-500`.
+## Соглашения
 
-| Классы |
-|---|
-| `bg-surface`, `bg-surface-raised`, `bg-accent`, `bg-transparent` |
-| `text-default`, `text-muted`, `text-accent`, `text-accent-contrast` |
-| `ring-accent` |
-
-## Границы и радиус
-
-```html
-<div class="border rounded-lg">…</div>
-<div class="border-2 border-accent rounded-full">…</div>
-```
-
-| Классы |
-|---|
-| `border`, `border-2`, `border-4`, `border-0` |
-| `border-default`, `border-accent`, `border-transparent` |
-| `rounded-none`, `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-full` |
-
-## Тени
-
-| Классы |
-|---|
-| `shadow-none`, `shadow-xs`, `shadow-sm`, `shadow-md`, `shadow-lg` |
-
-## Позиционирование
-
-| Классы |
-|---|
-| `static`, `relative`, `absolute`, `fixed`, `sticky` |
-| `inset-0`, `inset-x-0`, `inset-y-0` |
-
-## Переполнение
-
-| Классы |
-|---|
-| `overflow-auto`, `overflow-hidden`, `overflow-visible`, `overflow-scroll`, `overflow-clip` |
-| `overflow-x-auto`, `overflow-x-hidden`, `overflow-y-auto`, `overflow-y-hidden` |
-
-## Взаимодействие
-
-| Классы |
-|---|
-| `cursor-pointer`, `cursor-default`, `cursor-not-allowed`, `cursor-text`, `cursor-wait` |
-| `pointer-events-none`, `pointer-events-auto` |
-| `select-none`, `select-text`, `select-all` |
-
-## Доступность
-
-| Классы |
-|---|
-| `sr-only` — визуально скрыт, доступен скринридерам |
-| `not-sr-only` — отменяет `sr-only` |
-
-```html
-<h2 class="sr-only">Заголовок только для скринридеров</h2>
-```
+- Шаг отступов — `0`…`24` на шкале 4px.
+- Размеры используют логические свойства: `inline-size` и `block-size`, а не
+  `width` и `height`. В горизонтальном письме это одно и то же.
+- Голый `border` — это `1px solid var(--nc-border)`.
+- Нигде нет `!important`. Специфичность задаёт порядок слоёв.
