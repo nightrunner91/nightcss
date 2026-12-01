@@ -11,30 +11,38 @@ interface Props {
 const { locale } = Astro.props;
 const c = landing[locale];
 const base = import.meta.env.BASE_URL;
-const homeHref = locale === 'ru' ? `${base}ru/` : base;
+const homeHref = locale === "ru" ? `${base}ru/` : base;
 const canonical =
-  locale === 'ru'
-    ? 'https://nightrunner91.github.io/nightcss/ru/'
-    : 'https://nightrunner91.github.io/nightcss/';
+  locale === "ru"
+    ? "https://nightrunner91.github.io/nightcss/ru/"
+    : "https://nightrunner91.github.io/nightcss/";
 
 const escapeHtml = (value: string) =>
-  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
 
 const inline = (value: string) =>
-  escapeHtml(value).replace(/`([^`]+)`/g, '<code>$1</code>');
+  escapeHtml(value).replace(/`([^`]+)`/g, "<code>$1</code>");
 
 const breakable = (value: string) =>
-  escapeHtml(value).replaceAll('/', '/<wbr>');
+  escapeHtml(value).replaceAll("/", "/<wbr>");
 
-const tokenCode = (hue: number, radius: number, density: number, contrast: number) => {
+const tokenCode = (
+  hue: number,
+  radius: number,
+  density: number,
+  contrast: number,
+) => {
   const text = Math.round(16 + contrast * 0.12);
-  const muted = Math.round(42 + contrast * 0.1);
+  const muted = Math.round(36 + contrast * 0.1);
   return `:root {
   --nc-accent: light-dark(oklch(48% 0.16 ${hue}), oklch(75% 0.12 ${hue}));
   --nc-radius-md: ${radius}px;
   --nc-space-4: ${density}px;
   --nc-text: light-dark(oklch(${text}% 0 0), oklch(${72 + contrast * 0.08}% 0 0));
-  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${46 + contrast * 0.12}% 0 0));
+  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${54 + contrast * 0.12}% 0 0));
 }`;
 };
 
@@ -52,44 +60,87 @@ const momentSrc = `${base}assets/moments/moments.js`;
 >
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>{c.meta.title}</title>
     <meta name="description" content={c.meta.description} />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
-    <meta name="theme-color" content="#dfdedb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0d14" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0a0d14"
+      media="(prefers-color-scheme: dark)"
+    />
     <meta property="og:title" content={c.meta.ogTitle} />
     <meta property="og:description" content={c.meta.ogDescription} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={locale === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta property="og:locale" content={locale === "ru" ? "ru_RU" : "en_US"} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href="https://nightrunner91.github.io/nightcss/" />
-    <link rel="alternate" hreflang="ru" href="https://nightrunner91.github.io/nightcss/ru/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://nightrunner91.github.io/nightcss/"
+    />
+    <link
+      rel="alternate"
+      hreflang="ru"
+      href="https://nightrunner91.github.io/nightcss/ru/"
+    />
     <link rel="icon" type="image/svg+xml" href={`${base}logo.svg`} />
-    <link rel="preload" href={`${base}fonts/prata-latin.woff2`} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={`${base}fonts/prata-cyrillic.woff2`} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={`${base}fonts/golos-latin.woff2`} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={`${base}fonts/jetbrains-latin.woff2`} as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href={`${base}fonts/prata-latin.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={`${base}fonts/prata-cyrillic.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={`${base}fonts/golos-latin.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={`${base}fonts/jetbrains-latin.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="modulepreload" href={momentSrc} />
     <link rel="modulepreload" href={`${base}assets/moments/lib.js`} />
     <link rel="modulepreload" href={`${base}assets/moments/pinned-chapters/moment.js`} />
     <script is:inline>
       (() => {
         try {
-          const stored = localStorage.getItem('starlight-theme');
+          const stored = localStorage.getItem("starlight-theme");
           const theme =
-            stored === 'light' || stored === 'dark'
+            stored === "light" || stored === "dark"
               ? stored
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
           document.documentElement.dataset.theme = theme;
         } catch {
           /* the light edition is the fallback */
         }
       })();
-      document.documentElement.classList.add('m-enter');
+      document.documentElement.classList.add("m-enter");
       document.documentElement.classList.add('mo-js');
       setTimeout(() => document.documentElement.classList.add('m-enter-done'), 1400);
       setTimeout(() => document.documentElement.classList.add('mo-safe'), 2500);
@@ -266,54 +317,67 @@ const momentSrc = `${base}assets/moments/moments.js`;
         </div>
       </section>
 
-      <section class="section section--install" id="install" aria-labelledby="install-title">
+      <section
+        class="section section--install"
+        id="install"
+        aria-labelledby="install-title"
+      >
         <div class="wrap">
           <div class="split-4-8">
             <div class="col-left">
               <header class="sec-head">
-                <p class="folio">{c.install.folio}</p>
                 <h2 id="install-title">{c.install.title}</h2>
-                <p class="lead" set:html={inline(c.install.lede)}></p>
+                <p class="lead" set:html={inline(c.install.lede)} />
               </header>
 
               <dl class="methods">
-                {c.install.methods.map((method, index) => (
-                  <div class="method">
-                    <dt>{method.name}</dt>
-                    <dd><code set:html={breakable(method.code)}></code></dd>
-                    <dd>
-                      <button
-                        class="copy"
-                        type="button"
-                        data-copy={method.code}
-                        data-copied-label={c.hero.copied}
-                        data-failed-label={c.hero.copyFailed}
-                      >{c.hero.copy}</button>
-                    </dd>
-                  </div>
-                ))}
+                {
+                  c.install.methods.map((method, index) => (
+                    <div class="method">
+                      <dt>{method.name}</dt>
+                      <dd>
+                        <code set:html={breakable(method.code)} />
+                      </dd>
+                      <dd>
+                        <button
+                          class="copy"
+                          type="button"
+                          data-copy={method.code}
+                          data-copied-label={c.hero.copied}
+                          data-failed-label={c.hero.copyFailed}
+                        >
+                          {c.hero.copy}
+                        </button>
+                      </dd>
+                    </div>
+                  ))
+                }
               </dl>
               <p class="fine">{c.install.note}</p>
             </div>
 
             <div class="col-right">
               <div class="bench" data-ui>
-                <div class="bench-head">
-                  <span class="mono">A/B</span>
-                  <p>{c.install.compare.title}</p>
-                </div>
                 <div class="bench-panes">
-                  <section class="pane pane--raw" aria-label={c.install.compare.rawLabel}>
+                  <section
+                    class="pane pane--raw"
+                    aria-label={c.install.compare.rawLabel}
+                  >
                     <div class="pane-head">
                       <span class="mono">{c.install.compare.rawLabel}</span>
                       <span class="pane-note">{c.install.compare.rawNote}</span>
                     </div>
                     <div class="pane-host" data-specimen="raw"></div>
                   </section>
-                  <section class="pane pane--styled" aria-label={c.install.compare.styledLabel}>
+                  <section
+                    class="pane pane--styled"
+                    aria-label={c.install.compare.styledLabel}
+                  >
                     <div class="pane-head">
                       <span class="mono">{c.install.compare.styledLabel}</span>
-                      <span class="pane-note">{c.install.compare.styledNote}</span>
+                      <span class="pane-note"
+                        >{c.install.compare.styledNote}</span
+                      >
                     </div>
                     <div class="pane-host" data-specimen="styled"></div>
                   </section>
@@ -465,48 +529,62 @@ const momentSrc = `${base}assets/moments/moments.js`;
         </div>
       </section>
 
-      <section class="section section--tokens" id="tokens" aria-labelledby="tokens-title">
+      <section
+        class="section section--tokens"
+        id="tokens"
+        aria-labelledby="tokens-title"
+      >
         <div class="wrap">
           <div class="split-5-7">
             <div class="col-left">
               <header class="sec-head">
-                <p class="folio">{c.tokens.folio}</p>
                 <h2 id="tokens-title">{c.tokens.title}</h2>
-                <p class="lead" set:html={inline(c.tokens.lede)}></p>
+                <p class="lead" set:html={inline(c.tokens.lede)} />
               </header>
 
               <div class="lab">
-                {c.tokens.controls.map((control) => (
-                  <div class="field">
-                    <div class="field-head">
-                      <label for={`nc-${control.id}`}>{control.label}</label>
-                      <output for={`nc-${control.id}`} id={`${control.id}-out`}>{control.value}{control.unit}</output>
+                {
+                  c.tokens.controls.map((control) => (
+                    <div class="field">
+                      <div class="field-head">
+                        <label for={`nc-${control.id}`}>{control.label}</label>
+                        <output
+                          for={`nc-${control.id}`}
+                          id={`${control.id}-out`}
+                        >
+                          {control.value}
+                          {control.unit}
+                        </output>
+                      </div>
+                      <input
+                        type="range"
+                        id={`nc-${control.id}`}
+                        min={control.min}
+                        max={control.max}
+                        value={control.value}
+                        data-unit={control.unit}
+                        data-output={`${control.id}-out`}
+                      />
                     </div>
-                    <input
-                      type="range"
-                      id={`nc-${control.id}`}
-                      min={control.min}
-                      max={control.max}
-                      value={control.value}
-                      data-unit={control.unit}
-                      data-output={`${control.id}-out`}
-                    />
-                  </div>
-                ))}
+                  ))
+                }
               </div>
 
               <div class="token-code">
                 <div class="token-code-head">
                   <span class="mono">{c.tokens.codeLabel}</span>
                   <div class="token-code-actions">
-                    <button class="text-button" type="button" data-token-reset>{c.tokens.reset}</button>
+                    <button class="text-button" type="button" data-token-reset
+                      >{c.tokens.reset}</button
+                    >
                     <button
                       class="copy"
                       type="button"
                       data-copy={initialCode}
                       data-copied-label={c.tokens.copied}
                       data-failed-label={c.tokens.copyFailed}
-                    >{c.tokens.copy}</button>
+                      >{c.tokens.copy}</button
+                    >
                   </div>
                 </div>
                 <pre><code data-token-css>{initialCode}</code></pre>
@@ -516,10 +594,6 @@ const momentSrc = `${base}assets/moments/moments.js`;
 
             <div class="col-right">
               <div class="token-board" id="demo" data-token-board data-ui>
-                <div class="board-top">
-                  <span class="mono">{c.tokens.board.label}</span>
-                  <span class="board-scale" aria-hidden="true">16 / 24 / 32 / 48</span>
-                </div>
                 <div class="board-main">
                   <span class="board-aa" aria-hidden="true">Aa</span>
                   <div class="board-card">
@@ -532,28 +606,24 @@ const momentSrc = `${base}assets/moments/moments.js`;
                     <p>{c.tokens.board.body}</p>
                     <label class="board-field">
                       <span>{c.tokens.board.email}</span>
-                      <input type="email" placeholder={c.tokens.board.placeholder} />
+                      <input
+                        type="email"
+                        placeholder={c.tokens.board.placeholder}
+                      />
                     </label>
                     <div class="board-row">
-                      <button class="btn btn-primary" type="button" data-demo-save data-saved={c.tokens.board.saved}>
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                        data-demo-save
+                        data-saved={c.tokens.board.saved}
+                      >
                         {c.tokens.board.button}
                       </button>
                       <span class="chip">{c.tokens.board.chips[2]}</span>
                     </div>
                   </div>
                 </div>
-                <dl class="board-stats">
-                  {c.tokens.board.stats.map((stat) => (
-                    <div>
-                      <dt>{stat.label}</dt>
-                      <dd>{stat.value}</dd>
-                    </div>
-                  ))}
-                  <div>
-                    <dt>{locale === 'ru' ? 'лицензия' : 'licence'}</dt>
-                    <dd>MIT</dd>
-                  </div>
-                </dl>
               </div>
             </div>
           </div>
@@ -636,10 +706,14 @@ const momentSrc = `${base}assets/moments/moments.js`;
         </div>
       </section>
 
-      <section class="section section--native" id="native" aria-labelledby="native-title">
+
+      <section
+        class="section section--native"
+        id="native"
+        aria-labelledby="native-title"
+      >
         <div class="wrap">
           <header class="sec-head">
-            <p class="folio">{c.native.folio}</p>
             <h2 id="native-title">{c.native.title}</h2>
             <p class="lead">{c.native.lede}</p>
           </header>
@@ -652,7 +726,11 @@ const momentSrc = `${base}assets/moments/moments.js`;
               </header>
               <p>{c.native.cards[0].body}</p>
               <div class="native-demo">
-                <button class="btn btn-secondary" type="button" data-dialog-open>
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-dialog-open
+                >
                   {c.native.cards[0].action}
                 </button>
               </div>
@@ -683,7 +761,9 @@ const momentSrc = `${base}assets/moments/moments.js`;
                   <input type="checkbox" data-has-toggle />
                   <span>{c.native.cards[2].checkbox}</span>
                 </label>
-                <span class="has-state" data-has-state>{c.native.cards[2].off}</span>
+                <span class="has-state" data-has-state
+                  >{c.native.cards[2].off}</span
+                >
               </div>
             </article>
 
@@ -694,7 +774,12 @@ const momentSrc = `${base}assets/moments/moments.js`;
               </header>
               <p>{c.native.cards[3].body}</p>
               <div class="native-demo">
-                <button class="btn btn-secondary popover-button" type="button" popovertarget="native-popover" data-popover-button>
+                <button
+                  class="btn btn-secondary popover-button"
+                  type="button"
+                  popovertarget="native-popover"
+                  data-popover-button
+                >
                   {c.native.cards[3].action}
                 </button>
               </div>
@@ -710,68 +795,69 @@ const momentSrc = `${base}assets/moments/moments.js`;
           </div>
         </div>
       </section>
-
     </main>
 
     <footer class="closing" id="close" aria-labelledby="close-title">
       <div class="wrap">
         <div class="closing-main">
-        <div class="closing-cta">
-          <div class="closing-copy">
-            <h2 id="close-title">{c.close.title}</h2>
-            <p class="lead" set:html={inline(c.close.lede)}></p>
-            <div class="actions">
-              <a class="btn btn-primary btn--arrow" href={c.close.primary.href} aria-label={c.close.primary.label}>
-                {c.close.primary.label}
-              </a>
-              <a class="btn btn-ghost" href={c.close.secondary.href}>{c.close.secondary.label}</a>
-            </div>
-          </div>
-          <div class="closing-install">
-            <div class="install-head">
-              <span class="mono">{c.close.installLabel}</span>
-              <span class="mono">CSS</span>
-            </div>
-            <div class="install-row">
-              <pre><code>{c.close.code}</code></pre>
-              <button
-                class="copy"
-                type="button"
-                data-copy={c.close.code}
-                data-copied-label={c.close.copied}
-                data-failed-label={c.close.copyFailed}
-              >{c.close.copy}</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="closing-word" aria-hidden="true">{c.close.word}</div>
-
-        <div class="closing-links">
-          <div class="footer-brand">
-            <a class="brand" href={homeHref} aria-label="NightCSS">
-              <svg class="brand-mark" viewBox="0 0 160 160" aria-hidden="true">
-                <circle cx="102" cy="72" r="52" fill="currentColor"></circle>
-                <circle cx="82" cy="58" r="52" fill="var(--bg)"></circle>
-                <circle cx="80" cy="80" r="60" fill="none" stroke="currentColor" stroke-width="2" opacity=".28"></circle>
-              </svg>
-              <span>NightCSS</span>
-            </a>
-            <p class="footer-line">{c.footer.credit}</p>
-          </div>
-          <nav class="footer-cols" aria-label={locale === 'ru' ? 'Подвал' : 'Footer'}>
-            {c.footer.columns.map((column) => (
-              <div class="footer-col">
-                <h3>{column.title}</h3>
-                <ul>
-                  {column.links.map((link) => (
-                    <li><a href={link.href}>{link.label}</a></li>
-                  ))}
-                </ul>
+          <div class="closing-cta">
+            <div class="closing-copy">
+              <h2 id="close-title">{c.close.title}</h2>
+              <p class="lead" set:html={inline(c.close.lede)} />
+              <div class="actions">
+                <a
+                  class="btn btn-primary btn--arrow"
+                  href={c.close.primary.href}
+                  aria-label={c.close.primary.label}
+                >
+                  {c.close.primary.label}
+                </a>
+                <a class="btn btn-ghost" href={c.close.secondary.href}
+                  >{c.close.secondary.label}</a
+                >
               </div>
-            ))}
-          </nav>
-        </div>
+            </div>
+            <div class="closing-install">
+              <div class="install-head">
+                <span class="mono">{c.close.installLabel}</span>
+                <span class="mono">CSS</span>
+              </div>
+              <div class="install-row">
+                <pre><code>{c.close.code}</code></pre>
+                <button
+                  class="copy"
+                  type="button"
+                  data-copy={c.close.code}
+                  data-copied-label={c.close.copied}
+                  data-failed-label={c.close.copyFailed}>{c.close.copy}</button
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="closing-word" aria-hidden="true">{c.close.word}</div>
+
+          <div class="closing-links">
+            <nav
+              class="footer-cols"
+              aria-label={locale === "ru" ? "Подвал" : "Footer"}
+            >
+              {
+                c.footer.columns.map((column) => (
+                  <div class="footer-col">
+                    <h3>{column.title}</h3>
+                    <ul>
+                      {column.links.map((link) => (
+                        <li>
+                          <a href={link.href}>{link.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </nav>
+          </div>
 
           <div class="menu-wrap" id="menu" data-menu hidden>
             <div class="menu-panel">
@@ -812,30 +898,54 @@ const momentSrc = `${base}assets/moments/moments.js`;
             </div>
           </div>
 
-      <dialog class="native-dialog" id="native-dialog" aria-labelledby="native-dialog-title">
-        <form method="dialog">
-          <h2 id="native-dialog-title">{c.native.cards[0].dialogTitle}</h2>
-          <p>{c.native.cards[0].dialogBody}</p>
-          <div class="dialog-actions">
-            <button class="btn btn-ghost" value="keep">{c.native.cards[0].keep}</button>
-            <button class="btn btn-primary" value="remove">{c.native.cards[0].remove}</button>
+          <dialog
+            class="native-dialog"
+            id="native-dialog"
+            aria-labelledby="native-dialog-title"
+          >
+            <form method="dialog">
+              <h2 id="native-dialog-title">{c.native.cards[0].dialogTitle}</h2>
+              <p>{c.native.cards[0].dialogBody}</p>
+              <div class="dialog-actions">
+                <button class="btn btn-ghost" value="keep"
+                  >{c.native.cards[0].keep}</button
+                >
+                <button class="btn btn-primary" value="remove"
+                  >{c.native.cards[0].remove}</button
+                >
+              </div>
+            </form>
+          </dialog>
+
+          <div class="popover-menu" id="native-popover" popover>
+            <span class="mono">{c.native.cards[3].title}</span>
+            <ul>
+              {
+                c.native.cards[3].items.map((item, index) => (
+                  <li>
+                    <a
+                      href={
+                        index === 0
+                          ? "#install"
+                          : index === 1
+                            ? "#tokens"
+                            : "#native"
+                      }
+                      data-popover-close
+                    >
+                      {item}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
           </div>
-        </form>
-      </dialog>
-
-      <div class="popover-menu" id="native-popover" popover>
-        <span class="mono">{c.native.cards[3].title}</span>
-        <ul>
-          {c.native.cards[3].items.map((item, index) => (
-            <li><a href={index === 0 ? '#install' : index === 1 ? '#tokens' : '#native'} data-popover-close>{item}</a></li>
-          ))}
-        </ul>
-      </div>
-
         </div>
         <div class="closing-legal">
           <span>{c.footer.legal}</span>
-          <a href="https://github.com/nightrunner91/nightcss">{c.footer.source}</a>
+          <a href="https://github.com/nightrunner91/nightcss"
+            >{c.footer.source}</a
+          >
           <span class="sr-only" role="status" data-copy-status></span>
         </div>
       </div>
@@ -845,34 +955,48 @@ const momentSrc = `${base}assets/moments/moments.js`;
       <article class="demo-card">
         <h3>{c.install.compare.specimen.title}</h3>
         <p>{c.install.compare.specimen.body}</p>
-        <p><a class="demo-link" href="#install">{c.install.compare.specimen.link}</a></p>
+        <p>
+          <a class="demo-link" href="#install"
+            >{c.install.compare.specimen.link}</a>
+        </p>
         <form class="demo-form" autocomplete="off">
           <label>
             <span>{c.install.compare.specimen.email}</span>
-            <input type="email" placeholder={c.install.compare.specimen.placeholder} />
+            <input
+              type="email"
+              placeholder={c.install.compare.specimen.placeholder}
+            />
           </label>
           <label>
             <span>{c.install.compare.specimen.select}</span>
             <select>
-              {c.install.compare.specimen.options.map((option) => <option>{option}</option>)}
+              {
+                c.install.compare.specimen.options.map((option) => (
+                  <option>{option}</option>
+                ))
+              }
             </select>
           </label>
-          <button class="demo-btn" type="button">{c.install.compare.specimen.button}</button>
+          <button class="demo-btn" type="button"
+            >{c.install.compare.specimen.button}</button
+          >
         </form>
       </article>
     </template>
 
-    <template id="nc-bundle"><style is:inline set:html={bundleCss}></style></template>
+    <template id="nc-bundle"
+      ><style is:inline set:html={bundleCss}></style></template
+    >
 
     <script>
       const root = document.documentElement;
-      const themeToggle = document.querySelector('[data-theme-toggle]');
-      const copyStatus = document.querySelector('[data-copy-status]');
+      const themeToggle = document.querySelector("[data-theme-toggle]");
+      const copyStatus = document.querySelector("[data-copy-status]");
 
       const storedTheme = () => {
         try {
-          const value = localStorage.getItem('starlight-theme');
-          return value === 'light' || value === 'dark' ? value : null;
+          const value = localStorage.getItem("starlight-theme");
+          return value === "light" || value === "dark" ? value : null;
         } catch {
           return null;
         }
@@ -881,18 +1005,21 @@ const momentSrc = `${base}assets/moments/moments.js`;
       const paintTheme = (theme) => {
         root.dataset.theme = theme;
         if (!(themeToggle instanceof HTMLButtonElement)) return;
-        const label = theme === 'dark' ? themeToggle.dataset.labelLight : themeToggle.dataset.labelDark;
+        const label =
+          theme === "dark"
+            ? themeToggle.dataset.labelLight
+            : themeToggle.dataset.labelDark;
         if (label) {
-          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute("aria-label", label);
           themeToggle.title = label;
         }
       };
 
-      paintTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+      paintTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
       const saveTheme = (theme) => {
         try {
-          localStorage.setItem('starlight-theme', theme);
+          localStorage.setItem("starlight-theme", theme);
         } catch {
           /* the toggle still works for this page */
         }
@@ -923,22 +1050,26 @@ const momentSrc = `${base}assets/moments/moments.js`;
         });
       }
 
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-        if (!storedTheme()) paintTheme(event.matches ? 'dark' : 'light');
-      });
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", (event) => {
+          if (!storedTheme()) paintTheme(event.matches ? "dark" : "light");
+        });
 
-      document.querySelectorAll('[data-copy]').forEach((button) => {
+      document.querySelectorAll("[data-copy]").forEach((button) => {
         if (!(button instanceof HTMLButtonElement)) return;
-        const original = button.textContent ?? '';
-        button.addEventListener('click', async () => {
-          const text = button.dataset.copy ?? '';
+        const original = button.textContent ?? "";
+        button.addEventListener("click", async () => {
+          const text = button.dataset.copy ?? "";
           try {
             await navigator.clipboard.writeText(text);
             button.textContent = button.dataset.copiedLabel ?? original;
-            if (copyStatus) copyStatus.textContent = button.dataset.copiedLabel ?? '';
+            if (copyStatus)
+              copyStatus.textContent = button.dataset.copiedLabel ?? "";
           } catch {
             button.textContent = button.dataset.failedLabel ?? original;
-            if (copyStatus) copyStatus.textContent = button.dataset.failedLabel ?? '';
+            if (copyStatus)
+              copyStatus.textContent = button.dataset.failedLabel ?? "";
           }
           window.setTimeout(() => {
             button.textContent = original;
@@ -946,74 +1077,101 @@ const momentSrc = `${base}assets/moments/moments.js`;
         });
       });
 
-      const board = document.querySelector('[data-token-board]');
-      const tokenCode = document.querySelector('[data-token-css]');
-      const tokenCopy = document.querySelector('.token-code [data-copy]');
-      const tokenFields = [...document.querySelectorAll('.field input[type="range"]')];
+      const board = document.querySelector("[data-token-board]");
+      const tokenCode = document.querySelector("[data-token-css]");
+      const tokenCopy = document.querySelector(".token-code [data-copy]");
+      const tokenFields = [
+        ...document.querySelectorAll('.field input[type="range"]'),
+      ];
 
       const tokens = { accent: 225, radius: 4, density: 16, contrast: 55 };
 
       const tokenOutput = () => {
         const text = Math.round(16 + tokens.contrast * 0.12);
-        const muted = Math.round(42 + tokens.contrast * 0.1);
+        const muted = Math.round(36 + tokens.contrast * 0.1);
         return `:root {
   --nc-accent: light-dark(oklch(48% 0.16 ${tokens.accent}), oklch(75% 0.12 ${tokens.accent}));
   --nc-radius-md: ${tokens.radius}px;
   --nc-space-4: ${tokens.density}px;
   --nc-text: light-dark(oklch(${text}% 0 0), oklch(${72 + tokens.contrast * 0.08}% 0 0));
-  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${46 + tokens.contrast * 0.12}% 0 0));
+  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${54 + tokens.contrast * 0.12}% 0 0));
 }`;
       };
 
       const paintTokens = () => {
         if (!(board instanceof HTMLElement)) return;
         const hue = tokens.accent;
-        board.style.setProperty('--demo-accent', `light-dark(oklch(48% 0.16 ${hue}), oklch(75% 0.12 ${hue}))`);
-        board.style.setProperty('--demo-accent-ink', 'light-dark(#ffffff, #0a0d14)');
-        board.style.setProperty('--demo-radius', `${tokens.radius}px`);
-        board.style.setProperty('--demo-space', `${tokens.density}px`);
-        board.style.setProperty('--demo-text', `light-dark(oklch(${Math.round(16 + tokens.contrast * 0.12)}% 0 0), oklch(${Math.round(72 + tokens.contrast * 0.08)}% 0 0))`);
-        board.style.setProperty('--demo-muted', `light-dark(oklch(${Math.round(42 + tokens.contrast * 0.1)}% 0 0), oklch(${Math.round(46 + tokens.contrast * 0.12)}% 0 0))`);
-        board.style.setProperty('--demo-line', `light-dark(oklch(${Math.round(86 - tokens.contrast * 0.08)}% 0 0), oklch(${Math.round(22 + tokens.contrast * 0.16)}% 0 0))`);
+        board.style.setProperty(
+          "--demo-accent",
+          `light-dark(oklch(48% 0.16 ${hue}), oklch(75% 0.12 ${hue}))`,
+        );
+        board.style.setProperty(
+          "--demo-accent-ink",
+          "light-dark(#ffffff, #0a0d14)",
+        );
+        board.style.setProperty("--demo-radius", `${tokens.radius}px`);
+        board.style.setProperty("--demo-space", `${tokens.density}px`);
+        board.style.setProperty(
+          "--demo-text",
+          `light-dark(oklch(${Math.round(16 + tokens.contrast * 0.12)}% 0 0), oklch(${Math.round(72 + tokens.contrast * 0.08)}% 0 0))`,
+        );
+        board.style.setProperty(
+          "--demo-muted",
+          `light-dark(oklch(${Math.round(36 + tokens.contrast * 0.1)}% 0 0), oklch(${Math.round(54 + tokens.contrast * 0.12)}% 0 0))`,
+        );
+        board.style.setProperty(
+          "--demo-line",
+          `light-dark(oklch(${Math.round(86 - tokens.contrast * 0.08)}% 0 0), oklch(${Math.round(22 + tokens.contrast * 0.16)}% 0 0))`,
+        );
         const code = tokenOutput();
         if (tokenCode) tokenCode.textContent = code;
-        if (tokenCopy instanceof HTMLButtonElement) tokenCopy.dataset.copy = code;
+        if (tokenCopy instanceof HTMLButtonElement)
+          tokenCopy.dataset.copy = code;
       };
 
       const bindToken = (id, key) => {
         const input = document.getElementById(`nc-${id}`);
         if (!(input instanceof HTMLInputElement)) return;
         const output = document.getElementById(`${id}-out`);
-        const unit = input.dataset.unit ?? '';
+        const unit = input.dataset.unit ?? "";
         const run = () => {
           tokens[key] = Number(input.value);
           if (output) output.textContent = `${input.value}${unit}`;
           paintTokens();
         };
-        input.addEventListener('input', run);
+        input.addEventListener("input", run);
         run();
       };
 
-      bindToken('accent', 'accent');
-      bindToken('radius', 'radius');
-      bindToken('density', 'density');
-      bindToken('contrast', 'contrast');
+      bindToken("accent", "accent");
+      bindToken("radius", "radius");
+      bindToken("density", "density");
+      bindToken("contrast", "contrast");
 
-      document.querySelector('[data-token-reset]')?.addEventListener('click', () => {
-        const defaults = { accent: 225, radius: 4, density: 16, contrast: 55 };
-        tokenFields.forEach((input) => {
-          const id = input.id.replace('nc-', '');
-          if (id in defaults) input.value = String(defaults[id]);
+      document
+        .querySelector("[data-token-reset]")
+        ?.addEventListener("click", () => {
+          const defaults = {
+            accent: 225,
+            radius: 4,
+            density: 16,
+            contrast: 55,
+          };
+          tokenFields.forEach((input) => {
+            const id = input.id.replace("nc-", "");
+            if (id in defaults) input.value = String(defaults[id]);
+          });
+          Object.assign(tokens, defaults);
+          tokenFields.forEach((input) =>
+            input.dispatchEvent(new Event("input")),
+          );
+          paintTokens();
         });
-        Object.assign(tokens, defaults);
-        tokenFields.forEach((input) => input.dispatchEvent(new Event('input')));
-        paintTokens();
-      });
 
-      const save = document.querySelector('[data-demo-save]');
+      const save = document.querySelector("[data-demo-save]");
       if (save instanceof HTMLButtonElement) {
-        const original = save.textContent ?? '';
-        save.addEventListener('click', () => {
+        const original = save.textContent ?? "";
+        save.addEventListener("click", () => {
           save.textContent = save.dataset.saved ?? original;
           save.disabled = true;
           window.setTimeout(() => {
@@ -1023,49 +1181,62 @@ const momentSrc = `${base}assets/moments/moments.js`;
         });
       }
 
-      const menu = document.querySelector('[data-menu]');
-      const menuToggle = document.querySelector('[data-menu-toggle]');
-      const menuClose = document.querySelector('[data-menu-close]');
-      if (menu instanceof HTMLElement && menuToggle instanceof HTMLButtonElement) {
+      const menu = document.querySelector("[data-menu]");
+      const menuToggle = document.querySelector("[data-menu-toggle]");
+      const menuClose = document.querySelector("[data-menu-close]");
+      if (
+        menu instanceof HTMLElement &&
+        menuToggle instanceof HTMLButtonElement
+      ) {
         const openMenu = () => {
           menu.hidden = false;
-          menuToggle.setAttribute('aria-expanded', 'true');
-          document.body.classList.add('menu-open');
+          menuToggle.setAttribute("aria-expanded", "true");
+          document.body.classList.add("menu-open");
           menuClose?.focus();
         };
         const closeMenu = () => {
           menu.hidden = true;
-          menuToggle.setAttribute('aria-expanded', 'false');
-          document.body.classList.remove('menu-open');
+          menuToggle.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("menu-open");
           menuToggle.focus();
         };
-        menuToggle.addEventListener('click', () => {
+        menuToggle.addEventListener("click", () => {
           if (menu.hidden) openMenu();
           else closeMenu();
         });
-        menuClose?.addEventListener('click', closeMenu);
-        menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && !menu.hidden) closeMenu();
+        menuClose?.addEventListener("click", closeMenu);
+        menu
+          .querySelectorAll("a")
+          .forEach((link) => link.addEventListener("click", closeMenu));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !menu.hidden) closeMenu();
         });
       }
 
-      const dialog = document.getElementById('native-dialog');
-      document.querySelector('[data-dialog-open]')?.addEventListener('click', () => {
-        if (dialog instanceof HTMLDialogElement) dialog.showModal();
-      });
+      const dialog = document.getElementById("native-dialog");
+      document
+        .querySelector("[data-dialog-open]")
+        ?.addEventListener("click", () => {
+          if (dialog instanceof HTMLDialogElement) dialog.showModal();
+        });
 
-      const hasToggle = document.querySelector('[data-has-toggle]');
-      const hasState = document.querySelector('[data-has-state]');
+      const hasToggle = document.querySelector("[data-has-toggle]");
+      const hasState = document.querySelector("[data-has-state]");
       if (hasToggle instanceof HTMLInputElement && hasState) {
-        hasToggle.addEventListener('change', () => {
-          hasState.textContent = hasToggle.checked ? (document.documentElement.lang === 'ru' ? 'Вкл' : 'On') : (document.documentElement.lang === 'ru' ? 'Выкл' : 'Off');
+        hasToggle.addEventListener("change", () => {
+          hasState.textContent = hasToggle.checked
+            ? document.documentElement.lang === "ru"
+              ? "Вкл"
+              : "On"
+            : document.documentElement.lang === "ru"
+              ? "Выкл"
+              : "Off";
         });
       }
 
-      const popover = document.getElementById('native-popover');
-      popover?.querySelectorAll('[data-popover-close]').forEach((link) => {
-        link.addEventListener('click', () => {
+      const popover = document.getElementById("native-popover");
+      popover?.querySelectorAll("[data-popover-close]").forEach((link) => {
+        link.addEventListener("click", () => {
           if (popover instanceof HTMLElement) popover.hidePopover();
         });
       });
@@ -1109,11 +1280,15 @@ const momentSrc = `${base}assets/moments/moments.js`;
       const styledHost = document.querySelector('[data-specimen="styled"]');
 
       const mountSpecimen = (host, styled) => {
-        if (!(host instanceof HTMLElement) || !(specimen instanceof HTMLTemplateElement)) return;
-        const shadow = host.attachShadow({ mode: 'open' });
+        if (
+          !(host instanceof HTMLElement) ||
+          !(specimen instanceof HTMLTemplateElement)
+        )
+          return;
+        const shadow = host.attachShadow({ mode: "open" });
         if (styled && bundle instanceof HTMLTemplateElement) {
           shadow.append(bundle.content.cloneNode(true));
-          const extra = document.createElement('style');
+          const extra = document.createElement("style");
           extra.textContent = `
             :host { display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; background: var(--nc-surface); color: var(--nc-text); font-family: var(--nc-font-sans); font-size: var(--nc-text-base); line-height: var(--nc-leading-normal); padding: 24px; }
             .demo-card { padding: 20px; border: 1px solid var(--nc-border); background: var(--nc-surface-raised); }
@@ -1128,7 +1303,7 @@ const momentSrc = `${base}assets/moments/moments.js`;
           `;
           shadow.append(extra);
         } else {
-          const rawStyle = document.createElement('style');
+          const rawStyle = document.createElement("style");
           rawStyle.textContent = `
             :host { all: initial; display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; background: #ffffff; color: #000000; padding: 24px; font-family: initial; }
             .demo-card { display: block; }

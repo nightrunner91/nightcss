@@ -78,7 +78,6 @@ const en = {
     ],
   },
   install: {
-    folio: '01 / Install',
     title: 'One line of CSS.',
     lede: 'Link the file over CDN, install it from npm, or import it in CSS. The same file, the same result.',
     methods: [
@@ -107,7 +106,6 @@ const en = {
     },
   },
   cascade: {
-    folio: '02 / Cascade',
     title: 'The cascade has a fixed order.',
     lede: 'Five layers load in a fixed order. Your own unlayered CSS sits above all of them, so the last word is always yours.',
     steps: [
@@ -167,7 +165,6 @@ const en = {
     ],
   },
   tokens: {
-    folio: '03 / Tokens',
     title: 'CSS tokens.',
     lede: 'Every colour, space and radius is a --nc-* custom property. Move a control; the specimen re-renders at runtime.',
     controls: [
@@ -198,7 +195,6 @@ const en = {
     note: 'The page itself uses the same tokens. The specimen is scoped so the controls do not repaint the site.',
   },
   size: {
-    folio: '04 / Size',
     title: 'The build, measured.',
     lede: 'The 1.0.0 build, minified. Raw, gzip and brotli, in kilobytes.',
     total: '5.3',
@@ -248,7 +244,6 @@ const en = {
     note: 'Sizes are approximate full-bundle gzip for the latest major versions; NightCSS is measured.',
   },
   native: {
-    folio: '05 / Native',
     title: 'Native HTML, no components.',
     lede: 'NightCSS styles the elements the browser already ships. These four patterns replace a widget library.',
     cards: [
@@ -341,7 +336,6 @@ const en = {
       },
     ],
     legal: 'MIT · v1.0.0',
-    credit: 'Set in Prata, Golos Text and JetBrains Mono. Built with NightCSS.',
     source: 'Source on GitHub',
   },
 };
@@ -390,7 +384,6 @@ const ru = {
     ],
   },
   install: {
-    folio: '01 / Установка',
     title: 'Одна строка CSS.',
     lede: 'Подключите файл через CDN, поставьте из npm или импортируйте в CSS. Тот же файл, тот же результат.',
     methods: [
@@ -419,7 +412,6 @@ const ru = {
     },
   },
   cascade: {
-    folio: '02 / Каскад',
     title: 'У каскада фиксированный порядок.',
     lede: 'Пять слоёв загружаются в фиксированном порядке. Ваш CSS вне слоёв стоит выше всех, поэтому последнее слово всегда за вами.',
     steps: [
@@ -479,7 +471,6 @@ const ru = {
     ],
   },
   tokens: {
-    folio: '03 / Токены',
     title: 'CSS-токены.',
     lede: 'Каждый цвет, отступ и радиус — это кастомное свойство --nc-*. Двигайте контрол; образец перерисовывается на лету.',
     controls: [
@@ -510,7 +501,6 @@ const ru = {
     note: 'Страница использует те же токены. Образец изолирован, чтобы контролы не перекрашивали сайт.',
   },
   size: {
-    folio: '04 / Размер',
     title: 'Сборка, измеренная.',
     lede: 'Сборка 1.0.0 после минификации. Raw, gzip и brotli, в килобайтах.',
     total: '5,3',
@@ -560,7 +550,6 @@ const ru = {
     note: 'Размеры — примерный полный бандл в gzip для последних мажорных версий; NightCSS измерен.',
   },
   native: {
-    folio: '05 / Платформа',
     title: 'Нативный HTML, без компонентов.',
     lede: 'NightCSS оформляет элементы, которые уже есть в браузере. Эти четыре паттерна заменяют библиотеку виджетов.',
     cards: [
@@ -653,7 +642,6 @@ const ru = {
       },
     ],
     legal: 'MIT · v1.0.0',
-    credit: 'Набрано Prata, Golos Text и JetBrains Mono. Собрано на NightCSS.',
     source: 'Исходники на GitHub',
   },
 };
