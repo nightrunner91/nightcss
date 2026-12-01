@@ -23,10 +23,10 @@
   --nc-font-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --nc-font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --nc-radius-sm: 2px;
-  --nc-radius-md: 2px;
-  --nc-radius-lg: 2px;
-  --nc-radius-xl: 2px;
+  --nc-radius-sm: 6px;
+  --nc-radius-md: 10px;
+  --nc-radius-lg: 14px;
+  --nc-radius-xl: 18px;
 
   /* Starlight tokens, mapped onto the NightCSS palette. */
   --sl-color-white: var(--nc-text);
@@ -154,7 +154,7 @@ header.header {
 site-search button[data-open-modal],
 .sl-menu-button {
   border: 1px solid var(--nc-border);
-  border-radius: 2px;
+  border-radius: var(--nc-radius-md);
   background: var(--nc-surface-raised);
   color: var(--nc-text-muted);
   box-shadow: none;
@@ -182,7 +182,7 @@ starlight-theme-select select {
 
 #starlight__mobile-toc summary,
 #starlight__mobile-toc .toggle {
-  border-radius: 2px;
+  border-radius: var(--nc-radius-sm);
 }
 
 /* Sidebar ----------------------------------------------------------------- */
@@ -219,7 +219,7 @@ nav.sidebar .caret {
 }
 
 nav.sidebar a {
-  border-radius: 2px;
+  border-radius: var(--nc-radius-sm);
   color: var(--nc-text-muted);
   text-decoration: none;
 }
@@ -260,7 +260,7 @@ nav.sidebar ul ul li {
 
 .right-sidebar summary {
   border: 1px solid var(--nc-border);
-  border-radius: 2px;
+  border-radius: var(--nc-radius-sm);
   background: var(--nc-surface);
 }
 
@@ -301,7 +301,7 @@ nav.sidebar ul ul li {
 .sl-markdown-content :not(pre) > code {
   padding: 0.12em 0.35em;
   border: 1px solid var(--nc-border);
-  border-radius: 2px;
+  border-radius: var(--nc-radius-sm);
   background: var(--nc-surface-raised);
   color: var(--nc-text);
   font-size: 0.85em;
@@ -342,7 +342,7 @@ nav.sidebar ul ul li {
 
 /* Asides: note takes the accent; the rest keep their semantic colours. */
 .starlight-aside {
-  border-radius: 2px;
+  border-radius: var(--nc-radius-lg);
 }
 
 .starlight-aside--note {
@@ -359,7 +359,7 @@ nav.sidebar ul ul li {
 
 .expressive-code {
   --ec-brdWd: 1px;
-  --ec-brdRad: 2px;
+  --ec-brdRad: var(--nc-radius-md);
   --ec-brdCol: var(--nc-border);
   --ec-codeBg: var(--nc-surface-raised);
   --ec-frm-frameBoxShdCssVal: none;
@@ -381,7 +381,7 @@ nav.sidebar ul ul li {
 }
 
 .expressive-code .frame {
-  border-radius: 2px;
+  border-radius: var(--nc-radius-md);
   box-shadow: none;
 }
 
@@ -389,7 +389,7 @@ nav.sidebar ul ul li {
 
 .pagination-links a {
   border: 1px solid var(--nc-border);
-  border-radius: 2px;
+  border-radius: var(--nc-radius-md);
   background: var(--nc-surface-raised);
   box-shadow: none;
 }
@@ -434,6 +434,6 @@ footer .meta {
   display: inline-block;
   inline-size: 2.5rem;
   block-size: 2.5rem;
-  border-radius: 2px;
+  border-radius: var(--nc-radius-sm);
   border: 1px solid var(--nc-border);
 }
