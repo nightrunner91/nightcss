@@ -81,26 +81,7 @@ const en = {
     kicker: 'What it is',
     title: 'The layer under your CSS.',
     lede: 'A reset, design tokens, base styles, layout primitives and utilities in one file. No components, no JavaScript, no build.',
-    points: [
-      {
-        title: 'Zero build',
-        body: 'One link, no config.',
-      },
-      {
-        title: 'Your CSS wins',
-        body: 'Unlayered rules beat layers.',
-      },
-      {
-        title: 'Runtime tokens',
-        body: 'Override `--nc-*`, no rebuild.',
-      },
-    ],
     sheet: {
-      label: 'Inside the file',
-      file: 'nightcss.css',
-      size: '23.1 KB gzip',
-      order:
-        '@layer nightcss.reset, nightcss.tokens, nightcss.base, nightcss.layout, nightcss.utilities;',
       yours: { name: 'your CSS', note: 'unlayered · always wins' },
       layers: [
         {
@@ -378,26 +359,7 @@ const ru = {
     kicker: 'Что это',
     title: 'Слой под вашим CSS.',
     lede: 'Сброс, дизайн-токены, базовые стили, layout-примитивы и утилиты в одном файле. Без компонентов, JavaScript и сборки.',
-    points: [
-      {
-        title: 'Без сборки',
-        body: 'Одна ссылка, без конфига.',
-      },
-      {
-        title: 'Ваш CSS сверху',
-        body: 'Неслоёные правила побеждают.',
-      },
-      {
-        title: 'Токены в рантайме',
-        body: 'Переопределение `--nc-*`, без пересборки.',
-      },
-    ],
     sheet: {
-      label: 'Внутри файла',
-      file: 'nightcss.css',
-      size: '23,1 КБ gzip',
-      order:
-        '@layer nightcss.reset, nightcss.tokens, nightcss.base, nightcss.layout, nightcss.utilities;',
       yours: { name: 'ваш CSS', note: 'вне слоёв · всегда сверху' },
       layers: [
         {
