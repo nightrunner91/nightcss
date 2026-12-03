@@ -176,7 +176,7 @@ const en = {
     board: {
       label: 'Specimen / live',
       title: 'NightCSS in action',
-      body: 'The board reads the tokens on the left. Nothing is rebuilt.',
+      body: 'The board reads the tokens on the right. Nothing is rebuilt.',
       email: 'Email',
       placeholder: 'you@example.com',
       button: 'Save changes',
@@ -476,7 +476,7 @@ const ru = {
     board: {
       label: 'Образец / вживую',
       title: 'NightCSS в работе',
-      body: 'Доска читает токены слева. Ничего не пересобирается.',
+      body: 'Доска читает токены справа. Ничего не пересобирается.',
       email: 'Email',
       placeholder: 'you@example.com',
       button: 'Сохранить',

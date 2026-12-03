@@ -461,64 +461,13 @@ const initialCode = tokenCode(225, 4, 16, 55);
         aria-labelledby="tokens-title"
       >
         <div class="wrap">
-          <div class="split-5-7">
-            <div class="col-left">
-              <header class="sec-head">
-                <h2 id="tokens-title">{c.tokens.title}</h2>
-                <p class="lead" set:html={inline(c.tokens.lede)} />
-              </header>
+          <header class="sec-head">
+            <h2 id="tokens-title">{c.tokens.title}</h2>
+            <p class="lead" set:html={inline(c.tokens.lede)} />
+          </header>
 
-              <div class="lab">
-                {
-                  c.tokens.controls.map((control) => (
-                    <div class="field">
-                      <div class="field-head">
-                        <label for={`nc-${control.id}`}>{control.label}</label>
-                        <output
-                          for={`nc-${control.id}`}
-                          id={`${control.id}-out`}
-                        >
-                          {control.value}
-                          {control.unit}
-                        </output>
-                      </div>
-                      <input
-                        type="range"
-                        id={`nc-${control.id}`}
-                        min={control.min}
-                        max={control.max}
-                        value={control.value}
-                        data-unit={control.unit}
-                        data-output={`${control.id}-out`}
-                      />
-                    </div>
-                  ))
-                }
-              </div>
-
-              <div class="token-code">
-                <div class="token-code-head">
-                  <span class="mono">{c.tokens.codeLabel}</span>
-                  <div class="token-code-actions">
-                    <button class="text-button" type="button" data-token-reset
-                      >{c.tokens.reset}</button
-                    >
-                    <button
-                      class="copy"
-                      type="button"
-                      data-copy={initialCode}
-                      data-copied-label={c.tokens.copied}
-                      data-failed-label={c.tokens.copyFailed}
-                      >{c.tokens.copy}</button
-                    >
-                  </div>
-                </div>
-                <pre><code data-token-css>{initialCode}</code></pre>
-              </div>
-              <p class="fine">{c.tokens.note}</p>
-            </div>
-
-            <div class="col-right">
+          <div class="tokens-layout">
+            <div class="tokens-preview">
               <div class="token-board" id="demo" data-token-board data-ui>
                 <div class="board-main">
                   <span class="board-aa" aria-hidden="true">Aa</span>
@@ -551,6 +500,58 @@ const initialCode = tokenCode(225, 4, 16, 55);
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div class="tokens-controls">
+              <div class="lab">
+                {
+                  c.tokens.controls.map((control) => (
+                    <div class="field">
+                      <div class="field-head">
+                        <label for={`nc-${control.id}`}>{control.label}</label>
+                        <output
+                          for={`nc-${control.id}`}
+                          id={`${control.id}-out`}
+                        >
+                          {control.value}
+                          {control.unit}
+                        </output>
+                      </div>
+                      <input
+                        type="range"
+                        id={`nc-${control.id}`}
+                        min={control.min}
+                        max={control.max}
+                        value={control.value}
+                        data-unit={control.unit}
+                        data-output={`${control.id}-out`}
+                        data-track={control.id === 'accent' ? 'hue' : undefined}
+                      />
+                    </div>
+                  ))
+                }
+              </div>
+
+              <div class="token-code">
+                <div class="token-code-head">
+                  <span class="mono">{c.tokens.codeLabel}</span>
+                  <div class="token-code-actions">
+                    <button class="text-button" type="button" data-token-reset
+                      >{c.tokens.reset}</button
+                    >
+                    <button
+                      class="copy"
+                      type="button"
+                      data-copy={initialCode}
+                      data-copied-label={c.tokens.copied}
+                      data-failed-label={c.tokens.copyFailed}
+                      >{c.tokens.copy}</button
+                    >
+                  </div>
+                </div>
+                <pre><code data-token-css>{initialCode}</code></pre>
+              </div>
+              <p class="fine">{c.tokens.note}</p>
             </div>
           </div>
         </div>
@@ -1154,7 +1155,13 @@ const initialCode = tokenCode(225, 4, 16, 55);
         const output = document.getElementById(`${id}-out`);
         const unit = input.dataset.unit ?? "";
         const run = () => {
-          tokens[key] = Number(input.value);
+          const value = Number(input.value);
+          tokens[key] = value;
+          const min = Number(input.min);
+          const max = Number(input.max);
+          const fill = max > min ? ((value - min) / (max - min)) * 100 : 0;
+          input.style.setProperty("--fill", `${fill}%`);
+          input.style.setProperty("--hue", String(value));
           if (output) output.textContent = `${input.value}${unit}`;
           paintTokens();
         };
