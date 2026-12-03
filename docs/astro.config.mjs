@@ -26,7 +26,12 @@ const redirects = Object.fromEntries(
   ]),
 );
 
-const fontPreloads = ['geist-latin', 'geist-cyrillic', 'geist-mono-latin'].map((name) => ({
+const fontPreloads = [
+  'geist-latin',
+  'geist-cyrillic',
+  'geist-mono-latin',
+  'phosphor-regular',
+].map((name) => ({
   tag: 'link',
   attrs: {
     rel: 'preload',

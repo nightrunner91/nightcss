@@ -5,6 +5,7 @@
 
 @import '../../../dist/nightcss.css';
 @import './fonts.css';
+@import './icons.css';
 @import './preferences.css';
 
 :root {

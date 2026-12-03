@@ -4,6 +4,7 @@
 
 @import '../../../dist/nightcss.css';
 @import './fonts.css';
+@import './icons.css';
 @import './preferences.css';
 
 /* ---------------------------------------------------------------- tokens */
@@ -415,10 +416,8 @@ body.menu-open .site-header::before {
   color: var(--ink);
 }
 
-.nav-github svg {
-  inline-size: 18px;
-  block-size: 18px;
-  fill: currentColor;
+.nav-github .ph {
+  font-size: 18px;
 }
 
 .icon-button {
@@ -444,13 +443,16 @@ body.menu-open .site-header::before {
   color: var(--ink);
 }
 
+.icon-button .ph {
+  font-size: 20px;
+}
+
 .menu-toggle {
   display: none;
 }
 
-.menu-toggle svg {
-  inline-size: 20px;
-  block-size: 20px;
+.menu-toggle .ph {
+  font-size: 20px;
 }
 
 /* The toolbar and the menu toggle are the same quiet chrome; the CTA is the

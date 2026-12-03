@@ -1,0 +1,45 @@
+/* Phosphor Icons, self-hosted. The regular cut ships as one woff2 file and the
+   handful of glyphs the shell actually uses are mapped below, so the page pays
+   for one small font and no third-party request.
+
+   Source: @phosphor-icons/web 2.1.2 (MIT). Licence: phosphor-LICENSE.txt. */
+
+@font-face {
+  font-family: 'Phosphor';
+  src: url('/fonts/phosphor-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+}
+
+.ph {
+  display: inline-block;
+  font-family: 'Phosphor';
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ph-sun::before {
+  content: '\e472';
+}
+
+.ph-moon::before {
+  content: '\e330';
+}
+
+.ph-list::before {
+  content: '\e2f0';
+}
+
+.ph-x::before {
+  content: '\e4f6';
+}
+
+.ph-github-logo::before {
+  content: '\e576';
+}
