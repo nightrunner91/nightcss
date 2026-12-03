@@ -14,7 +14,14 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = landing[locale];
+const num = (value: string) =>
+  locale === "ru" ? value.replace(".", ",") : value;
 const maxGzip = Math.max(...c.size.rows.map((row) => Number(row[4])));
+const moduleRows = c.size.rows.slice(0, -1);
+const moduleTotal = moduleRows.reduce((sum, row) => sum + Number(row[4]), 0);
+const chartLabel = `${c.size.chartLabel}: ${moduleRows
+  .map((row) => `${row[0]} ${num(row[4])} KB`)
+  .join(', ')}`;
 const brandWord = c.close.word;
 const brandStem = brandWord.slice(0, -3);
 const brandTail = brandWord.slice(-3);
@@ -263,47 +270,463 @@ const initialCode = tokenCode(225, 4, 16, 55);
       </section>
 
       <section
-        class="section section--about"
-        id="about"
-        aria-labelledby="about-title"
+        class="section section--proof section--screen"
+        id="install"
+        aria-labelledby="install-title"
       >
         <div class="wrap">
-          <div class="split-5-7 about-layout">
-            <div class="col-left about-intro">
-              <p class="mono-label about-kicker">{c.about.kicker}</p>
-              <header class="sec-head about-head">
-                <h2 id="about-title">{c.about.title}</h2>
-                <p class="lead" set:html={inline(c.about.lede)} />
+          <div class="proof-layout">
+            <div class="proof-intro">
+              <header class="sec-head">
+                <h2 id="install-title">{c.install.title}</h2>
+                <p class="lead" set:html={inline(c.install.lede)} />
               </header>
+
+              <dl class="methods">
+                {
+                  c.install.methods.map((method) => (
+                    <div class="method">
+                      <dt>{method.name}</dt>
+                      <dd>
+                        <code set:html={breakable(method.code)} />
+                      </dd>
+                      <dd>
+                        <button
+                          class="copy"
+                          type="button"
+                          data-copy={method.code}
+                          data-copied-label={c.hero.copied}
+                          data-failed-label={c.hero.copyFailed}
+                        >
+                          {c.hero.copy}
+                        </button>
+                      </dd>
+                    </div>
+                  ))
+                }
+              </dl>
+              <p class="fine">{c.install.note}</p>
             </div>
 
-            <figure class="col-right file-sheet" data-ui>
-              <ol class="sheet-stack">
-                <li class="sheet-row sheet-row--yours">
-                  <span class="sheet-num mono" aria-hidden="true">↑</span>
-                  <div class="sheet-copy">
-                    <h3>{c.about.sheet.yours.name}</h3>
-                    <p>{c.about.sheet.yours.note}</p>
+            <figure class="proof-visual">
+              <div class="proof-window">
+                <div class="window-bar">
+                  <span class="window-dots" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </span>
+                  <span class="window-url mono">index.html</span>
+                  <span class="window-live mono">
+                    <i aria-hidden="true"></i>{locale === "ru" ? "вживую" : "live"}
+                  </span>
+                </div>
+                <div class="bench" data-ui>
+                  <div class="bench-panes">
+                    <section
+                      class="pane pane--raw"
+                      aria-label={c.install.compare.rawLabel}
+                    >
+                      <div class="pane-head">
+                        <span class="mono">{c.install.compare.rawLabel}</span>
+                        <span class="pane-note">{c.install.compare.rawNote}</span>
+                      </div>
+                      <div class="pane-host" data-specimen="raw"></div>
+                    </section>
+                    <section
+                      class="pane pane--styled"
+                      aria-label={c.install.compare.styledLabel}
+                    >
+                      <div class="pane-head">
+                        <span class="mono">{c.install.compare.styledLabel}</span>
+                        <span class="pane-note"
+                          >{c.install.compare.styledNote}</span
+                        >
+                      </div>
+                      <div class="pane-host" data-specimen="styled"></div>
+                    </section>
                   </div>
+                </div>
+              </div>
+              <figcaption class="fine proof-note">
+                {c.install.compare.note}
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section--cascade section--screen"
+        id="cascade"
+        aria-labelledby="cascade-title"
+      >
+        <div class="wrap">
+          <div class="cascade-layout">
+            <div class="cascade-copy">
+              <p class="cascade-label mono" aria-hidden="true">
+                {c.cascade.label}
+              </p>
+              <h2 id="cascade-title">{c.cascade.title}</h2>
+              <p class="lead" set:html={inline(c.cascade.lede)} />
+              <p class="cascade-note">{c.cascade.note}</p>
+            </div>
+
+            <div class="cascade-visual">
+              <ol class="cascade-stack" data-cascade>
+                <li class="cascade-slab cascade-slab--yours" style="--i: 5">
+                  <span class="cascade-slab-index mono" aria-hidden="true"
+                    >↑</span
+                  >
+                  <span class="cascade-slab-name">{c.cascade.yours.name}</span>
+                  <span class="cascade-slab-meta">{c.cascade.yours.note}</span>
                 </li>
                 {
-                  c.about.sheet.layers.map((layer, index) => (
-                    <li class="sheet-row">
-                      <span class="sheet-num mono" aria-hidden="true">
-                        {String(c.about.sheet.layers.length - index).padStart(2, '0')}
+                  c.cascade.layers.map((layer, index) => (
+                    <li class="cascade-slab" style={`--i: ${4 - index}`}>
+                      <span class="cascade-slab-index mono" aria-hidden="true">
+                        {String(c.cascade.layers.length - index).padStart(
+                          2,
+                          '0',
+                        )}
                       </span>
-                      <div class="sheet-copy">
-                        <h3>{layer.name}</h3>
-                        <p set:html={inline(layer.body)} />
-                      </div>
-                      <span class="sheet-size mono">{layer.size}</span>
+                      <span class="cascade-slab-name">{layer.name}</span>
+                      <span class="cascade-slab-meta">{layer.body}</span>
+                      <span class="cascade-slab-size mono">{layer.size}</span>
                     </li>
                   ))
                 }
               </ol>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <p class="sheet-note">{c.about.sheet.note}</p>
-            </figure>
+      <section
+        class="section section--tokens"
+        id="tokens"
+        aria-labelledby="tokens-title"
+      >
+        <div class="wrap">
+          <header class="sec-head sec-head--split">
+            <h2 id="tokens-title">{c.tokens.title}</h2>
+            <p class="lead" set:html={inline(c.tokens.lede)} />
+          </header>
+
+          <div class="token-console" data-ui>
+            {
+              c.tokens.controls.map((control) => (
+                <div class="field">
+                  <div class="field-head">
+                    <label for={`nc-${control.id}`}>{control.label}</label>
+                    <output for={`nc-${control.id}`} id={`${control.id}-out`}>
+                      {control.value}
+                      {control.unit}
+                    </output>
+                  </div>
+                  <input
+                    type="range"
+                    id={`nc-${control.id}`}
+                    min={control.min}
+                    max={control.max}
+                    value={control.value}
+                    data-unit={control.unit}
+                    data-output={`${control.id}-out`}
+                    data-track={control.id === 'accent' ? 'hue' : undefined}
+                  />
+                </div>
+              ))
+            }
+            <button class="text-button token-reset" type="button" data-token-reset
+              >{c.tokens.reset}</button
+            >
+          </div>
+
+          <div class="tokens-layout">
+            <div class="token-board" id="demo" data-token-board data-ui>
+              <div class="specimen-type">
+                <span class="board-aa" aria-hidden="true">Aa</span>
+                <dl class="specimen-ramp">
+                  {
+                    c.tokens.specimen.ramp.map((row) => (
+                      <div class="ramp-row">
+                        <dt>{row.text}</dt>
+                        <dd class="mono">{row.token}</dd>
+                      </div>
+                    ))
+                  }
+                </dl>
+              </div>
+
+              <div class="specimen-rails" aria-hidden="true">
+                <div class="rail">
+                  <span class="rail-label mono"
+                    >{c.tokens.specimen.colour}</span
+                  >
+                  <div class="rail-swatches">
+                    <span class="swatch swatch--accent"></span>
+                    <span class="swatch swatch--text"></span>
+                    <span class="swatch swatch--muted"></span>
+                    <span class="swatch swatch--line"></span>
+                  </div>
+                </div>
+                <div class="rail">
+                  <span class="rail-label mono"
+                    >{c.tokens.specimen.radius}</span
+                  >
+                  <div class="rail-radii">
+                    <span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="rail">
+                  <span class="rail-label mono">{c.tokens.specimen.space}</span>
+                  <div class="rail-space">
+                    {[1, 2, 3, 4, 6].map((n) => <span style={`--n: ${n}`} />)}
+                  </div>
+                </div>
+              </div>
+
+              <div class="board-row specimen-control">
+                <label class="board-field">
+                  <span>{c.tokens.specimen.field}</span>
+                  <input
+                    type="email"
+                    placeholder={c.tokens.specimen.placeholder}
+                  />
+                </label>
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  data-demo-save
+                  data-saved={c.tokens.specimen.saved}
+                >
+                  {c.tokens.specimen.button}
+                </button>
+              </div>
+            </div>
+
+            <div class="tokens-controls">
+              <div class="token-code">
+                <div class="token-code-head">
+                  <span class="mono">{c.tokens.codeLabel}</span>
+                  <div class="token-code-actions">
+                    <button
+                      class="copy"
+                      type="button"
+                      data-copy={initialCode}
+                      data-copied-label={c.tokens.copied}
+                      data-failed-label={c.tokens.copyFailed}
+                      >{c.tokens.copy}</button
+                    >
+                  </div>
+                </div>
+                <pre><code data-token-css>{initialCode}</code></pre>
+              </div>
+              <p class="fine">{c.tokens.note}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section--size"
+        id="size"
+        aria-labelledby="size-title"
+      >
+        <div class="wrap">
+          <header class="sec-head sec-head--split">
+            <h2 id="size-title">{c.size.title}</h2>
+            <p class="lead" set:html={inline(c.size.lede)} />
+          </header>
+
+          <div class="measure">
+            <div class="measure-total">
+              <span class="measure-num">{c.size.total}</span>
+              <span class="measure-unit mono">{c.size.unit}</span>
+              <span class="measure-version mono">{c.size.version}</span>
+              <span class="measure-secondary mono">{c.size.secondary}</span>
+            </div>
+            <div class="measure-chart">
+              <div class="measure-bar" role="img" aria-label={chartLabel}>
+                {
+                  moduleRows.map((row, index) => (
+                    <span
+                      style={`--w: ${(Number(row[4]) / moduleTotal) * 100}%; --tint: ${(index + 1) * 20}`}
+                    />
+                  ))
+                }
+              </div>
+              <ul class="measure-legend">
+                {
+                  moduleRows.map((row, index) => (
+                    <li style={`--tint: ${(index + 1) * 20}`}>
+                      <span class="measure-dot" aria-hidden="true" />
+                      <span class="measure-name">{row[0]}</span>
+                      <span class="measure-value">{num(row[4])} KB</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="size-foot">
+            <p class="fine">{c.size.note}</p>
+            <p class="size-more">
+              <a
+                class="more-link"
+                href="https://github.com/nightrunner91/nightcss/blob/main/scripts/build.mjs"
+              >
+                {
+                  locale === "ru"
+                    ? "Открыть скрипт сборки"
+                    : "Open the build script"
+                }
+                <span aria-hidden="true">→</span>
+              </a>
+            </p>
+          </div>
+
+          <details class="size-details">
+            <summary>{c.size.details}</summary>
+            <div class="size-details-body">
+              <div class="size-ledger" data-ui>
+                <table>
+                  <caption class="sr-only">{c.size.title}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">{c.size.headers[0]}</th>
+                      <th scope="col">{c.size.headers[1]}</th>
+                      <th scope="col">{c.size.headers[2]}</th>
+                      <th scope="col">{c.size.headers[3]}</th>
+                      <th scope="col" class="bar-head">{c.size.headers[4]}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      c.size.rows.map((row, index) => (
+                        <tr
+                          class:list={{
+                            "is-total": index === c.size.rows.length - 1,
+                          }}
+                        >
+                          <th scope="row" class="mod">
+                            <code>{row[0]}</code>
+                          </th>
+                          <td class="num">{num(row[1])}</td>
+                          <td class="num">{num(row[2])}</td>
+                          <td class="num">{num(row[3])}</td>
+                          <td
+                            class="bar"
+                            role="img"
+                            aria-label={`${row[0]} ${num(row[4])} KB gzip`}
+                          >
+                            <span
+                              style={`--w: ${(Number(row[4]) / maxGzip) * 100}%`}
+                            />
+                          </td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div class="tree-block">
+                <span class="mono">{c.size.treeLabel}</span>
+                <pre class="tree"><code>{c.size.tree.join('\n')}</code></pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section
+        class="section section--native"
+        id="native"
+        aria-labelledby="native-title"
+      >
+        <div class="wrap">
+          <header class="sec-head sec-head--split">
+            <h2 id="native-title">{c.native.title}</h2>
+            <p class="lead">{c.native.lede}</p>
+          </header>
+
+          <div class="native-grid" data-ui>
+            <article class="native-card">
+              <NativeCardFx />
+              <header class="native-head">
+                <code class="tag">{c.native.cards[0].tag}</code>
+                <h3>{c.native.cards[0].title}</h3>
+              </header>
+              <div class="native-stage">
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  data-dialog-open
+                >
+                  {c.native.cards[0].action}
+                </button>
+              </div>
+              <p>{c.native.cards[0].body}</p>
+            </article>
+
+            <article class="native-card">
+              <NativeCardFx />
+              <header class="native-head">
+                <code class="tag">{c.native.cards[1].tag}</code>
+                <h3>{c.native.cards[1].title}</h3>
+              </header>
+              <div class="native-stage">
+                <details class="native-details">
+                  <summary>{c.native.cards[1].summary}</summary>
+                  <p>{c.native.cards[1].content}</p>
+                </details>
+              </div>
+              <p>{c.native.cards[1].body}</p>
+            </article>
+
+            <article class="native-card has-card">
+              <NativeCardFx />
+              <header class="native-head">
+                <code class="tag">{c.native.cards[2].tag}</code>
+                <h3>{c.native.cards[2].title}</h3>
+              </header>
+              <div class="native-stage">
+                <label class="has-toggle">
+                  <input type="checkbox" data-has-toggle />
+                  <span>{c.native.cards[2].checkbox}</span>
+                </label>
+                <span class="has-state" data-has-state
+                  >{c.native.cards[2].off}</span
+                >
+              </div>
+              <p>{c.native.cards[2].body}</p>
+            </article>
+
+            <article class="native-card">
+              <NativeCardFx />
+              <header class="native-head">
+                <code class="tag">{c.native.cards[3].tag}</code>
+                <h3>{c.native.cards[3].title}</h3>
+              </header>
+              <div class="native-stage">
+                <button
+                  class="btn btn-secondary popover-button"
+                  type="button"
+                  popovertarget="native-popover"
+                  data-popover-button
+                >
+                  {c.native.cards[3].action}
+                </button>
+              </div>
+              <p>{c.native.cards[3].body}</p>
+            </article>
+          </div>
+
+          <div class="native-foot">
+            <p class="fine">{c.native.note}</p>
+            <a class="more-link" href={c.native.href}>
+              {c.native.link}
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </section>
@@ -314,7 +737,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
         aria-labelledby="compare-title"
       >
         <div class="wrap">
-          <header class="sec-head">
+          <header class="sec-head sec-head--split">
             <h2 id="compare-title">{c.compare.title}</h2>
             <p class="lead" set:html={inline(c.compare.lede)} />
           </header>
@@ -355,351 +778,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
             </table>
           </div>
           <p class="fine compare-note">{c.compare.note}</p>
-        </div>
-      </section>
-
-      <section
-        class="section section--install"
-        id="install"
-        aria-labelledby="install-title"
-      >
-        <div class="wrap">
-          <div class="install-layout">
-            <div class="install-intro">
-              <header class="sec-head">
-                <h2 id="install-title">{c.install.title}</h2>
-                <p class="lead" set:html={inline(c.install.lede)} />
-              </header>
-
-              <dl class="methods">
-                {
-                  c.install.methods.map((method, index) => (
-                    <div class="method">
-                      <dt>{method.name}</dt>
-                      <dd>
-                        <code set:html={breakable(method.code)} />
-                      </dd>
-                      <dd>
-                        <button
-                          class="copy"
-                          type="button"
-                          data-copy={method.code}
-                          data-copied-label={c.hero.copied}
-                          data-failed-label={c.hero.copyFailed}
-                        >
-                          {c.hero.copy}
-                        </button>
-                      </dd>
-                    </div>
-                  ))
-                }
-              </dl>
-              <p class="fine">{c.install.note}</p>
-            </div>
-
-            <div class="install-demo">
-              <div class="bench" data-ui>
-                <div class="bench-panes">
-                  <section
-                    class="pane pane--raw"
-                    aria-label={c.install.compare.rawLabel}
-                  >
-                    <div class="pane-head">
-                      <span class="mono">{c.install.compare.rawLabel}</span>
-                      <span class="pane-note">{c.install.compare.rawNote}</span>
-                    </div>
-                    <div class="pane-host" data-specimen="raw"></div>
-                  </section>
-                  <section
-                    class="pane pane--styled"
-                    aria-label={c.install.compare.styledLabel}
-                  >
-                    <div class="pane-head">
-                      <span class="mono">{c.install.compare.styledLabel}</span>
-                      <span class="pane-note"
-                        >{c.install.compare.styledNote}</span
-                      >
-                    </div>
-                    <div class="pane-host" data-specimen="styled"></div>
-                  </section>
-                </div>
-              </div>
-              <p class="fine bench-note">{c.install.compare.note}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="section section--tokens"
-        id="tokens"
-        aria-labelledby="tokens-title"
-      >
-        <div class="wrap">
-          <header class="sec-head">
-            <h2 id="tokens-title">{c.tokens.title}</h2>
-            <p class="lead" set:html={inline(c.tokens.lede)} />
-          </header>
-
-          <div class="tokens-layout">
-            <div class="tokens-preview">
-              <div class="token-board" id="demo" data-token-board data-ui>
-                <div class="board-main">
-                  <span class="board-aa" aria-hidden="true">Aa</span>
-                  <div class="board-card">
-                    <p class="board-kicker">
-                      <span>{c.tokens.board.chips[0]}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{c.tokens.board.chips[1]}</span>
-                    </p>
-                    <h3>{c.tokens.board.title}</h3>
-                    <p>{c.tokens.board.body}</p>
-                    <label class="board-field">
-                      <span>{c.tokens.board.email}</span>
-                      <input
-                        type="email"
-                        placeholder={c.tokens.board.placeholder}
-                      />
-                    </label>
-                    <div class="board-row">
-                      <button
-                        class="btn btn-primary"
-                        type="button"
-                        data-demo-save
-                        data-saved={c.tokens.board.saved}
-                      >
-                        {c.tokens.board.button}
-                      </button>
-                      <span class="chip">{c.tokens.board.chips[2]}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="tokens-controls">
-              <div class="lab">
-                {
-                  c.tokens.controls.map((control) => (
-                    <div class="field">
-                      <div class="field-head">
-                        <label for={`nc-${control.id}`}>{control.label}</label>
-                        <output
-                          for={`nc-${control.id}`}
-                          id={`${control.id}-out`}
-                        >
-                          {control.value}
-                          {control.unit}
-                        </output>
-                      </div>
-                      <input
-                        type="range"
-                        id={`nc-${control.id}`}
-                        min={control.min}
-                        max={control.max}
-                        value={control.value}
-                        data-unit={control.unit}
-                        data-output={`${control.id}-out`}
-                        data-track={control.id === 'accent' ? 'hue' : undefined}
-                      />
-                    </div>
-                  ))
-                }
-              </div>
-
-              <div class="token-code">
-                <div class="token-code-head">
-                  <span class="mono">{c.tokens.codeLabel}</span>
-                  <div class="token-code-actions">
-                    <button class="text-button" type="button" data-token-reset
-                      >{c.tokens.reset}</button
-                    >
-                    <button
-                      class="copy"
-                      type="button"
-                      data-copy={initialCode}
-                      data-copied-label={c.tokens.copied}
-                      data-failed-label={c.tokens.copyFailed}
-                      >{c.tokens.copy}</button
-                    >
-                  </div>
-                </div>
-                <pre><code data-token-css>{initialCode}</code></pre>
-              </div>
-              <p class="fine">{c.tokens.note}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="section section--size"
-        id="size"
-        aria-labelledby="size-title"
-      >
-        <div class="wrap">
-          <header class="sec-head sec-head--size">
-            <h2 id="size-title">{c.size.title}</h2>
-            <p class="lead" set:html={inline(c.size.lede)} />
-          </header>
-
-          <div class="size-ledger" data-ui>
-            <table>
-              <caption class="sr-only">{c.size.title}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{c.size.headers[0]}</th>
-                  <th scope="col">{c.size.headers[1]}</th>
-                  <th scope="col">{c.size.headers[2]}</th>
-                  <th scope="col">{c.size.headers[3]}</th>
-                  <th scope="col" class="bar-head">{c.size.headers[4]}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  c.size.rows.map((row, index) => (
-                    <tr
-                      class:list={{
-                        "is-total": index === c.size.rows.length - 1,
-                      }}
-                    >
-                      <th scope="row" class="mod">
-                        <code>{row[0]}</code>
-                      </th>
-                      <td class="num">{row[1]}</td>
-                      <td class="num">{row[2]}</td>
-                      <td class="num">{row[3]}</td>
-                      <td
-                        class="bar"
-                        role="img"
-                        aria-label={`${row[0]} ${row[4]} KB gzip`}
-                      >
-                        <span
-                          style={`--w: ${(Number(row[4]) / maxGzip) * 100}%`}
-                        />
-                      </td>
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
-          </div>
-
-          <div class="size-foot">
-            <div class="size-note">
-              <p class="fine">{c.size.note}</p>
-              <p class="size-more">
-                <a
-                  class="more-link"
-                  href="https://github.com/nightrunner91/nightcss/blob/main/scripts/build.mjs"
-                >
-                  {
-                    locale === "ru"
-                      ? "Открыть скрипт сборки"
-                      : "Open the build script"
-                  }
-                  <span aria-hidden="true">→</span>
-                </a>
-              </p>
-            </div>
-            <div class="tree-block">
-              <span class="mono">{c.size.treeLabel}</span>
-              <pre class="tree"><code>{c.size.tree.join('\n')}</code></pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="section section--native"
-        id="native"
-        aria-labelledby="native-title"
-      >
-        <div class="wrap">
-          <header class="sec-head">
-            <h2 id="native-title">{c.native.title}</h2>
-            <p class="lead">{c.native.lede}</p>
-          </header>
-
-          <div class="native-grid" data-ui>
-            <article class="native-card">
-              <NativeCardFx />
-              <header class="native-head">
-                <code class="tag">{c.native.cards[0].tag}</code>
-                <h3>{c.native.cards[0].title}</h3>
-              </header>
-              <p>{c.native.cards[0].body}</p>
-              <div class="native-demo">
-                <button
-                  class="btn btn-secondary"
-                  type="button"
-                  data-dialog-open
-                >
-                  {c.native.cards[0].action}
-                </button>
-              </div>
-            </article>
-
-            <article class="native-card">
-              <NativeCardFx />
-              <header class="native-head">
-                <code class="tag">{c.native.cards[1].tag}</code>
-                <h3>{c.native.cards[1].title}</h3>
-              </header>
-              <p>{c.native.cards[1].body}</p>
-              <div class="native-demo">
-                <details class="native-details">
-                  <summary>{c.native.cards[1].summary}</summary>
-                  <p>{c.native.cards[1].content}</p>
-                </details>
-              </div>
-            </article>
-
-            <article class="native-card has-card">
-              <NativeCardFx />
-              <header class="native-head">
-                <code class="tag">{c.native.cards[2].tag}</code>
-                <h3>{c.native.cards[2].title}</h3>
-              </header>
-              <p>{c.native.cards[2].body}</p>
-              <div class="native-demo">
-                <label class="has-toggle">
-                  <input type="checkbox" data-has-toggle />
-                  <span>{c.native.cards[2].checkbox}</span>
-                </label>
-                <span class="has-state" data-has-state
-                  >{c.native.cards[2].off}</span
-                >
-              </div>
-            </article>
-
-            <article class="native-card">
-              <NativeCardFx />
-              <header class="native-head">
-                <code class="tag">{c.native.cards[3].tag}</code>
-                <h3>{c.native.cards[3].title}</h3>
-              </header>
-              <p>{c.native.cards[3].body}</p>
-              <div class="native-demo">
-                <button
-                  class="btn btn-secondary popover-button"
-                  type="button"
-                  popovertarget="native-popover"
-                  data-popover-button
-                >
-                  {c.native.cards[3].action}
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <div class="native-foot">
-            <p class="fine">{c.native.note}</p>
-            <a class="more-link" href={c.native.href}>
-              {c.native.link}
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
         </div>
       </section>
     </main>
@@ -907,6 +985,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
       if (siteHeader instanceof HTMLElement) {
         const collapseAt = 8;
         const expandAt = 3;
+        const cascadePlate = document.querySelector(".section--cascade");
         let collapsed = false;
         let headerTick = false;
 
@@ -919,6 +998,13 @@ const initialCode = tokenCode(225, 4, 16, 55);
           } else if (collapsed && y <= expandAt) {
             collapsed = false;
             siteHeader.classList.remove("is-scrolled");
+          }
+          if (cascadePlate instanceof HTMLElement) {
+            const plate = cascadePlate.getBoundingClientRect();
+            siteHeader.classList.toggle(
+              "is-on-plate",
+              plate.top < 76 && plate.bottom > 76,
+            );
           }
         };
 
@@ -938,6 +1024,26 @@ const initialCode = tokenCode(225, 4, 16, 55);
             siteHeader.classList.add("is-header-ready");
           });
         });
+      }
+
+      /* The cascade stack settles once, when it reaches the viewport. Without
+         IntersectionObserver it simply appears in place. */
+      const cascade = document.querySelector("[data-cascade]");
+      if (cascade instanceof HTMLElement) {
+        if ("IntersectionObserver" in window) {
+          const settle = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                cascade.classList.add("is-settled");
+                settle.disconnect();
+              }
+            },
+            { threshold: 0.3 },
+          );
+          settle.observe(cascade);
+        } else {
+          cascade.classList.add("is-settled");
+        }
       }
 
       /* The pen's wave loop, unchanged: one point per pixel, the sine centered
