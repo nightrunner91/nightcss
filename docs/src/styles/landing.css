@@ -2611,9 +2611,9 @@ main>section {
   padding-block: 96px 48px;
 }
 
-/* RGBJOY's striped wave, anchored to the bottom of the last screen. Upright
-   stripes on a 100px pitch, painted in the site accent and washed down to a
-   tint, so the footer carries the same blue as the rest of the page. */
+/* RGBJOY's striped wave, anchored to the bottom of the last screen. Stripes
+   sit at 30 degrees on a 100px pitch, painted in the site accent and washed
+   down to a tint, so the footer carries the same blue as the rest of the page. */
 .closing-wave {
   position: absolute;
   inset-inline: 0;

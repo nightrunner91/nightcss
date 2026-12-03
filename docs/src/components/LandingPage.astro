@@ -76,9 +76,9 @@ const tokenCode = (
 const initialCode = tokenCode(225, 4, 16, 55);
 
 /* The closing wave is RGBJOY's "Pure SVG wave" (codepen.io/rgbjoy/pen/KGjKMr):
-   a striped tile clipped by a sine path that drifts sideways. The stripes are
-   upright here instead of diagonal, and the tint stays washed out, so the wave
-   grounds the footer instead of shouting. */
+   a striped tile clipped by a sine path that drifts sideways. The stripes run
+   at 30 degrees, and the tint stays washed out, so the wave grounds the footer
+   instead of shouting. */
 ---
 
 <!doctype html>
@@ -711,6 +711,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
             <pattern
               id="wave-stripes"
               patternUnits="userSpaceOnUse"
+              patternTransform="rotate(30)"
               width="100"
               height="200"
             >
