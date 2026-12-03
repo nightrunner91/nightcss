@@ -261,6 +261,79 @@ const initialCode = tokenCode(225, 4, 16, 55);
       </section>
 
       <section
+        class="section section--about"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="wrap">
+          <div class="split-5-7 about-layout">
+            <div class="col-left about-intro">
+              <p class="mono-label about-kicker">{c.about.kicker}</p>
+              <header class="sec-head about-head">
+                <h2 id="about-title">{c.about.title}</h2>
+                <p class="lead" set:html={inline(c.about.lede)} />
+              </header>
+
+              <ol class="about-points">
+                {
+                  c.about.points.map((point, index) => (
+                    <li class="about-point">
+                      <span class="about-point-num mono" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div>
+                        <p class="about-point-tag mono-label">{point.tag}</p>
+                        <h3>{point.title}</h3>
+                        <p set:html={inline(point.body)} />
+                      </div>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+
+            <figure class="col-right file-sheet" data-ui>
+              <figcaption class="sheet-head">
+                <div>
+                  <span class="mono-label">{c.about.sheet.label}</span>
+                  <span class="sheet-file mono">{c.about.sheet.file}</span>
+                </div>
+                <span class="sheet-size mono">{c.about.sheet.size}</span>
+              </figcaption>
+
+              <code class="sheet-order">{c.about.sheet.order}</code>
+
+              <ol class="sheet-stack">
+                <li class="sheet-row sheet-row--yours">
+                  <span class="sheet-num mono" aria-hidden="true">↑</span>
+                  <div class="sheet-copy">
+                    <h3>{c.about.sheet.yours.name}</h3>
+                    <p>{c.about.sheet.yours.note}</p>
+                  </div>
+                </li>
+                {
+                  c.about.sheet.layers.map((layer, index) => (
+                    <li class="sheet-row">
+                      <span class="sheet-num mono" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <div class="sheet-copy">
+                        <h3>{layer.name}</h3>
+                        <p set:html={inline(layer.body)} />
+                      </div>
+                      <span class="sheet-size mono">{layer.size}</span>
+                    </li>
+                  ))
+                }
+              </ol>
+
+              <p class="sheet-note">{c.about.sheet.note}</p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section
         class="section section--compare"
         id="compare"
         aria-labelledby="compare-title"
