@@ -12,6 +12,9 @@ interface Props {
 const { locale } = Astro.props;
 const c = landing[locale];
 const maxGzip = Math.max(...c.size.rows.map((row) => Number(row[4])));
+const brandWord = c.close.word;
+const brandStem = brandWord.slice(0, -3);
+const brandTail = brandWord.slice(-3);
 const base = import.meta.env.BASE_URL;
 const homeHref = locale === "ru" ? `${base}ru/` : base;
 const canonical =
@@ -145,7 +148,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
         <a class="skip-link" href="#main">{c.skip}</a>
         <a class="brand" href={homeHref} aria-label="nightcss">
           <MoonMark id="brand-moon" class="brand-mark" />
-          <span class="brand-name">nightcss</span>
+          <span class="brand-name">{brandStem}<span class="brand-tail">{brandTail}</span></span>
         </a>
 
         <div class="nav-actions">
@@ -745,7 +748,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
             </div>
           </div>
 
-          <div class="closing-word" aria-hidden="true">{c.close.word}</div>
+          <div class="closing-word" aria-hidden="true">{brandStem}<span class="brand-tail">{brandTail}</span></div>
 
           <div class="closing-links">
             <nav
@@ -851,13 +854,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
             </ul>
           </div>
         </div>
-        <div class="closing-legal">
-          <span>{c.footer.legal}</span>
-          <a href="https://github.com/nightrunner91/nightcss"
-            >{c.footer.source}</a
-          >
-          <span class="sr-only" role="status" data-copy-status></span>
-        </div>
+        <span class="sr-only" role="status" data-copy-status></span>
       </div>
     </footer>
 

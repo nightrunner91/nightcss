@@ -283,9 +283,11 @@ const en = {
         title: 'Use',
         links: [
           { label: 'Utilities', href: '/nightcss/utilities/' },
-          { label: 'Native patterns', href: nativeHref.en },
+          { label: 'Reset & base', href: '/nightcss/reset-and-base/' },
           { label: 'Theming', href: '/nightcss/theming/' },
+          { label: 'Native patterns', href: nativeHref.en },
           { label: 'Sass package', href: '/nightcss/sass/' },
+          { label: 'Migration', href: '/nightcss/migration/' },
         ],
       },
       {
@@ -307,8 +309,6 @@ const en = {
         ],
       },
     ],
-    legal: 'MIT · v1.0.0',
-    source: 'Source on GitHub',
   },
 };
 
@@ -561,9 +561,11 @@ const ru = {
         title: 'Использовать',
         links: [
           { label: 'Утилиты', href: '/nightcss/ru/utilities/' },
-          { label: 'Нативные паттерны', href: nativeHref.ru },
+          { label: 'Сброс и база', href: '/nightcss/ru/reset-and-base/' },
           { label: 'Темы', href: '/nightcss/ru/theming/' },
+          { label: 'Нативные паттерны', href: nativeHref.ru },
           { label: 'Sass-пакет', href: '/nightcss/ru/sass/' },
+          { label: 'Миграция', href: '/nightcss/ru/migration/' },
         ],
       },
       {
@@ -585,8 +587,6 @@ const ru = {
         ],
       },
     ],
-    legal: 'MIT · v1.0.0',
-    source: 'Исходники на GitHub',
   },
 };
 
