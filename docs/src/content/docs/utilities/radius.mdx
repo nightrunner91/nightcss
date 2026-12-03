@@ -1,0 +1,79 @@
+---
+title: Radius
+description: Two corner-rounding ladders, per-side variants, and nesting.
+---
+
+Radius softens a surface. Two ladders share the same property: a semantic scale
+tuned for UI, and a named geometric scale with per-side variants.
+
+## Semantic ladder
+
+| Token | Class | Value | Use for |
+|---|---|---|---|
+| `--nc-radius-none` | `rounded-none` | `0` | Tables, full-bleed media |
+| `--nc-radius-sm` | `rounded-sm` | `0.25rem` | Inputs, small chips, inline code |
+| `--nc-radius-md` | `rounded-md` | `0.5rem` | Buttons, fields, menu items |
+| `--nc-radius-lg` | `rounded-lg` | `1rem` | Cards, panels, dialogs |
+| `--nc-radius-xl` | `rounded-xl` | `1.5rem` | Hero panels, large media |
+| `--nc-radius-full` | `rounded-full` | `9999px` | Pills, avatars, circles |
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)">
+  <div class="doc-radius rounded-none">none</div>
+  <div class="doc-radius rounded-sm">sm</div>
+  <div class="doc-radius rounded-md">md</div>
+  <div class="doc-radius rounded-lg">lg</div>
+  <div class="doc-radius rounded-xl">xl</div>
+  <div class="doc-radius rounded-full">full</div>
+</div>
+
+## Named ladder and sides
+
+The named ladder is geometric and includes side variants:
+
+| Size | Class | Value |
+|---|---|---|
+| `zero` | `radius-zero` | `0` |
+| `small` | `radius-small` | `4px` |
+| `base` | `radius-base` | `8px` |
+| `large` | `radius-large` | `20px` |
+| `circle` | `radius-circle` | `100%` |
+
+Combine a size with a side: `radius-t-*`, `radius-r-*`, `radius-b-*`, `radius-l-*`,
+and the corners `radius-tl-*`, `radius-tr-*`, `radius-bl-*`, `radius-br-*`.
+
+```html
+<div class="radius-large">All corners</div>
+<div class="radius-t-large">Top corners only</div>
+<div class="radius-br-circle">One round corner</div>
+```
+
+Responsive: `radius-md-large`, `radius-tl-md-small`, `radius-b-lg-circle`. The
+breakpoint goes after the side.
+
+## Knob and logical properties
+
+The semantic `rounded-*` classes set all four corners and read the `--radius`
+knob. For one corner in your own CSS, use the logical properties:
+
+```css
+.panel {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+```
+
+## Nesting
+
+Nesting matters. A rounded card with an image inside needs `overflow-hidden` or
+the `frame` primitive, otherwise the image corners stay square:
+
+```html
+<article class="border rounded-lg overflow-hidden">
+  <div class="frame" style="--frame-ratio: 16 / 9">
+    <img src="…" alt="…" />
+  </div>
+  <div class="p-4">…</div>
+</article>
+```
+
+See [Border](../border/) for the edge and [Shadow](../shadow/) for elevation.

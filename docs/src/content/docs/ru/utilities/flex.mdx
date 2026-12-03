@@ -1,0 +1,73 @@
+---
+title: Flex
+description: Направление и перенос flex, рост и сжатие, а также шорткат flex-center.
+---
+
+Утилиты flex формируют flex-контейнер и его детей: направление главной оси,
+перенос элементов и то, как они растут или сжимаются. Сначала задайте
+`display` через `d-flex`, `flex` или `d-inline-flex`.
+
+Выравнивание и отступы — отдельные семейства: см. [Выравнивание](../alignment/)
+для `justify-*` и `align-*`, и [Gap](../gap/) для `gap-*`.
+
+## Направление и перенос
+
+| Класс | `flex-direction` |
+|---|---|
+| `flex-row` | `row` |
+| `flex-row-reverse` | `row-reverse` |
+| `flex-column` | `column` |
+| `flex-column-reverse` | `column-reverse` |
+
+| Класс | `flex-wrap` |
+|---|---|
+| `flex-nowrap` | `nowrap` |
+| `flex-wrap` | `wrap` |
+| `flex-wrap-reverse` | `wrap-reverse` |
+
+Базовые классы переноса есть только в компактном виде; их адаптивные формы
+используют длинный шаблон: `flex-md-wrap`, `flex-lg-nowrap`,
+`flex-xl-wrap-reverse`.
+
+```html
+<div class="d-flex flex-column flex-md-row flex-wrap gap-3">…</div>
+```
+
+Адаптив: `flex-sm-row`, `flex-md-column`, `flex-lg-wrap` и так далее.
+
+## Рост и сжатие
+
+| Класс | Эффект |
+|---|---|
+| `flex-grow-0`, `flex-grow-1` | `flex-grow` |
+| `flex-shrink-0`, `flex-shrink-1` | `flex-shrink` |
+| `flex-1` | `flex: 1 1 0%` |
+| `flex-auto` | `flex: 1 1 auto` |
+| `flex-none` | `flex: none` |
+
+`flex-1`, `flex-auto` и `flex-none` есть только в компактном виде. У
+сгенерированных классов роста адаптивные формы пишутся как `flex-md-grow-1` и
+`flex-md-shrink-0`.
+
+```html
+<div class="d-flex gap-2">
+  <div class="flex-grow-1">Занимает остаток места</div>
+  <div class="flex-shrink-0">Держит свою ширину</div>
+</div>
+```
+
+## Шорткат
+
+`flex-center` — flex-контейнер с центрированием по обеим осям одним классом:
+
+```html
+<div class="flex-center" style="min-block-size: 8rem">По центру</div>
+```
+
+Адаптив: `flex-sm-center` … `flex-2xl-center`.
+
+:::note
+Для стеков, переносящихся кластеров и разбиения на сайдбар без классов
+используйте [layout-примитивы](../../layout/). Они кодируют те же паттерны через
+`gap` и `flex-wrap` и не требуют брейкпоинтов.
+:::

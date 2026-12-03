@@ -1,0 +1,50 @@
+---
+title: Граница
+description: Толщина и цвет границы, а также выбор между границей и тенью.
+---
+
+Граница отделяет поверхность от того, что за ней. Она выживает в тёмной теме,
+где чёрная тень исчезает, и требует меньше работы отрисовки, чем тень.
+
+## Классы
+
+| Класс | Эффект |
+|---|---|
+| `border` | `1px solid var(--nc-border)` |
+| `border-2` / `border-4` | Шире, цвет тот же |
+| `border-0` | Убирает ширину |
+| `border-default` | Возвращает цвет `--nc-border` |
+| `border-accent` | Использует `--nc-accent` |
+| `border-transparent` | Сохраняет ширину, скрывает линию |
+
+```html
+<div class="border rounded-lg p-4">1px border</div>
+<div class="border-2 rounded-lg p-4">2px border</div>
+<div class="border-4 rounded-lg p-4">4px border</div>
+<div class="border-0 bg-accent text-accent-contrast rounded-lg p-4">No border</div>
+```
+
+Голый класс `border` — значение по умолчанию. Берите `border-2` или `border-4`
+для намеренной рамки, а `border-0` — чтобы убрать границу, унаследованную от
+компонента.
+
+## Граница или тень
+
+Поверхности обычно нужна либо граница, либо тень, но не обе в полную силу:
+
+```html
+<div class="bg-surface-raised border rounded-lg p-4">Flat surface</div>
+<div class="bg-surface-raised rounded-lg shadow-sm p-4">Raised surface</div>
+<div class="bg-surface-raised border rounded-lg shadow-xs p-4">Quiet raised surface</div>
+```
+
+Берите границу, когда поверхность встроена в страницу, когда нужен чёткий край в
+тёмной теме или когда макет не должен сдвигаться при изменении контента. Тень —
+когда элемент действительно парит над страницей. Шкала высоты — в разделе
+[Тень](../shadow/), скругления — в [Радиус](../radius/).
+
+## Адаптивные границы
+
+У толщины и цвета границы нет вариантов для брейкпоинтов. Граница, которая
+меняется вместе с вьюпортом, — редкость; пишите её в media query или в классе
+компонента.

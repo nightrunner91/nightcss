@@ -1,0 +1,82 @@
+---
+title: Margin
+description: Внешние отступы, автоцентрирование и шкала 4px.
+---
+
+Утилиты margin идут от `0` до `24` по той же шкале 4px, что и padding.
+`--nc-space-4` — это `1rem`, поэтому `m-4` — один rem margin во всех
+направлениях.
+
+## Классы
+
+| Шаблон класса | Свойство |
+|---|---|
+| `m-0` … `m-24` | `margin` |
+| `mx-*` | `margin-inline` |
+| `my-*` | `margin-block` |
+| `mt-*` | `margin-top` |
+| `mr-*` | `margin-right` |
+| `mb-*` | `margin-bottom` |
+| `ml-*` | `margin-left` |
+
+```html
+<div class="m-0">Без margin</div>
+<div class="mx-auto">По центру за счёт inline-margin</div>
+<div class="mb-4">Отступ снизу</div>
+```
+
+## Авто-отступы
+
+Авто-отступы: `m-auto`, `mx-auto`, `my-auto`, `mt-auto`, `mr-auto`, `mb-auto` и
+`ml-auto`. `mx-auto` на блоке с ограниченной шириной — обычный способ
+центрирования:
+
+```html
+<main class="mx-auto max-w-50">Контент по центру</main>
+```
+
+`mt-auto` — частый способ прижать футер к низу flex-колонки:
+
+```html
+<div class="d-flex flex-column" style="min-block-size: 16rem">
+  <p>Контент</p>
+  <footer class="mt-auto">Футер</footer>
+</div>
+```
+
+## Knob и адаптивный margin
+
+Семейство читает `--m`, поэтому один экземпляр может использовать разовое
+значение:
+
+```html
+<div class="m-4" style="--m: 37px">Разовый margin</div>
+```
+
+Адаптивные формы есть у `m-*`, `mx-*`, `my-*` и авто-отступов:
+
+```html
+<div class="mx-2 mx-lg-auto">По центру с 1024px</div>
+```
+
+Отдельные стороны (`mt-*`, `mr-*`, `mb-*`, `ml-*`) — только базовые; напишите
+media query, когда одной стороне действительно нужно меняться.
+
+## Когда margin, а когда gap
+
+Предпочитайте `gap` у flex- или grid-родителя margin'ам на детях. Gap
+принадлежит раскладке, переживает перенос и не схлопывается. Берите
+[Вертикальный ритм](../space-between/), когда дети — текст или простой
+вертикальный список.
+
+Отрицательных классов отступов нет. Когда поверхность должна выйти за padding
+родителя, используйте отрицательный margin в своём CSS:
+
+```css
+.full-bleed {
+  inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+```
+
+Для внутренних отступов см. [Padding](../padding/).

@@ -1,0 +1,52 @@
+---
+title: Смещения
+description: Полные inset'ы и смещения по краям на шкале 4px.
+---
+
+Утилиты inset двигают позиционированный элемент. Используйте их вместе с
+`relative`, `absolute`, `fixed` или `sticky` со страницы [Position](../position/).
+
+## Полные inset'ы
+
+| Класс | Эффект |
+|---|---|
+| `inset-0` | `inset: 0` |
+| `inset-x-0` | `inset-inline: 0` |
+| `inset-y-0` | `inset-block: 0` |
+
+Эти классы закрывают случаи full-bleed и полной высоты. Для конкретного края
+используйте классы смещений ниже.
+
+## Смещения
+
+| Шаблон класса | Свойство |
+|---|---|
+| `top-0` … `top-24`, `top-auto` | `top` |
+| `right-*` | `right` |
+| `bottom-*` | `bottom` |
+| `left-*` | `left` |
+
+Все четыре читают knob `--inset` и используют шкалу 4px:
+
+```html
+<div class="absolute top-4 left-4">Бейдж в углу</div>
+<div class="absolute top-0 left-0" style="--inset: 0.5rem">То же, разово</div>
+```
+
+Полноценный оверлей — это `absolute inset-0`:
+
+```html
+<article class="relative">
+  <img src="…" alt="…" />
+  <div class="absolute inset-0" style="background: rgb(0 0 0 / 0.4)"></div>
+</article>
+```
+
+## Физические и логические края
+
+Смещения — физические свойства, а не логические. На странице с письмом справа
+налево `left-4` всё равно означает физический левый край; когда направление
+важно, пишите `inset-inline-start` в своём CSS.
+
+Смещения — только базовые. Адаптивное смещение достаточно редко, и media query
+понятнее очередной матрицы классов.

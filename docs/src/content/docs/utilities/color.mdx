@@ -1,18 +1,18 @@
 ---
-title: Color & Gradients
-description: Semantic roles, the named palette, tints and shades, and gradients built from tokens.
+title: Color
+description: Semantic roles, the named palette, shades, and mixing colours.
 ---
 
-Color comes in two layers. Semantic roles describe what a colour is for —
-accent, surface, text, border — and follow the light/dark theme. The named palette
-is a fixed set of colours for cases that need a specific hue: charts, illustrations,
-status chips, or a brand accent that is not the primary one.
+Colour comes in two layers. Semantic roles describe what a colour is for —
+accent, surface, text, border — and follow the light/dark theme. The named
+palette is a fixed set of colours for cases that need a specific hue: charts,
+illustrations, status chips, or a brand accent that is not the primary one.
 
 Both are `--nc-*` tokens, so either can be overridden at runtime.
 
 :::note
-The token list is in [Design Tokens](../../tokens/). This page is about using colour,
-not memorising it.
+The token list is in [Design Tokens](../../tokens/). This page is about using
+colour, not memorising it.
 :::
 
 ## Semantic roles
@@ -189,7 +189,7 @@ mixed colour when the text inside should stay crisp.
 
 Do not use `opacity` to make text quieter; it lowers contrast for everything
 inside. Use `text-muted` or a mixed text colour instead. See
-[Opacity & Rotation](../effects/) for the scale.
+[Opacity](../opacity/) for the scale.
 
 ## SVG colour
 
@@ -205,153 +205,13 @@ surrounding text, use `currentColor` and set the text colour on the parent:
 </a>
 ```
 
-## Gradients
-
-Four named gradients ship as classes. Each reads a `--nc-gradient-*` token, so a
-theme override re-tints it.
-
-| Class | Shape |
-|---|---|
-| `gradient-primary_success` | `145deg`, primary → success |
-| `gradient-primary-light-3_primary` | top → bottom, primary → light primary |
-| `gradient-red_yellow_blue` | left → right, red → yellow → blue |
-| `gradient-info_transparent` | `90deg`, info → transparent |
-
-```html
-<div class="gradient-primary_success" style="min-height: 6rem"></div>
-```
-
-Override one instance with `--gradient`, or redefine its token:
-
-```css
-.hero {
-  --nc-gradient-primary-success: linear-gradient(135deg, var(--nc-accent), var(--nc-info));
-}
-```
-
-For anything else, build the gradient from tokens. Direction, stops, and
-dark-mode behaviour are design decisions worth seeing in your stylesheet.
-
-### A soft accent wash
-
-<div class="doc-gradient doc-gradient--tall" style="background: linear-gradient(135deg, color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)), var(--nc-surface) 62%); margin-block: var(--nc-space-4)"></div>
-
-```css
-.hero {
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)),
-    var(--nc-surface) 62%
-  );
-}
-```
-
-The mix keeps the accent from overwhelming the page. Use a stronger mix for a
-promo panel, a weaker one for a page header.
-
-### A surface sheen
-
-```css
-.panel {
-  background: linear-gradient(
-    to bottom,
-    var(--nc-surface-raised),
-    var(--nc-surface)
-  );
-}
-```
-
-This reads as a subtle material change rather than a "gradient", and both stops
-are tokens, so it works in both themes.
-
-### Gradient text
-
-Set the text colour to transparent **only** when `background-clip: text` is
-supported, and keep a solid fallback:
-
-```css
-.gradient-text {
-  color: var(--nc-accent);
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .gradient-text {
-    background: linear-gradient(
-      90deg,
-      var(--nc-accent),
-      color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-```
-
-<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
-  <span class="doc-gradient-text" style="background: linear-gradient(90deg, var(--nc-accent), color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))); -webkit-background-clip: text; background-clip: text; color: transparent">Gradient text</span>
-</div>
-
-Keep gradient text for short display lines. It lowers contrast and is hard to read
-at body sizes.
-
-### An image scrim
-
-```html
-<div class="relative overflow-hidden rounded-lg" style="aspect-ratio: 16 / 9">
-  <img src="…" alt="…" style="inline-size: 100%; block-size: 100%; object-fit: cover" />
-  <div class="absolute inset-0" style="background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent 62%)"></div>
-  <p class="absolute" style="inset-block-end: 1rem; inset-inline: 1rem; color: white">Text over a scrim</p>
-</div>
-```
-
-The scrim is what makes white text legible. Do not put text directly on a busy
-photo and hope.
-
-### A radial glow
-
-```css
-.glow {
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      color-mix(in oklch, var(--nc-accent) 28%, transparent),
-      transparent 58%
-    ),
-    var(--nc-surface);
-}
-```
-
-### A gradient border
-
-```css
-.gradient-border {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--nc-surface), var(--nc-surface)) padding-box,
-    linear-gradient(90deg, var(--nc-accent), transparent) border-box;
-}
-```
-
-## Theming
-
-Every example above reads `--nc-accent`, so overriding the accent re-themes it:
-
-```html
-<div style="--nc-accent: oklch(62% 0.19 25)">
-  <div class="gradient-primary_success">…</div>
-</div>
-```
-
-See [Theming](../../theming/) for the full override model.
-
 ## Accessibility
 
-- Do not put body text on a gradient without a solid scrim or a solid panel.
-- Check contrast against the lightest and darkest stop, not the average.
-- `text-accent` on `bg-surface` is not automatically accessible; the default
-  accent is tuned for links, not for small text on every surface.
 - Do not use colour alone to convey state. Pair it with text, an icon, or a
   border.
+- `text-accent` on `bg-surface` is not automatically accessible; the default
+  accent is tuned for links, not for small text on every surface.
+- Check contrast in both themes, not just the one you are looking at.
 - `color-mix()` and `light-dark()` are modern CSS; keep a meaningful fallback for
   critical UI.
+- For gradients built from these tokens, see [Gradients](../gradients/).

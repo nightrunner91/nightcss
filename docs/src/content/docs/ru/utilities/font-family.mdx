@@ -1,0 +1,50 @@
+---
+title: Шрифтовые семейства
+description: Sans, mono и три ролевых алиаса.
+---
+
+Утилиты семейства шрифта переключают гарнитуру, читая токен. Шрифт они не
+загружают; загрузка — дело вашего `@font-face` и слоя токенов.
+
+## Классы
+
+| Класс | Токен |
+|---|---|
+| `font-sans` | `--nc-font-sans` |
+| `font-mono` | `--nc-font-mono` |
+| `font-base` | `--nc-font-base` |
+| `font-headings` | `--nc-font-headings` |
+| `font-displays` | `--nc-font-displays` |
+
+Три ролевых алиаса по умолчанию указывают на sans-стек. Переопределите их, чтобы
+подключить display-шрифт, не меняя основной:
+
+```css
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --nc-font-sans: "Inter", system-ui, sans-serif;
+  --nc-font-headings: "Inter Display", "Inter", sans-serif;
+}
+```
+
+```html
+<p class="font-sans">Основной текст</p>
+<code class="font-mono">const name = "NightCSS";</code>
+<h2 class="font-headings">Заголовок в заголовочной гарнитуре</h2>
+```
+
+## Рекомендации
+
+- `font-mono` — для кода, идентификаторов и табличных значений, а не для целых
+  абзацев.
+- Держите число семейств небольшим. Одного sans, одного mono и, по желанию,
+  одного display-шрифта хватает большинству интерфейсов.
+- У семейства шрифта нет вариантов для брейкпоинтов. Другая гарнитура на
+  брейкпоинте — редкость, и её лучше выразить в стиле компонента.
+- Используйте `font-display: swap`, чтобы текст читался до загрузки веб-шрифта.

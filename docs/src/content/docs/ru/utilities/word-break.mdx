@@ -1,0 +1,39 @@
+---
+title: Перенос слов
+description: Перенос длинных слов, URL и неразрывных строк.
+---
+
+Утилиты переноса слов задают `word-break`. Это последняя линия обороны против
+длинного URL или неразрывного идентификатора, которые растягивают макет шире
+контейнера.
+
+## Классы
+
+| Класс | `word-break` |
+|---|---|
+| `word-break-normal` | `normal` |
+| `word-break-break-all` | `break-all` |
+| `word-break-keep-all` | `keep-all` |
+| `word-break-break-word` | `break-word` |
+
+```html
+<p class="word-break-break-all">https://example.com/a/very/long/path/that/does/not/fit</p>
+```
+
+## Адаптивный перенос слов
+
+```html
+<p class="word-break-normal word-break-md-break-word">Переносится только на узком экране</p>
+```
+
+Адаптивно: `word-break-sm-break-all` … `word-break-2xl-keep-all`.
+
+## Рекомендации
+
+- `break-all` может разорвать слово на любом символе. Используйте его для кода,
+  хешей и URL, но не для обычного текста.
+- `break-word` переносит слово, только когда оно иначе вылезло бы за границы; это
+  более мягкий вариант для пользовательского текста.
+- `keep-all` запрещает переносы между CJK-символами. Это не общий переключатель
+  «не переносить»; для этого используйте [White Space](../white-space/).
+- Для одной строки с многоточием используйте [Truncation](../truncation/).

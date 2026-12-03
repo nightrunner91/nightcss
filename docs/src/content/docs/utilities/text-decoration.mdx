@@ -1,0 +1,38 @@
+---
+title: Text Decoration
+description: Underline, line-through, and none.
+---
+
+Decoration utilities set `text-decoration`. They are most useful for links,
+struck-through prices, and removing an inherited line.
+
+## Classes
+
+| Class | `text-decoration` |
+|---|---|
+| `text-underline` | `underline` |
+| `text-line-through` | `line-through` |
+| `text-none` | `none` |
+
+```html
+<p class="text-underline">Linked text</p>
+<p class="text-line-through">Old price</p>
+<a href="#" class="text-none">Custom link style</a>
+```
+
+## Responsive decoration
+
+```html
+<a class="text-none text-md-underline" href="#">Underlined on wider screens</a>
+```
+
+Responsive: `text-sm-underline` … `text-2xl-none`.
+
+## Guidance
+
+- Underlines are the most reliable link cue. If you remove one with `text-none`,
+  replace it with another signal: weight, colour, or an icon.
+- `line-through` alone can be ambiguous. Pair it with a label such as "was" or a
+  reduced opacity; do not rely on colour alone.
+- The base layer already handles link decoration. Use these classes for one-off
+  changes, not to restyle every link.

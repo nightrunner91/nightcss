@@ -1,6 +1,6 @@
 ---
-title: Цвет и градиенты
-description: Семантические роли, именованная палитра, оттенки и градиенты из токенов.
+title: Цвет
+description: Семантические роли, именованная палитра, оттенки и смешивание цветов.
 ---
 
 У цвета два слоя. Семантические роли описывают, для чего цвет нужен — accent,
@@ -41,8 +41,8 @@ surface, text, border — и следуют светлой/тёмной теме
 не всегда белый — в тёмной теме accent светлее, а контрастный цвет тёмный.
 
 ```html
-<button class="bg-accent text-accent-contrast rounded-md border-0 p-2">Сохранить</button>
-<p class="text-muted">Вторичный текст остаётся на поверхности, а не на accent.</p>
+<button class="bg-accent text-accent-contrast rounded-md border-0 p-2">Save</button>
+<p class="text-muted">Secondary copy stays on the surface, not on the accent.</p>
 ```
 
 ## Именованная палитра
@@ -97,10 +97,10 @@ surface, text, border — и следуют светлой/тёмной теме
 
 ```html
 <div class="bg-primary">primary</div>
-<div class="bg-primary-light-3">светлее</div>
-<div class="bg-primary-dark-3">темнее</div>
-<div class="clr-secondary-light-2">текст</div>
-<div class="fill-success-dark-4">иконка</div>
+<div class="bg-primary-light-3">lighter</div>
+<div class="bg-primary-dark-3">darker</div>
+<div class="clr-secondary-light-2">text</div>
+<div class="fill-success-dark-4">icon</div>
 ```
 
 Оттенки считаются в рантайме через `color-mix(in oklch, …)`, поэтому следуют за
@@ -150,17 +150,17 @@ Knob'ы: `--bg`, `--clr`, `--fill`.
 Несколько полезных паттернов:
 
 ```css
-/* Заливка при наведении для тихой кнопки */
+/* Hover fill for a quiet button */
 .button:hover {
   background: color-mix(in oklch, var(--nc-accent) 10%, var(--nc-surface));
 }
 
-/* Выбранная строка */
+/* Selected row */
 .row-selected {
   background: color-mix(in oklch, var(--nc-accent) 12%, transparent);
 }
 
-/* Мягкая граница */
+/* Soft border */
 .panel {
   border-color: color-mix(in oklch, var(--nc-accent) 30%, var(--nc-border));
 }
@@ -183,13 +183,13 @@ Knob'ы: `--bg`, `--clr`, `--fill`.
 
 ```html
 <button class="bg-accent text-accent-contrast rounded-md border-0 p-2" style="opacity: 0.5">
-  Недоступное действие
+  Disabled action
 </button>
 ```
 
 Не используйте `opacity`, чтобы сделать текст тише: она снижает контраст всего
 внутри. Берите `text-muted` или смешанный цвет текста. Шкала — в разделе
-[Прозрачность и поворот](../effects/).
+[Прозрачность](../opacity/).
 
 ## Цвет SVG
 
@@ -202,158 +202,16 @@ Knob'ы: `--bg`, `--clr`, `--fill`.
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
     <circle cx="8" cy="8" r="6" />
   </svg>
-  Accent-иконка
+  Accent icon
 </a>
 ```
 
-## Градиенты
-
-Четыре именованных градиента поставляются классами. Каждый читает токен
-`--nc-gradient-*`, поэтому переопределение темы перекрашивает его.
-
-| Класс | Форма |
-|---|---|
-| `gradient-primary_success` | `145deg`, primary → success |
-| `gradient-primary-light-3_primary` | сверху вниз, primary → светлый primary |
-| `gradient-red_yellow_blue` | слева направо, red → yellow → blue |
-| `gradient-info_transparent` | `90deg`, info → transparent |
-
-```html
-<div class="gradient-primary_success" style="min-height: 6rem"></div>
-```
-
-Переопределите один экземпляр через `--gradient` или его токен:
-
-```css
-.hero {
-  --nc-gradient-primary-success: linear-gradient(135deg, var(--nc-accent), var(--nc-info));
-}
-```
-
-Для всего остального соберите градиент из токенов. Направление, стопы и
-поведение в тёмной теме — дизайнерские решения, которые стоит видеть в своём
-stylesheet.
-
-### Мягкая акцентная заливка
-
-<div class="doc-gradient doc-gradient--tall" style="background: linear-gradient(135deg, color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)), var(--nc-surface) 62%); margin-block: var(--nc-space-4)"></div>
-
-```css
-.hero {
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)),
-    var(--nc-surface) 62%
-  );
-}
-```
-
-Смесь не даёт акценту перегрузить страницу. Для промо-панели берите сильнее, для
-шапки страницы — слабее.
-
-### Блик поверхности
-
-```css
-.panel {
-  background: linear-gradient(
-    to bottom,
-    var(--nc-surface-raised),
-    var(--nc-surface)
-  );
-}
-```
-
-Это читается как едва заметная смена материала, а не «градиент», и работает в
-обеих темах, потому что оба стопа — токены.
-
-### Текст с градиентом
-
-Делайте цвет текста прозрачным **только** при поддержке `background-clip: text`
-и оставляйте сплошной фолбэк:
-
-```css
-.gradient-text {
-  color: var(--nc-accent);
-}
-
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .gradient-text {
-    background: linear-gradient(
-      90deg,
-      var(--nc-accent),
-      color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-```
-
-<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
-  <span class="doc-gradient-text" style="background: linear-gradient(90deg, var(--nc-accent), color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))); -webkit-background-clip: text; background-clip: text; color: transparent">Gradient text</span>
-</div>
-
-Оставляйте градиентный текст для коротких display-строк. Он снижает контраст и
-плохо читается в основном размере.
-
-### Затемнение изображения
-
-```html
-<div class="relative overflow-hidden rounded-lg" style="aspect-ratio: 16 / 9">
-  <img src="…" alt="…" style="inline-size: 100%; block-size: 100%; object-fit: cover" />
-  <div class="absolute inset-0" style="background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent 62%)"></div>
-  <p class="absolute" style="inset-block-end: 1rem; inset-inline: 1rem; color: white">Текст поверх затемнения</p>
-</div>
-```
-
-Затемнение делает белый текст читаемым. Не кладите текст прямо на пёстрое фото.
-
-### Радиальное свечение
-
-```css
-.glow {
-  background:
-    radial-gradient(
-      circle at 30% 20%,
-      color-mix(in oklch, var(--nc-accent) 28%, transparent),
-      transparent 58%
-    ),
-    var(--nc-surface);
-}
-```
-
-### Градиентная граница
-
-```css
-.gradient-border {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--nc-surface), var(--nc-surface)) padding-box,
-    linear-gradient(90deg, var(--nc-accent), transparent) border-box;
-}
-```
-
-## Темизация
-
-Каждый пример выше читает `--nc-accent`, поэтому переопределение акцента меняет
-и его:
-
-```html
-<div style="--nc-accent: oklch(62% 0.19 25)">
-  <div class="gradient-primary_success">…</div>
-</div>
-```
-
-Полная модель переопределения — в [Темах](../../theming/).
-
 ## Доступность
 
-- Не кладите основной текст на градиент без плотного затемнения или панели.
-- Проверяйте контраст по самому светлому и самому тёмному стопу, а не по
-  среднему.
+- Не передавайте состояние только цветом. Добавьте текст, иконку или границу.
 - `text-accent` на `bg-surface` не обязательно доступен; акцент по умолчанию
   настроен для ссылок, а не для мелкого текста на любой поверхности.
-- Не передавайте состояние только цветом. Добавьте текст, иконку или границу.
+- Проверяйте контраст в обеих темах, а не только в той, на которую смотрите.
 - `color-mix()` и `light-dark()` — современный CSS; для критичного UI держите
   осмысленный фолбэк.
+- Градиенты из этих токенов — в разделе [Градиенты](../gradients/).

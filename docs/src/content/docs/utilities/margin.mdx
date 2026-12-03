@@ -1,0 +1,80 @@
+---
+title: Margin
+description: Outer spacing, auto centering, and the 4px scale.
+---
+
+Margin utilities run `0` through `24` on the same 4px scale as padding.
+`--nc-space-4` is `1rem`, so `m-4` is one rem of margin in every direction.
+
+## Classes
+
+| Class pattern | Property |
+|---|---|
+| `m-0` … `m-24` | `margin` |
+| `mx-*` | `margin-inline` |
+| `my-*` | `margin-block` |
+| `mt-*` | `margin-top` |
+| `mr-*` | `margin-right` |
+| `mb-*` | `margin-bottom` |
+| `ml-*` | `margin-left` |
+
+```html
+<div class="m-0">No margin</div>
+<div class="mx-auto">Centered by inline margins</div>
+<div class="mb-4">Space below</div>
+```
+
+## Auto margins
+
+Auto margins are `m-auto`, `mx-auto`, `my-auto`, `mt-auto`, `mr-auto`,
+`mb-auto`, and `ml-auto`. `mx-auto` on a width-capped block is the usual
+centering trick:
+
+```html
+<main class="mx-auto max-w-50">Centered content</main>
+```
+
+`mt-auto` is the common way to push a footer to the bottom of a flex column:
+
+```html
+<div class="d-flex flex-column" style="min-block-size: 16rem">
+  <p>Content</p>
+  <footer class="mt-auto">Footer</footer>
+</div>
+```
+
+## Knob and responsive margin
+
+The family reads `--m`, so one instance can use a one-off value:
+
+```html
+<div class="m-4" style="--m: 37px">One-off margin</div>
+```
+
+Responsive forms exist for `m-*`, `mx-*`, `my-*`, and the auto margins:
+
+```html
+<div class="mx-2 mx-lg-auto">Centered from 1024px</div>
+```
+
+Individual sides (`mt-*`, `mr-*`, `mb-*`, `ml-*`) are base-only; write a media
+query when one side really needs to change.
+
+## When to use margin and when to use gap
+
+Prefer `gap` on a flex or grid parent over margins on children. A gap belongs to
+the layout, survives wrapping, and cannot collapse. Reach for
+[Space Between](../space-between/) when the children are prose or a plain
+vertical list.
+
+There are no negative spacing classes. When a surface has to escape its parent's
+padding, use a negative margin in your own CSS:
+
+```css
+.full-bleed {
+  inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+```
+
+For inner spacing, see [Padding](../padding/).

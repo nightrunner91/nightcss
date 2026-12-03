@@ -1,0 +1,45 @@
+---
+title: Tracking
+description: Letter spacing classes and the compact tracking aliases.
+---
+
+Tracking utilities set `letter-spacing`. Large text usually needs tighter
+tracking; small text usually needs more.
+
+## Classes
+
+| Class | `letter-spacing` |
+|---|---|
+| `spacing-normal` | `normal` |
+| `spacing-tight` | `-0.05em` |
+| `spacing-wide` | `0.1em` |
+| `spacing-wider` | `0.5em` |
+
+Compact aliases: `tracking-tighter`, `tracking-tight`, `tracking-normal`,
+`tracking-wide`, `tracking-wider`, `tracking-widest`.
+
+```html
+<h2 class="spacing-tight">Large heading</h2>
+<p class="spacing-wider text-xs font-weight-500">OVERLINE</p>
+```
+
+The class reads `--spacing`:
+
+```html
+<h1 class="spacing-tight" style="--spacing: -0.02em">One-off tracking</h1>
+```
+
+## Responsive tracking
+
+```html
+<h2 class="spacing-wide spacing-md-tight">Wide over a narrow viewport</h2>
+```
+
+Responsive: `spacing-sm-tight` … `spacing-2xl-wider`.
+
+## Guidance
+
+- Tighten display type slightly; a hero set at default tracking often looks
+  loose.
+- Open up small uppercase labels so they stay legible.
+- Avoid wide tracking on body copy: it slows reading and makes lines longer.

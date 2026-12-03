@@ -1,0 +1,45 @@
+---
+title: Трекинг
+description: Классы межбуквенного интервала и компактные алиасы трекинга.
+---
+
+Утилиты трекинга задают `letter-spacing`. Крупному тексту обычно нужен более
+плотный трекинг, мелкому — более широкий.
+
+## Классы
+
+| Класс | `letter-spacing` |
+|---|---|
+| `spacing-normal` | `normal` |
+| `spacing-tight` | `-0.05em` |
+| `spacing-wide` | `0.1em` |
+| `spacing-wider` | `0.5em` |
+
+Компактные алиасы: `tracking-tighter`, `tracking-tight`, `tracking-normal`,
+`tracking-wide`, `tracking-wider`, `tracking-widest`.
+
+```html
+<h2 class="spacing-tight">Крупный заголовок</h2>
+<p class="spacing-wider text-xs font-weight-500">НАДЗАГОЛОВОК</p>
+```
+
+Класс читает `--spacing`:
+
+```html
+<h1 class="spacing-tight" style="--spacing: -0.02em">Разовый трекинг</h1>
+```
+
+## Адаптивный трекинг
+
+```html
+<h2 class="spacing-wide spacing-md-tight">Широко на узком вьюпорте</h2>
+```
+
+Адаптивно: `spacing-sm-tight` … `spacing-2xl-wider`.
+
+## Рекомендации
+
+- Слегка уплотняйте display-тип: hero со значением трекинга по умолчанию часто
+  выглядит разреженным.
+- Разряжайте мелкие заглавные подписи, чтобы они оставались читаемыми.
+- Не разряжайте основной текст: это замедляет чтение и удлиняет строки.

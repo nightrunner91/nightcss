@@ -74,20 +74,67 @@ description: Справочник классов — семейства утил
 
 ## Карта семейств
 
-У каждого семейства своя страница: полный список классов, токены и живые примеры.
+У каждой утилиты своя страница. Страницы сгруппированы по темам — раскладка,
+типографика, цвет, поверхности, эффекты — но каждая документирует одно семейство:
+полный список классов, токены и живые примеры.
 
-| Семейство | Страница | Также пишется как | Брейкпоинты |
+### Раскладка
+
+| Утилита | Страница | Также пишется как | Брейкпоинты |
 |---|---|---|---|
-| Display, flex, выравнивание | [Display и Flex](../utilities/display-and-flex/) | `flex`, `items-*`, `justify-*` | Да |
-| Сетка и row/col | [Сетка](../utilities/grid/) | `grid`, `grid-cols-*`, `col-span-*` | Только row/col |
-| Отступы и смещения | [Отступы](../utilities/spacing/) | `p-*`, `m-*` | Сокращения |
-| Ширина и высота | [Размеры](../utilities/sizing/) | `w-full`, `h-screen` | Да |
-| Позиция и z-index | [Позиция и Z-index](../utilities/position/) | `relative`, `inset-0` | Да |
-| Шкала и текст | [Типографика](../utilities/typography/) | `text-lg`, `leading-*`, `tracking-*` | Текстовые семейства |
-| Цвет и градиенты | [Цвет и градиенты](../utilities/color-gradients/) | `bg-surface`, `text-muted` | Нет |
-| Границы, радиус, тени | [Границы, радиус и тени](../utilities/surfaces/) | `border`, `rounded-*`, `shadow-*` | Радиус |
-| Прозрачность и поворот | [Прозрачность и поворот](../utilities/effects/) | — | Только opacity |
-| Переходы и кривые | [Движение](../utilities/motion/) | — | Нет |
+| Display | [Display](../utilities/display/) | `d-*` | Да |
+| Направление, перенос и рост flex | [Flex](../utilities/flex/) | `flex-*` | Да |
+| Выравнивание по осям | [Выравнивание](../utilities/alignment/) | `justify-*`, `items-*`, `align-*` | Да |
+| Gap | [Gap](../utilities/gap/) | `gap-*` | Нет |
+| Нативная сетка и row/col | [Сетка](../utilities/grid/) | `grid`, `grid-cols-*`, `col-span-*` | Только row/col |
+| Padding | [Padding](../utilities/padding/) | `p-*`, `px-*`, `py-*` | Сокращения |
+| Margin | [Margin](../utilities/margin/) | `m-*`, `mx-auto` | Сокращения и auto |
+| Промежутки | [Промежутки](../utilities/space-between/) | `space-y-*` | Нет |
+| Ширина, высота, min/max | [Размеры](../utilities/sizing/) | `w-full`, `h-screen` | Проценты и viewport |
+| Позиция | [Позиция](../utilities/position/) | `relative`, `absolute` | Да |
+| Inset и смещения | [Смещения](../utilities/inset/) | `inset-0`, `top-*` | Нет |
+| Z-index | [Z-index](../utilities/z-index/) | `z-plus-*`, `z-minus-*` | Да |
+
+### Типографика
+
+| Утилита | Страница | Также пишется как | Брейкпоинты |
+|---|---|---|---|
+| Шкала и заголовки | [Шкала текста](../utilities/type-scale/) | `text-lg`, `h1`–`h6`, `display-*` | Нет |
+| Начертание | [Начертание](../utilities/weight/) | `font-weight-*` | Да |
+| Интерлиньяж | [Интерлиньяж](../utilities/line-height/) | `leading-*` | Да |
+| Межбуквенное расстояние | [Трекинг](../utilities/tracking/) | `tracking-*` | Да |
+| Выравнивание текста | [Выравнивание текста](../utilities/text-alignment/) | `text-center`, `text-end` | Да |
+| Трансформация текста | [Трансформация текста](../utilities/text-transform/) | `text-uppercase` | Да |
+| Декорация текста | [Декорация текста](../utilities/text-decoration/) | `text-underline` | Да |
+| Пробелы | [Пробелы](../utilities/white-space/) | `white-space-*` | Да |
+| Перенос слов | [Перенос слов](../utilities/word-break/) | `word-break-*` | Да |
+| Обрезка | [Обрезка](../utilities/truncation/) | `text-truncate`, `truncate` | Нет |
+| Стиль шрифта | [Стиль шрифта](../utilities/font-style/) | `font-italic` | Да |
+| Шрифтовые семейства | [Шрифтовые семейства](../utilities/font-family/) | `font-sans`, `font-mono` | Нет |
+| Списки | [Списки](../utilities/lists/) | `list-unstyled` | Нет |
+
+### Цвет
+
+| Утилита | Страница | Также пишется как | Брейкпоинты |
+|---|---|---|---|
+| Семантический и именованный цвет | [Цвет](../utilities/color/) | `bg-surface`, `clr-*`, `fill-*` | Нет |
+| Градиенты | [Градиенты](../utilities/gradients/) | `gradient-*` | Нет |
+
+### Поверхности
+
+| Утилита | Страница | Также пишется как | Брейкпоинты |
+|---|---|---|---|
+| Границы | [Границы](../utilities/border/) | `border`, `border-2` | Нет |
+| Радиус | [Радиус](../utilities/radius/) | `rounded-*`, `radius-*` | Стороны радиуса |
+| Тени | [Тени](../utilities/shadow/) | `shadow-*` | Нет |
+
+### Эффекты и движение
+
+| Утилита | Страница | Также пишется как | Брейкпоинты |
+|---|---|---|---|
+| Прозрачность | [Прозрачность](../utilities/opacity/) | `opacity-*` | Да |
+| Поворот | [Поворот](../utilities/rotation/) | `rotate-*` | Нет |
+| Переходы и кривые | [Движение](../utilities/motion/) | `speed-*`, `timing-*` | Нет |
 
 ## Стили именования
 

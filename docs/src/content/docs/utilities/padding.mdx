@@ -1,0 +1,49 @@
+---
+title: Padding
+description: Inner spacing on the 4px scale, for all sides or one at a time.
+---
+
+Padding utilities run `0` through `24` on the same 4px scale as the
+`--nc-space-*` tokens. `--nc-space-4` is `1rem`, so `p-4` is one rem of padding
+in every direction.
+
+## Classes
+
+| Class pattern | Property |
+|---|---|
+| `p-0` … `p-24` | `padding` |
+| `px-*` | `padding-inline` |
+| `py-*` | `padding-block` |
+| `pt-*` | `padding-top` |
+| `pr-*` | `padding-right` |
+| `pb-*` | `padding-bottom` |
+| `pl-*` | `padding-left` |
+
+```html
+<div class="p-4">One rem all around</div>
+<div class="px-6 py-3">Wider than it is tall</div>
+<div class="pt-0 pb-8">No top padding, two rems at the bottom</div>
+```
+
+## Knob
+
+The family reads `--p`, so a one-off value does not need a new class:
+
+```html
+<div class="p-4" style="--p: 37px">One-off padding</div>
+```
+
+## Responsive padding
+
+The shorthand families accept breakpoint suffixes:
+
+```html
+<div class="p-2 p-md-4 p-lg-6">Grows with the viewport</div>
+```
+
+Responsive forms exist for `p-*`, `px-*`, and `py-*`. Individual sides (`pt-*`,
+`pr-*`, `pb-*`, `pl-*`) are base-only to keep the bundle small; write a media
+query for the rare responsive side.
+
+For outer spacing, see [Margin](../margin/). For space between children, see
+[Gap](../gap/).

@@ -1,0 +1,48 @@
+---
+title: Weight
+description: Font weight classes and the compact aliases.
+---
+
+Weight utilities set `font-weight`. Use them for emphasis and UI labels, not for
+every paragraph.
+
+## Classes
+
+| Class | `font-weight` |
+|---|---|
+| `font-weight-lighter` | `lighter` |
+| `font-weight-bolder` | `bolder` |
+| `font-weight-100` … `font-weight-900` | `100` … `900` |
+
+Compact aliases: `font-normal` (400), `font-medium` (500), `font-semibold` (600),
+`font-bold` (700).
+
+```html
+<p class="font-weight-500">UI label</p>
+<p class="font-weight-700">Emphasis</p>
+```
+
+The weight family reads `--font-weight`:
+
+```html
+<p class="font-weight-500" style="--font-weight: 650">Variable font weight</p>
+```
+
+## Responsive weight
+
+Breakpoints go after the family name:
+
+```html
+<h2 class="font-weight-500 font-weight-md-700">Quiet on small screens</h2>
+```
+
+Responsive: `font-weight-sm-600` … `font-weight-2xl-900`.
+
+## Limits
+
+- A font only has the weights it ships. Requesting `700` from a 400/500 family
+  lets the browser synthesize a heavier face, which often looks muddy.
+- There is no `font-style: normal` utility. To undo `font-italic`, write the
+  property in your CSS; see [Font Style](../font-style/).
+- Use `text-muted` for quieter copy. Weight is not a substitute for colour
+  contrast.

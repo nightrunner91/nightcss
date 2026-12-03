@@ -1,0 +1,80 @@
+---
+title: Радиус
+description: Две лестницы скругления, варианты сторон и вложенность.
+---
+
+Радиус смягчает поверхность. Две лестницы используют одно свойство:
+семантическая шкала, настроенная под интерфейс, и именованная геометрическая с
+вариантами сторон.
+
+## Семантическая лестница
+
+| Токен | Класс | Значение | Для чего |
+|---|---|---|---|
+| `--nc-radius-none` | `rounded-none` | `0` | Таблицы, full-bleed медиа |
+| `--nc-radius-sm` | `rounded-sm` | `0.25rem` | Поля, мелкие чипы, inline-код |
+| `--nc-radius-md` | `rounded-md` | `0.5rem` | Кнопки, поля, пункты меню |
+| `--nc-radius-lg` | `rounded-lg` | `1rem` | Карточки, панели, диалоги |
+| `--nc-radius-xl` | `rounded-xl` | `1.5rem` | Hero-панели, крупные медиа |
+| `--nc-radius-full` | `rounded-full` | `9999px` | Пилюли, аватары, круги |
+
+<div class="doc-grid" style="margin-block: var(--nc-space-4)">
+  <div class="doc-radius rounded-none">none</div>
+  <div class="doc-radius rounded-sm">sm</div>
+  <div class="doc-radius rounded-md">md</div>
+  <div class="doc-radius rounded-lg">lg</div>
+  <div class="doc-radius rounded-xl">xl</div>
+  <div class="doc-radius rounded-full">full</div>
+</div>
+
+## Именованная лестница и стороны
+
+Именованная лестница геометрическая и включает варианты сторон:
+
+| Размер | Класс | Значение |
+|---|---|---|
+| `zero` | `radius-zero` | `0` |
+| `small` | `radius-small` | `4px` |
+| `base` | `radius-base` | `8px` |
+| `large` | `radius-large` | `20px` |
+| `circle` | `radius-circle` | `100%` |
+
+Размер комбинируется со стороной: `radius-t-*`, `radius-r-*`, `radius-b-*`,
+`radius-l-*` и углы `radius-tl-*`, `radius-tr-*`, `radius-bl-*`, `radius-br-*`.
+
+```html
+<div class="radius-large">All corners</div>
+<div class="radius-t-large">Top corners only</div>
+<div class="radius-br-circle">One round corner</div>
+```
+
+Адаптив: `radius-md-large`, `radius-tl-md-small`, `radius-b-lg-circle`.
+Брейкпоинт идёт после стороны.
+
+## Knob и логические свойства
+
+Семантические классы `rounded-*` задают все четыре угла и читают knob `--radius`.
+Для одного угла в своём CSS используйте логические свойства:
+
+```css
+.panel {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+```
+
+## Вложенность
+
+Вложенность важна. Скруглённой карточке с изображением внутри нужен
+`overflow-hidden` или примитив `frame`, иначе углы изображения останутся прямыми:
+
+```html
+<article class="border rounded-lg overflow-hidden">
+  <div class="frame" style="--frame-ratio: 16 / 9">
+    <img src="…" alt="…" />
+  </div>
+  <div class="p-4">…</div>
+</article>
+```
+
+О границе — в разделе [Граница](../border/), о высоте — в [Тень](../shadow/).

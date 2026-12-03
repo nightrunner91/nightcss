@@ -1,0 +1,40 @@
+---
+title: Text Transform
+description: Lowercase, uppercase, and capitalized text.
+---
+
+Transform utilities change the case of rendered text without changing the
+markup. Use them for labels and overlines; keep the underlying copy in its
+natural case.
+
+## Classes
+
+| Class | `text-transform` |
+|---|---|
+| `text-lowercase` | `lowercase` |
+| `text-uppercase` | `uppercase` |
+| `text-capitalize` | `capitalize` |
+
+```html
+<p class="text-uppercase text-xs spacing-wider">FIELD NOTES</p>
+<p class="text-capitalize">a sentence in sentence case</p>
+```
+
+## Responsive transform
+
+```html
+<p class="text-uppercase text-md-lowercase">Uppercase only on small screens</p>
+```
+
+Responsive: `text-sm-uppercase` … `text-2xl-capitalize`.
+
+## Guidance
+
+- Uppercase text needs extra tracking; pair it with `spacing-wider` or
+  `spacing-wide` from [Tracking](../tracking/).
+- Do not uppercase long passages: all-caps slows reading and removes word-shape
+  cues.
+- Screen readers read the DOM text, not the transformed case. Write the copy the
+  way it should be announced, then style the case.
+- `capitalize` only affects the first letter of each word; it cannot fix a name
+  that is deliberately mixed case.

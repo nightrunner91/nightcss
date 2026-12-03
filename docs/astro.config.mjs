@@ -8,6 +8,24 @@ import starlight from '@astrojs/starlight';
 // Astro page at the site root (see src/pages/), not a Starlight template.
 const base = '/nightcss/';
 
+// Old combined pages, kept as redirects so inbound links keep working after the
+// split into one page per utility.
+const utilitiesRedirects = {
+  '/utilities/display-and-flex/': '/utilities/display/',
+  '/utilities/spacing/': '/utilities/padding/',
+  '/utilities/typography/': '/utilities/type-scale/',
+  '/utilities/color-gradients/': '/utilities/color/',
+  '/utilities/surfaces/': '/utilities/border/',
+  '/utilities/effects/': '/utilities/opacity/',
+};
+
+const redirects = Object.fromEntries(
+  Object.entries(utilitiesRedirects).flatMap(([from, to]) => [
+    [from, `${base}${to.slice(1)}`],
+    [`/ru${from}`, `${base}ru/${to.slice(1)}`],
+  ]),
+);
+
 const fontPreloads = ['geist-latin', 'geist-cyrillic', 'geist-mono-latin'].map((name) => ({
   tag: 'link',
   attrs: {
@@ -22,6 +40,7 @@ const fontPreloads = ['geist-latin', 'geist-cyrillic', 'geist-mono-latin'].map((
 export default defineConfig({
   site: 'https://nightrunner91.github.io',
   base,
+  redirects,
   devToolbar: { enabled: false },
   integrations: [
     starlight({
@@ -75,50 +94,129 @@ export default defineConfig({
               label: 'Layout',
               translations: { ru: 'Раскладка' },
               items: [
+                { label: 'Display', translations: { ru: 'Display' }, link: '/utilities/display/' },
+                { label: 'Flex', translations: { ru: 'Flex' }, link: '/utilities/flex/' },
                 {
-                  label: 'Display & Flex',
-                  translations: { ru: 'Display и Flex' },
-                  link: '/utilities/display-and-flex/',
+                  label: 'Alignment',
+                  translations: { ru: 'Выравнивание' },
+                  link: '/utilities/alignment/',
                 },
+                { label: 'Gap', translations: { ru: 'Gap' }, link: '/utilities/gap/' },
                 { label: 'Grid', translations: { ru: 'Сетка' }, link: '/utilities/grid/' },
-                { label: 'Spacing', translations: { ru: 'Отступы' }, link: '/utilities/spacing/' },
+                { label: 'Padding', translations: { ru: 'Padding' }, link: '/utilities/padding/' },
+                { label: 'Margin', translations: { ru: 'Margin' }, link: '/utilities/margin/' },
+                {
+                  label: 'Space Between',
+                  translations: { ru: 'Промежутки' },
+                  link: '/utilities/space-between/',
+                },
                 { label: 'Sizing', translations: { ru: 'Размеры' }, link: '/utilities/sizing/' },
                 {
-                  label: 'Position & Z-index',
-                  translations: { ru: 'Позиция и Z-index' },
+                  label: 'Position',
+                  translations: { ru: 'Позиция' },
                   link: '/utilities/position/',
                 },
+                { label: 'Inset', translations: { ru: 'Смещения' }, link: '/utilities/inset/' },
+                { label: 'Z-index', translations: { ru: 'Z-index' }, link: '/utilities/z-index/' },
               ],
             },
             {
-              label: 'Type & Color',
-              translations: { ru: 'Типографика и цвет' },
+              label: 'Type',
+              translations: { ru: 'Типографика' },
               items: [
                 {
-                  label: 'Typography',
-                  translations: { ru: 'Типографика' },
-                  link: '/utilities/typography/',
+                  label: 'Type Scale',
+                  translations: { ru: 'Шкала текста' },
+                  link: '/utilities/type-scale/',
+                },
+                { label: 'Weight', translations: { ru: 'Начертание' }, link: '/utilities/weight/' },
+                {
+                  label: 'Line Height',
+                  translations: { ru: 'Интерлиньяж' },
+                  link: '/utilities/line-height/',
                 },
                 {
-                  label: 'Color & Gradients',
-                  translations: { ru: 'Цвет и градиенты' },
-                  link: '/utilities/color-gradients/',
+                  label: 'Tracking',
+                  translations: { ru: 'Трекинг' },
+                  link: '/utilities/tracking/',
+                },
+                {
+                  label: 'Text Alignment',
+                  translations: { ru: 'Выравнивание текста' },
+                  link: '/utilities/text-alignment/',
+                },
+                {
+                  label: 'Text Transform',
+                  translations: { ru: 'Трансформация текста' },
+                  link: '/utilities/text-transform/',
+                },
+                {
+                  label: 'Text Decoration',
+                  translations: { ru: 'Декорация текста' },
+                  link: '/utilities/text-decoration/',
+                },
+                {
+                  label: 'White Space',
+                  translations: { ru: 'Пробелы' },
+                  link: '/utilities/white-space/',
+                },
+                {
+                  label: 'Word Break',
+                  translations: { ru: 'Перенос слов' },
+                  link: '/utilities/word-break/',
+                },
+                {
+                  label: 'Truncation',
+                  translations: { ru: 'Обрезка' },
+                  link: '/utilities/truncation/',
+                },
+                {
+                  label: 'Font Style',
+                  translations: { ru: 'Стиль шрифта' },
+                  link: '/utilities/font-style/',
+                },
+                {
+                  label: 'Font Family',
+                  translations: { ru: 'Шрифтовые семейства' },
+                  link: '/utilities/font-family/',
+                },
+                { label: 'Lists', translations: { ru: 'Списки' }, link: '/utilities/lists/' },
+              ],
+            },
+            {
+              label: 'Color',
+              translations: { ru: 'Цвет' },
+              items: [
+                { label: 'Color', translations: { ru: 'Цвет' }, link: '/utilities/color/' },
+                {
+                  label: 'Gradients',
+                  translations: { ru: 'Градиенты' },
+                  link: '/utilities/gradients/',
                 },
               ],
             },
             {
-              label: 'Surfaces & Motion',
-              translations: { ru: 'Поверхности и движение' },
+              label: 'Surface',
+              translations: { ru: 'Поверхности' },
+              items: [
+                { label: 'Border', translations: { ru: 'Граница' }, link: '/utilities/border/' },
+                { label: 'Radius', translations: { ru: 'Радиус' }, link: '/utilities/radius/' },
+                { label: 'Shadow', translations: { ru: 'Тень' }, link: '/utilities/shadow/' },
+              ],
+            },
+            {
+              label: 'Effects & Motion',
+              translations: { ru: 'Эффекты и движение' },
               items: [
                 {
-                  label: 'Borders, Radius & Shadows',
-                  translations: { ru: 'Границы, радиус и тени' },
-                  link: '/utilities/surfaces/',
+                  label: 'Opacity',
+                  translations: { ru: 'Прозрачность' },
+                  link: '/utilities/opacity/',
                 },
                 {
-                  label: 'Opacity & Rotation',
-                  translations: { ru: 'Прозрачность и поворот' },
-                  link: '/utilities/effects/',
+                  label: 'Rotation',
+                  translations: { ru: 'Поворот' },
+                  link: '/utilities/rotation/',
                 },
                 { label: 'Motion', translations: { ru: 'Движение' }, link: '/utilities/motion/' },
               ],

@@ -1,0 +1,60 @@
+---
+title: Z-index
+description: Local stacking order, the numbered scale, and named layer tokens.
+---
+
+Z-index utilities control stacking within the same stacking context. Pair them
+with a positioned element from the [Position](../position/) page when the
+element needs to leave the normal flow.
+
+## Classes
+
+| Class | Value |
+|---|---|
+| `z-minus-1` | `-1` |
+| `z-0` | `0` |
+| `z-plus-1` … `z-plus-12` | `1` … `12` |
+
+```html
+<div class="relative z-plus-2">Sits above its siblings</div>
+```
+
+Responsive: `z-md-plus-2`, `z-lg-minus-1`, and so on. The base class reads the
+`--z` knob:
+
+```html
+<div class="z-plus-2" style="--z: 5">…</div>
+```
+
+## Named layers
+
+The numbered scale is for small, local stacking decisions. Named layers are
+better for anything structural — use the `--nc-z-*` tokens:
+
+| Token | Value |
+|---|---|
+| `--nc-z-base` | `0` |
+| `--nc-z-dropdown` | `1000` |
+| `--nc-z-sticky` | `1020` |
+| `--nc-z-overlay` | `1040` |
+| `--nc-z-modal` | `1060` |
+| `--nc-z-toast` | `1080` |
+
+```css
+.dropdown {
+  z-index: var(--nc-z-dropdown);
+}
+```
+
+## Stacking contexts
+
+A high `z-index` only wins inside its own stacking context. A positioned element
+with a `z-index`, a `transform`, a `filter`, `opacity` below `1`, or
+`isolation: isolate` starts a new context, and children cannot escape it.
+
+- Keep the numbered scale local to a component.
+- Use the named tokens for page-level layers: overlay, modal, toast.
+- Add `isolation: isolate` to a card that contains its own floating badge rather
+  than raising the badge's number.
+- Do not use `z-index` to fix a layout that should be a different stacking order
+  in the DOM.

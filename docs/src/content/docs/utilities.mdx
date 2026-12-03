@@ -74,21 +74,67 @@ value; the short knob applies to the base class. Families that do not list a
 
 ## Family map
 
-Every family has its own page, with the full class list, the matching tokens, and
-working examples.
+Every utility has its own page. The pages are grouped by theme — layout, type,
+colour, surface, effects — but each one documents a single family, with the full
+class list, the matching tokens, and working examples.
 
-| Family | Page | Also written as | Breakpoints |
+### Layout
+
+| Utility | Page | Also written as | Breakpoints |
 |---|---|---|---|
-| Display, flex, alignment | [Display & Flex](../utilities/display-and-flex/) | `flex`, `items-*`, `justify-*` | Yes |
-| Grid and row/col layout | [Grid](../utilities/grid/) | `grid`, `grid-cols-*`, `col-span-*` | Row/col only |
-| Padding, margin, offsets | [Spacing](../utilities/spacing/) | `p-*`, `m-*` | Shorthands |
-| Width and height | [Sizing](../utilities/sizing/) | `w-full`, `h-screen` | Yes |
-| Position and z-index | [Position & Z-index](../utilities/position/) | `relative`, `inset-0` | Yes |
-| Type scale and text | [Typography](../utilities/typography/) | `text-lg`, `leading-*`, `tracking-*` | Text families |
-| Color and gradients | [Color & Gradients](../utilities/color-gradients/) | `bg-surface`, `text-muted` | No |
-| Borders, radius, shadows | [Borders, Radius & Shadows](../utilities/surfaces/) | `border`, `rounded-*`, `shadow-*` | Radius |
-| Opacity and rotation | [Opacity & Rotation](../utilities/effects/) | — | Opacity only |
-| Transitions and easing | [Motion](../utilities/motion/) | — | No |
+| Display | [Display](../utilities/display/) | `d-*` | Yes |
+| Flex direction, wrap, grow | [Flex](../utilities/flex/) | `flex-*` | Yes |
+| Main and cross-axis alignment | [Alignment](../utilities/alignment/) | `justify-*`, `items-*`, `align-*` | Yes |
+| Gap | [Gap](../utilities/gap/) | `gap-*` | No |
+| Native and row/col grid | [Grid](../utilities/grid/) | `grid`, `grid-cols-*`, `col-span-*` | Row/col only |
+| Padding | [Padding](../utilities/padding/) | `p-*`, `px-*`, `py-*` | Shorthands |
+| Margin | [Margin](../utilities/margin/) | `m-*`, `mx-auto` | Shorthands and auto |
+| Vertical rhythm | [Space Between](../utilities/space-between/) | `space-y-*` | No |
+| Width, height, min/max | [Sizing](../utilities/sizing/) | `w-full`, `h-screen` | Percent and viewport |
+| Position | [Position](../utilities/position/) | `relative`, `absolute` | Yes |
+| Inset and offsets | [Inset](../utilities/inset/) | `inset-0`, `top-*` | No |
+| Z-index | [Z-index](../utilities/z-index/) | `z-plus-*`, `z-minus-*` | Yes |
+
+### Type
+
+| Utility | Page | Also written as | Breakpoints |
+|---|---|---|---|
+| Type scale and headings | [Type Scale](../utilities/type-scale/) | `text-lg`, `h1`–`h6`, `display-*` | No |
+| Weight | [Weight](../utilities/weight/) | `font-weight-*` | Yes |
+| Line height | [Line Height](../utilities/line-height/) | `leading-*` | Yes |
+| Letter spacing | [Tracking](../utilities/tracking/) | `tracking-*` | Yes |
+| Text alignment | [Text Alignment](../utilities/text-alignment/) | `text-center`, `text-end` | Yes |
+| Text transform | [Text Transform](../utilities/text-transform/) | `text-uppercase` | Yes |
+| Text decoration | [Text Decoration](../utilities/text-decoration/) | `text-underline` | Yes |
+| White space | [White Space](../utilities/white-space/) | `white-space-*` | Yes |
+| Word break | [Word Break](../utilities/word-break/) | `word-break-*` | Yes |
+| Truncation | [Truncation](../utilities/truncation/) | `text-truncate`, `truncate` | No |
+| Font style | [Font Style](../utilities/font-style/) | `font-italic` | Yes |
+| Font family | [Font Family](../utilities/font-family/) | `font-sans`, `font-mono` | No |
+| Lists | [Lists](../utilities/lists/) | `list-unstyled` | No |
+
+### Color
+
+| Utility | Page | Also written as | Breakpoints |
+|---|---|---|---|
+| Semantic and named colour | [Color](../utilities/color/) | `bg-surface`, `clr-*`, `fill-*` | No |
+| Gradients | [Gradients](../utilities/gradients/) | `gradient-*` | No |
+
+### Surface
+
+| Utility | Page | Also written as | Breakpoints |
+|---|---|---|---|
+| Border | [Border](../utilities/border/) | `border`, `border-2` | No |
+| Radius | [Radius](../utilities/radius/) | `rounded-*`, `radius-*` | Radius sides |
+| Shadow | [Shadow](../utilities/shadow/) | `shadow-*` | No |
+
+### Effects and motion
+
+| Utility | Page | Also written as | Breakpoints |
+|---|---|---|---|
+| Opacity | [Opacity](../utilities/opacity/) | `opacity-*` | Yes |
+| Rotation | [Rotation](../utilities/rotation/) | `rotate-*` | No |
+| Transitions and easing | [Motion](../utilities/motion/) | `speed-*`, `timing-*` | No |
 
 ## Naming styles
 

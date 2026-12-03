@@ -1,0 +1,50 @@
+---
+title: Gap
+description: Spacing between flex and grid items on the 4px scale.
+---
+
+`gap-*` sets the space between children of a flex, grid, or multi-column
+container. It belongs to the layout, so it survives wrapping and never collapses
+like a margin.
+
+## Classes
+
+`gap-0` through `gap-24` use the spacing scale and read the `--gap` knob:
+
+| Class | `gap` |
+|---|---|
+| `gap-0` | `0` |
+| `gap-1` | `0.25rem` |
+| `gap-2` | `0.5rem` |
+| `gap-3` | `0.75rem` |
+| `gap-4` | `1rem` |
+| `gap-6` | `1.5rem` |
+| `gap-8` | `2rem` |
+| `gap-12` | `3rem` |
+| `gap-16` | `4rem` |
+| `gap-24` | `6rem` |
+
+```html
+<div class="d-flex gap-4" style="--gap: 0.75rem">…</div>
+```
+
+`gap-*` is compact-only. For a responsive gap, use a layout primitive or a media
+query.
+
+## Gap or margin
+
+Prefer `gap` over margins on children. A gap is a property of the container: it
+applies between items only, works with `flex-wrap`, and cannot collapse. A
+margin belongs to each child and has to be removed from the last one.
+
+```html
+<div class="d-flex flex-wrap gap-3">
+  <span>One</span>
+  <span>Two</span>
+  <span>Three</span>
+</div>
+```
+
+For a vertical stack of prose, see [Space Between](../space-between/). For the
+layout primitives that encode `gap` for you, see
+[Layout Primitives](../../layout/).

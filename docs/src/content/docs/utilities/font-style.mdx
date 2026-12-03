@@ -1,0 +1,49 @@
+---
+title: Font Style
+description: Italic and oblique text.
+---
+
+Font style utilities set `font-style`. They are a small family: italic, oblique,
+and whatever the browser does when the face has no true italic.
+
+## Classes
+
+| Class | `font-style` |
+|---|---|
+| `font-italic` | `italic` |
+| `font-oblique` | `oblique` |
+
+```html
+<p class="font-italic">An italic aside</p>
+<p class="font-oblique">An oblique emphasis</p>
+```
+
+`italic` asks for the italic face. `oblique` slants the regular face when no
+italic exists; many fonts render the two identically, so do not rely on the
+difference for meaning.
+
+## Responsive font style
+
+Responsive forms exist (`font-sm-italic` … `font-2xl-oblique`), but there is no
+`normal` value to switch back. Write `font-style: normal` in a media query:
+
+```css
+@media (min-width: 48rem) {
+  .aside {
+    font-style: normal;
+  }
+}
+```
+
+## Undoing italic
+
+There is no `font-style: normal` utility. To undo `font-italic`, write the
+property in your CSS:
+
+```css
+.quote cite {
+  font-style: normal;
+}
+```
+
+See [Weight](../weight/) for emphasis that does not depend on a second face.

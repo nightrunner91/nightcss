@@ -1,0 +1,155 @@
+---
+title: Градиенты
+description: Именованные градиентные классы и паттерны из цветовых токенов.
+---
+
+Четыре именованных градиента поставляются классами. Каждый читает токен
+`--nc-gradient-*`, поэтому переопределение темы перекрашивает его.
+
+## Именованные градиенты
+
+| Класс | Форма |
+|---|---|
+| `gradient-primary_success` | `145deg`, primary → success |
+| `gradient-primary-light-3_primary` | сверху вниз, primary → светлый primary |
+| `gradient-red_yellow_blue` | слева направо, red → yellow → blue |
+| `gradient-info_transparent` | `90deg`, info → transparent |
+
+```html
+<div class="gradient-primary_success" style="min-height: 6rem"></div>
+```
+
+Переопределите один экземпляр через `--gradient` или переопределите его токен:
+
+```css
+.hero {
+  --nc-gradient-primary-success: linear-gradient(135deg, var(--nc-accent), var(--nc-info));
+}
+```
+
+Для всего остального соберите градиент из токенов. Направление, стопы и
+поведение в тёмной теме — дизайнерские решения, которые стоит видеть в своём
+stylesheet.
+
+## Мягкая акцентная заливка
+
+<div class="doc-gradient doc-gradient--tall" style="background: linear-gradient(135deg, color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)), var(--nc-surface) 62%); margin-block: var(--nc-space-4)"></div>
+
+```css
+.hero {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--nc-accent) 22%, var(--nc-surface)),
+    var(--nc-surface) 62%
+  );
+}
+```
+
+Смесь не даёт акценту перегрузить страницу. Для промо-панели берите сильнее, для
+шапки страницы — слабее.
+
+## Блик поверхности
+
+```css
+.panel {
+  background: linear-gradient(
+    to bottom,
+    var(--nc-surface-raised),
+    var(--nc-surface)
+  );
+}
+```
+
+Это читается как едва заметная смена материала, а не «градиент», и работает в
+обеих темах, потому что оба стопа — токены.
+
+## Текст с градиентом
+
+Делайте цвет текста прозрачным **только** при поддержке `background-clip: text`
+и оставляйте сплошной фолбэк:
+
+```css
+.gradient-text {
+  color: var(--nc-accent);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .gradient-text {
+    background: linear-gradient(
+      90deg,
+      var(--nc-accent),
+      color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+```
+
+<div class="doc-specimen" style="margin-block: var(--nc-space-4)">
+  <span class="doc-gradient-text" style="background: linear-gradient(90deg, var(--nc-accent), color-mix(in oklch, var(--nc-accent) 40%, var(--nc-text))); -webkit-background-clip: text; background-clip: text; color: transparent">Gradient text</span>
+</div>
+
+Оставляйте градиентный текст для коротких display-строк. Он снижает контраст и
+плохо читается в основном размере.
+
+## Затемнение изображения
+
+```html
+<div class="relative overflow-hidden rounded-lg" style="aspect-ratio: 16 / 9">
+  <img src="…" alt="…" style="inline-size: 100%; block-size: 100%; object-fit: cover" />
+  <div class="absolute inset-0" style="background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent 62%)"></div>
+  <p class="absolute" style="inset-block-end: 1rem; inset-inline: 1rem; color: white">Text over a scrim</p>
+</div>
+```
+
+Затемнение делает белый текст читаемым. Не кладите текст прямо на пёстрое фото
+в надежде, что всё получится.
+
+## Радиальное свечение
+
+```css
+.glow {
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      color-mix(in oklch, var(--nc-accent) 28%, transparent),
+      transparent 58%
+    ),
+    var(--nc-surface);
+}
+```
+
+## Градиентная граница
+
+```css
+.gradient-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--nc-surface), var(--nc-surface)) padding-box,
+    linear-gradient(90deg, var(--nc-accent), transparent) border-box;
+}
+```
+
+## Темизация
+
+Каждый пример выше читает `--nc-accent`, поэтому переопределение акцента меняет
+и его:
+
+```html
+<div style="--nc-accent: oklch(62% 0.19 25)">
+  <div class="gradient-primary_success">…</div>
+</div>
+```
+
+Полная модель переопределения — в [Темах](../../theming/), токены — в разделе
+[Цвет](../color/).
+
+## Доступность
+
+- Не кладите основной текст на градиент без плотного затемнения или панели.
+- Проверяйте контраст по самому светлому и самому тёмному стопу, а не по
+  среднему.
+- Оставляйте градиентный текст для коротких строк.
+- У градиентов нет вариантов для брейкпоинтов. Это цвет, а не раскладка.

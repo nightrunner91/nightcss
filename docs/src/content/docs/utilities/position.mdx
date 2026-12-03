@@ -1,12 +1,13 @@
 ---
-title: Position & Z-index
-description: Position values, inset offsets, stacking order, and the z-index scale.
+title: Position
+description: The position property and its compact aliases.
 ---
 
-Position utilities set how an element is placed, then offsets move it. Z-index
-utilities control stacking within the same stacking context.
+Position utilities set how an element is placed in the flow. They do not move
+it; offsets live on the [Inset](../inset/) page, and stacking order lives on the
+[Z-index](../z-index/) page.
 
-## Position
+## Classes
 
 | Class | `position` |
 |---|---|
@@ -25,86 +26,16 @@ Compact aliases: `static`, `relative`, `absolute`, `fixed`, `sticky`.
 
 Responsive: `position-md-absolute`, `position-lg-sticky`, and so on.
 
-## Inset
+## Choosing a value
 
-| Class | Effect |
-|---|---|
-| `inset-0` | `inset: 0` |
-| `inset-x-0` | `inset-inline: 0` |
-| `inset-y-0` | `inset-block: 0` |
+- `relative` keeps the element in flow and becomes the containing block for
+  absolutely positioned children.
+- `absolute` takes the element out of flow and positions it against the nearest
+  positioned ancestor.
+- `fixed` positions against the viewport.
+- `sticky` stays in flow until a scroll threshold, then behaves like `fixed`
+  inside its container. It needs a `top`, `bottom`, `left`, or `right` value to
+  start.
 
-The imported classes cover the full-bleed and full-height cases. For a specific
-edge, use the offset classes below.
-
-## Offsets
-
-| Class pattern | Property |
-|---|---|
-| `top-0` … `top-24`, `top-auto` | `top` |
-| `right-*` | `right` |
-| `bottom-*` | `bottom` |
-| `left-*` | `left` |
-
-All four read the `--inset` knob and use the 4px scale:
-
-```html
-<div class="absolute top-4 left-4">Corner badge</div>
-<div class="absolute top-0 left-0" style="--inset: 0.5rem">Same, one-off</div>
-```
-
-The offsets are physical properties, not logical ones. In a right-to-left page,
-`left-4` still means the physical left edge; write `inset-inline-start` in your
-own CSS when direction matters.
-
-Offsets are base-only. A responsive offset is rare enough that a media query is
-clearer than another matrix of classes.
-
-## Z-index
-
-| Class | Value |
-|---|---|
-| `z-minus-1` | `-1` |
-| `z-0` | `0` |
-| `z-plus-1` … `z-plus-12` | `1` … `12` |
-
-```html
-<div class="relative z-plus-2">Sits above its siblings</div>
-```
-
-Responsive: `z-md-plus-2`, `z-lg-minus-1`, and so on. The base class reads the
-`--z` knob:
-
-```html
-<div class="z-plus-2" style="--z: 5">…</div>
-```
-
-The numbered scale is for small, local stacking decisions. Named layers are
-better for anything structural — use the `--nc-z-*` tokens:
-
-| Token | Value |
-|---|---|
-| `--nc-z-base` | `0` |
-| `--nc-z-dropdown` | `1000` |
-| `--nc-z-sticky` | `1020` |
-| `--nc-z-overlay` | `1040` |
-| `--nc-z-modal` | `1060` |
-| `--nc-z-toast` | `1080` |
-
-```css
-.dropdown {
-  z-index: var(--nc-z-dropdown);
-}
-```
-
-## Stacking contexts
-
-A high `z-index` only wins inside its own stacking context. A positioned element
-with a `z-index`, a `transform`, a `filter`, `opacity` below `1`, or `isolation:
-isolate` starts a new context, and children cannot escape it.
-
-- Keep the numbered scale local to a component.
-- Use the named tokens for page-level layers: overlay, modal, toast.
-- Add `isolation: isolate` to a card that contains its own floating badge rather
-  than raising the badge's number.
-- Do not use `z-index` to fix a layout that should be a different stacking order
-  in the DOM.
+A sticky element only sticks while its parent is in view; that is the usual
+reason a header stops sticking halfway down a page.

@@ -1,0 +1,49 @@
+---
+title: Line Height
+description: The leading scale and the compact leading aliases.
+---
+
+Line height utilities set `line-height`. They are separate from size: change the
+size, then choose the leading that fits it.
+
+## Classes
+
+| Class | `line-height` |
+|---|---|
+| `line-height-1` | `1` |
+| `line-height-25` | `1.25` |
+| `line-height-50` | `1.5` |
+| `line-height-75` | `1.75` |
+| `line-height-2` | `2` |
+
+Compact aliases: `leading-none`, `leading-tight`, `leading-snug`,
+`leading-normal`, `leading-relaxed`, `leading-loose`.
+
+```html
+<h2 class="line-height-25">Tight heading</h2>
+<p class="line-height-75">Comfortable long-form copy</p>
+```
+
+The class reads `--line-height`:
+
+```html
+<p class="line-height-50" style="--line-height: 1.6">One-off leading</p>
+```
+
+## Responsive line height
+
+```html
+<p class="line-height-75 line-height-md-50">Tighter once there is room</p>
+```
+
+Responsive: `line-height-sm-25` … `line-height-2xl-2`.
+
+## Choosing a value
+
+- Display and headings: `1`–`1.25`.
+- UI labels and short paragraphs: `1.25`–`1.5`.
+- Long-form body copy: `1.5`–`1.75`.
+
+Very large text needs tighter leading than body copy; the default browser line
+height is usually too loose above `2rem`. See [Type Scale](../type-scale/) for
+the size steps.
