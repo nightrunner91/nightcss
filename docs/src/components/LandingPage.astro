@@ -305,7 +305,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
                   ))
                 }
               </dl>
-              <p class="fine">{c.install.note}</p>
             </div>
 
             <figure class="proof-visual">
@@ -346,9 +345,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
                   </div>
                 </div>
               </div>
-              <figcaption class="fine proof-note">
-                {c.install.compare.note}
-              </figcaption>
             </figure>
           </div>
         </div>
@@ -362,9 +358,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
         <div class="wrap">
           <div class="cascade-layout">
             <div class="cascade-copy">
-              <p class="cascade-label mono" aria-hidden="true">
-                {c.cascade.label}
-              </p>
               <h2 id="cascade-title">{c.cascade.title}</h2>
               <p class="lead" set:html={inline(c.cascade.lede)} />
               <p class="cascade-note">{c.cascade.note}</p>
@@ -408,7 +401,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
         <div class="wrap">
           <header class="sec-head sec-head--split">
             <h2 id="tokens-title">{c.tokens.title}</h2>
-            <p class="lead" set:html={inline(c.tokens.lede)} />
           </header>
 
           <div class="token-console" data-ui>
@@ -534,7 +526,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
         <div class="wrap">
           <header class="sec-head sec-head--split">
             <h2 id="size-title">{c.size.title}</h2>
-            <p class="lead" set:html={inline(c.size.lede)} />
           </header>
 
           <div class="measure">
@@ -549,6 +540,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
                 {
                   moduleRows.map((row, index) => (
                     <span
+                      data-size-segment={index}
                       style={`--w: ${(Number(row[4]) / moduleTotal) * 100}%; --tint: ${(index + 1) * 20}`}
                     />
                   ))
@@ -557,7 +549,10 @@ const initialCode = tokenCode(225, 4, 16, 55);
               <ul class="measure-legend">
                 {
                   moduleRows.map((row, index) => (
-                    <li style={`--tint: ${(index + 1) * 20}`}>
+                    <li
+                      data-size-legend={index}
+                      style={`--tint: ${(index + 1) * 20}`}
+                    >
                       <span class="measure-dot" aria-hidden="true" />
                       <span class="measure-name">{row[0]}</span>
                       <span class="measure-value">{num(row[4])} KB</span>
@@ -646,7 +641,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
         <div class="wrap">
           <header class="sec-head sec-head--split">
             <h2 id="native-title">{c.native.title}</h2>
-            <p class="lead">{c.native.lede}</p>
           </header>
 
           <div class="native-grid" data-ui>
@@ -1044,6 +1038,33 @@ const initialCode = tokenCode(225, 4, 16, 55);
         } else {
           cascade.classList.add("is-settled");
         }
+      }
+
+      /* The size chart pairs each bar segment with its legend row. Pointing at
+         either one lights the matching number and block, so a thin slice is
+         still easy to identify without opening the full ledger. */
+      const sizeChart = document.querySelector(".measure-chart");
+      if (sizeChart instanceof HTMLElement) {
+        const sizeSegments = [
+          ...sizeChart.querySelectorAll("[data-size-segment]"),
+        ];
+        const sizeLegends = [
+          ...sizeChart.querySelectorAll("[data-size-legend]"),
+        ];
+        const highlightSize = (index: number | null) => {
+          sizeSegments.forEach((el, i) =>
+            el.classList.toggle("is-active", i === index),
+          );
+          sizeLegends.forEach((el, i) =>
+            el.classList.toggle("is-active", i === index),
+          );
+        };
+        const wireSize = (el: Element, index: number) => {
+          el.addEventListener("pointerenter", () => highlightSize(index));
+          el.addEventListener("pointerleave", () => highlightSize(null));
+        };
+        sizeSegments.forEach((el, index) => wireSize(el, index));
+        sizeLegends.forEach((el, index) => wireSize(el, index));
       }
 
       /* The pen's wave loop, unchanged: one point per pixel, the sine centered

@@ -69,10 +69,10 @@
   --ease-island: cubic-bezier(0.32, 0.72, 0, 1);
   --island-dur: 460ms;
   --island-fill: color-mix(in srgb, var(--bg) 78%, transparent);
-  --island-max: 1040px;
+  --island-max: calc(var(--container) - 64px);
   --island-shadow:
-    0 16px 36px -28px rgb(0 0 0 / 0.18),
-    0 2px 8px -6px rgb(0 0 0 / 0.08);
+    0 16px 36px -26px rgb(0 0 0 / 0.26),
+    0 2px 9px -6px rgb(0 0 0 / 0.13);
 
   /* Hero haze: three blurred colour fields under a grain plate. Light mode
      reads as a pale print wash; dark mode lights up like the night sky. */
@@ -134,8 +134,8 @@
      fill kept translucent so the frosted layer has something to show. */
   --island-fill: color-mix(in srgb, #10151f 78%, transparent);
   --island-shadow:
-    0 16px 36px -28px rgb(0 0 0 / 0.7),
-    0 2px 8px -6px rgb(0 0 0 / 0.35);
+    0 16px 36px -26px rgb(0 0 0 / 0.74),
+    0 2px 9px -6px rgb(0 0 0 / 0.4);
 
   --hero-aura-1: color-mix(in srgb, #6328da 62%, transparent);
   --hero-aura-2: color-mix(in srgb, #ff1bf1 34%, transparent);
@@ -337,7 +337,7 @@ svg {
   background: transparent;
 
   --island-inset: 12px;
-  --island-rise: 10px;
+  --island-rise: 6px;
   --island-pad: 10px;
 }
 
@@ -403,7 +403,7 @@ svg {
 @media (max-width: 639px) {
   .site-header {
     --island-inset: 8px;
-    --island-rise: 6px;
+    --island-rise: 4px;
     --island-pad: 6px;
   }
 }
@@ -431,8 +431,8 @@ svg {
 
   --island-fill: color-mix(in srgb, #0c1017 82%, transparent);
   --island-shadow:
-    0 16px 36px -28px rgb(0 0 0 / 0.6),
-    0 2px 8px -6px rgb(0 0 0 / 0.45);
+    0 16px 36px -26px rgb(0 0 0 / 0.66),
+    0 2px 9px -6px rgb(0 0 0 / 0.5);
 }
 
 /* The pills are drawn by their fill alone: a frame inside the island's glass
@@ -2137,17 +2137,17 @@ main>section.section--screen {
 }
 
 .measure-version {
-  margin-block-start: 18px;
+  margin-block-start: 16px;
   color: var(--muted);
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
+  font-size: 15px;
+  letter-spacing: 0.04em;
   text-transform: none;
 }
 
 .measure-secondary {
   color: var(--muted);
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
+  font-size: 18px;
+  letter-spacing: 0.01em;
   text-transform: none;
 }
 
@@ -2167,37 +2167,61 @@ main>section.section--screen {
   display: block;
   inline-size: var(--w);
   background: color-mix(in srgb, var(--accent) calc(var(--tint) * 1%), var(--line));
-  transition: inline-size 0.6s var(--ease);
+  transition:
+    inline-size 0.6s var(--ease),
+    background-color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+
+.measure-bar span.is-active {
+  background: var(--accent);
+}
+
+.measure-bar:has(span.is-active) span:not(.is-active) {
+  opacity: 0.4;
 }
 
 .measure-legend {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .measure-legend li {
   display: grid;
-  gap: 2px;
+  gap: 3px;
   min-inline-size: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+.measure-legend:has(li.is-active) li:not(.is-active) {
+  opacity: 0.45;
 }
 
 .measure-dot {
-  inline-size: 8px;
-  block-size: 8px;
+  inline-size: 10px;
+  block-size: 10px;
   margin-block-end: 4px;
-  border-radius: 2px;
+  border-radius: 3px;
   background: color-mix(in srgb, var(--accent) calc(var(--tint) * 1%), var(--line));
+  transition:
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.measure-legend li.is-active .measure-dot {
+  background: var(--accent);
+  transform: scale(1.15);
 }
 
 .measure-name {
   overflow: hidden;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2205,8 +2229,14 @@ main>section.section--screen {
 .measure-value {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
+  transition: color 0.2s var(--ease);
+}
+
+.measure-legend li.is-active .measure-value {
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .size-ledger {

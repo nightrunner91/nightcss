@@ -79,7 +79,6 @@ const en = {
     ],
   },
   cascade: {
-    label: '/* cascade */',
     title: 'The layer under your CSS.',
     lede: 'Five layers in one file. Unlayered CSS — yours — always wins.',
     yours: { name: 'your CSS', note: 'unlayered · always wins' },
@@ -120,7 +119,6 @@ const en = {
       { name: 'npm', code: 'npm install nightcss' },
       { name: 'CSS', code: '@import "nightcss";' },
     ],
-    note: 'Pin the major version on the CDN. Every path serves the same file.',
     compare: {
       title: 'The same markup, twice.',
       rawLabel: 'Browser default',
@@ -137,12 +135,10 @@ const en = {
         options: ['nightcss.css', 'tokens.css', 'utilities.css'],
         button: 'Save changes',
       },
-      note: 'The right pane loads the real bundle. The left pane loads nothing.',
     },
   },
   tokens: {
     title: 'Every value is a variable.',
-    lede: 'Accent, radius, density and contrast are `--nc-*` custom properties. Move a control; the specimen and the CSS beside it change at once.',
     controls: [
       { id: 'accent', label: 'Accent hue', unit: '°', min: 0, max: 360, value: 225 },
       { id: 'radius', label: 'Radius', unit: 'px', min: 0, max: 24, value: 4 },
@@ -173,8 +169,7 @@ const en = {
     note: 'The page itself uses the same tokens. The specimen is scoped so the controls do not repaint the site.',
   },
   size: {
-    title: '23.1 KB, all of it.',
-    lede: 'Reset, tokens, base, layout and utilities, minified and gzipped. Import one module and the rest never ships.',
+    title: 'The bundle, module by module.',
     total: '23.1',
     unit: 'KB gzip',
     secondary: '170.2 KB raw · 11.2 KB brotli',
@@ -225,7 +220,6 @@ const en = {
   },
   native: {
     title: 'The widgets were already there.',
-    lede: 'Dialog, details, :has() and popover ship with the browser. NightCSS gives them a baseline, not a component.',
     cards: [
       {
         tag: '<dialog>',
@@ -360,7 +354,6 @@ const ru = {
     ],
   },
   cascade: {
-    label: '/* cascade */',
     title: 'Слой под вашим CSS.',
     lede: 'Пять слоёв в одном файле. Ваш CSS вне слоёв лежит сверху и всегда побеждает.',
     yours: { name: 'ваш CSS', note: 'вне слоёв · всегда сверху' },
@@ -401,7 +394,6 @@ const ru = {
       { name: 'npm', code: 'npm install nightcss' },
       { name: 'CSS', code: '@import "nightcss";' },
     ],
-    note: 'Фиксируйте мажорную версию на CDN. Любой путь отдаёт один и тот же файл.',
     compare: {
       title: 'Одна и та же разметка, дважды.',
       rawLabel: 'Браузер по умолчанию',
@@ -418,12 +410,10 @@ const ru = {
         options: ['nightcss.css', 'tokens.css', 'utilities.css'],
         button: 'Сохранить',
       },
-      note: 'Правая панель загружает настоящий бандл. Левая — ничего.',
     },
   },
   tokens: {
     title: 'Каждое значение — переменная.',
-    lede: 'Акцент, радиус, плотность и контраст — кастомные свойства `--nc-*`. Двиньте ползунок: образец и CSS рядом меняются сразу.',
     controls: [
       { id: 'accent', label: 'Оттенок акцента', unit: '°', min: 0, max: 360, value: 225 },
       { id: 'radius', label: 'Радиус', unit: 'px', min: 0, max: 24, value: 4 },
@@ -454,8 +444,7 @@ const ru = {
     note: 'Страница использует те же токены. Образец изолирован, поэтому ползунки не перекрашивают сайт.',
   },
   size: {
-    title: '23,1 КБ — и всё.',
-    lede: 'Сброс, токены, база, layout и утилиты — минифицированы и сжаты. Подключите один модуль, остальное не загрузится.',
+    title: 'Бандл по модулям.',
     total: '23,1',
     unit: 'КБ gzip',
     secondary: '170,6 КБ raw · 11,2 КБ brotli',
@@ -506,7 +495,6 @@ const ru = {
   },
   native: {
     title: 'Виджеты уже были в браузере.',
-    lede: 'Dialog, details, :has() и popover есть в браузере. NightCSS задаёт им базу, а не компонент.',
     cards: [
       {
         tag: '<dialog>',
