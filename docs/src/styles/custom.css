@@ -5,6 +5,7 @@
 
 @import '../../../dist/nightcss.css';
 @import './fonts.css';
+@import './preferences.css';
 
 :root {
   color-scheme: light;
@@ -128,17 +129,32 @@ header.header {
 
 .site-title {
   gap: 0.5rem;
+  align-items: center;
   color: var(--nc-text);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.site-title::before {
-  content: '';
+.site-title .brand-mark {
   flex: none;
-  inline-size: 0.55rem;
-  block-size: 0.55rem;
-  background: var(--nc-accent);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--nc-accent);
+}
+
+.site-title .brand-name {
+  padding-block-end: 0.1em;
+  color: var(--nc-text);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.site-title .brand-tail {
+  color: var(--nc-accent);
 }
 
 .site-title:hover {
@@ -146,10 +162,16 @@ header.header {
 }
 
 .social-icons a {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--nc-radius-md);
   color: var(--nc-text-muted);
 }
 
 .social-icons a:hover {
+  background: var(--nc-surface-raised);
   color: var(--nc-text);
 }
 
@@ -168,19 +190,11 @@ site-search button[data-open-modal]:hover,
   color: var(--nc-text);
 }
 
-starlight-theme-select select {
-  min-inline-size: 6.5rem;
-}
+/* Preferences: two independent switches -------------------------------- */
 
-@media (min-width: 50rem) {
-  starlight-theme-select {
-    min-inline-size: 7.5rem;
-  }
-
-  starlight-theme-select select {
-    inline-size: 100%;
-  }
-}
+/* Theme and language are separate pills, so Starlight's default flex gap
+   spaces them on its own; the controls themselves are styled in
+   preferences.css. */
 
 #starlight__mobile-toc summary,
 #starlight__mobile-toc .toggle {

@@ -4,6 +4,7 @@
 
 @import '../../../dist/nightcss.css';
 @import './fonts.css';
+@import './preferences.css';
 
 /* ---------------------------------------------------------------- tokens */
 
@@ -88,6 +89,7 @@
   --nc-text: var(--ink);
   --nc-text-muted: var(--muted);
   --nc-border: var(--line);
+  --nc-border-strong: var(--line-strong);
   --nc-accent: var(--accent);
   --nc-accent-contrast: var(--accent-ink);
   --nc-ring: var(--accent);
@@ -396,25 +398,27 @@ body.menu-open .site-header::before {
   color: var(--ink);
 }
 
-.nav-lang {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.nav-github {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control);
   block-size: var(--control);
-  min-inline-size: var(--control);
-  padding: 0 8px;
-  border: 1px solid var(--control-line);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  line-height: 1;
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
 }
 
-.nav-lang:hover {
-  border-color: var(--control-line-hover);
+.nav-github:hover {
+  background: var(--surface);
   color: var(--ink);
+}
+
+.nav-github svg {
+  inline-size: 18px;
+  block-size: 18px;
+  fill: currentColor;
 }
 
 .icon-button {
@@ -440,28 +444,6 @@ body.menu-open .site-header::before {
   color: var(--ink);
 }
 
-.theme-icon {
-  inline-size: 17px;
-  block-size: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.6;
-}
-
-.theme-icon-sun {
-  display: none;
-}
-
-:root[data-theme='dark'] .theme-icon-sun {
-  display: block;
-}
-
-:root[data-theme='dark'] .theme-icon-moon {
-  display: none;
-}
-
 .menu-toggle {
   display: none;
 }
@@ -471,10 +453,21 @@ body.menu-open .site-header::before {
   block-size: 20px;
 }
 
+/* The toolbar and the menu toggle are the same quiet chrome; the CTA is the
+   only filled, accent-ready element in this row. */
+.site-header .menu-toggle {
+  border-color: var(--line-strong);
+}
+
+.site-header .menu-toggle:hover {
+  border-color: var(--control-line);
+}
+
 .nav-actions .nav-cta {
   min-block-size: var(--control);
+  inline-size: 7.5rem;
   margin-inline-start: 4px;
-  padding: 0 16px;
+  padding: 0;
   font-size: 14px;
 }
 
@@ -527,8 +520,15 @@ body.menu-open .site-header::before {
   color: var(--accent);
 }
 
-.menu-cta {
+.menu-preferences {
+  display: flex;
   margin-block-start: auto;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--line);
+}
+
+.menu-cta {
+  margin-block-start: 0;
   inline-size: 100%;
 }
 
@@ -2691,16 +2691,14 @@ main>section {
   .more-link,
   .brand,
   .footer-col a,
-  .closing-legal a,
-  .nav-lang {
+  .closing-legal a {
     min-block-size: 44px;
   }
 
   .copy,
   .text-button,
   .more-link,
-  .footer-col a,
-  .nav-lang {
+  .footer-col a {
     display: inline-flex;
     align-items: center;
   }
@@ -3001,6 +2999,10 @@ main>section {
   .nav-cta {
     display: none;
   }
+
+  .site-header .lang-switch {
+    display: none;
+  }
 }
 
 @media (max-width: 359px) {
@@ -3012,7 +3014,7 @@ main>section {
     font-size: 18px;
   }
 
-  .nav-lang {
+  .site-header .pref-cluster {
     display: none;
   }
 }
@@ -3022,9 +3024,18 @@ main>section {
   .btn,
   .copy,
   .icon-button,
-  .nav-link,
-  .nav-lang {
+  .nav-link {
     min-block-size: 44px;
+  }
+
+  .theme-switch,
+  .lang-switch {
+    block-size: 44px;
+  }
+
+  .theme-switch button,
+  .lang-switch a {
+    block-size: 36px;
   }
 
   .field input[type='range'] {

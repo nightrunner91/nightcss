@@ -53,6 +53,11 @@ export default defineConfig({
         ru: { label: 'Русский', lang: 'ru' },
       },
       customCss: ['./src/styles/custom.css'],
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+        LanguageSelect: './src/components/LanguageSelect.astro',
+      },
       editLink: {
         baseUrl: 'https://github.com/nightrunner91/nightcss/edit/main/docs/',
       },

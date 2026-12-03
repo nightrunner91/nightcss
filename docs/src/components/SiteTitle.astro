@@ -1,0 +1,13 @@
+---
+import MoonMark from './MoonMark.astro';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const word = siteTitle.toLowerCase();
+const stem = word.slice(0, -3);
+const tail = word.slice(-3);
+---
+
+<a href={siteTitleHref} class="site-title sl-flex" aria-label={word}>
+  <MoonMark id="docs-brand-moon" class="brand-mark" />
+  <span class="brand-name" translate="no">{stem}<span class="brand-tail">{tail}</span></span>
+</a>

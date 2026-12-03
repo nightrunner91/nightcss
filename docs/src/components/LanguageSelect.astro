@@ -1,0 +1,48 @@
+---
+import LanguageSwitch from './LanguageSwitch.astro';
+
+/* Replaces Starlight's native language <select> with an EN/RU segmented
+   switch. Both alternatives are visible, and each is a real link, so the
+   switch keeps working without JavaScript. */
+
+const currentLocale = Astro.locals.starlightRoute.locale ?? 'root';
+const currentPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const locales = [
+  { code: 'root', prefix: '', short: 'EN', label: 'English', lang: 'en' },
+  { code: 'ru', prefix: 'ru', short: 'RU', label: 'Русский', lang: 'ru' },
+];
+
+/** Map the current page onto the same page in another locale. */
+function localizedPath(pathname: string, prefix: string): string {
+  let path = pathname;
+
+  if (path.startsWith(base)) path = path.slice(base.length);
+
+  for (const locale of locales) {
+    if (!locale.prefix) continue;
+    if (path === `/${locale.prefix}` || path.startsWith(`/${locale.prefix}/`)) {
+      path = path.slice(locale.prefix.length + 1) || '/';
+      break;
+    }
+  }
+
+  if (!path.startsWith('/')) path = `/${path}`;
+
+  return `${base}${prefix ? `/${prefix}` : ''}${path}`;
+}
+
+const links = locales.map((locale) => ({
+  href: localizedPath(currentPath, locale.prefix),
+  short: locale.short,
+  label: locale.label,
+  lang: locale.lang,
+  current: locale.code === currentLocale,
+}));
+---
+
+<LanguageSwitch
+  label={Astro.locals.t('languageSelect.accessibleLabel')}
+  links={links}
+/>

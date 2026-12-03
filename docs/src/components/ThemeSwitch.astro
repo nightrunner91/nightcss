@@ -1,0 +1,77 @@
+---
+interface Props {
+  label: string;
+  light: string;
+  dark: string;
+}
+
+const { label, light, dark } = Astro.props;
+
+const options = [
+  { value: 'light', label: light },
+  { value: 'dark', label: dark },
+];
+---
+
+<div class="theme-switch" role="group" aria-label={label} data-switch>
+  <span class="switch-indicator" aria-hidden="true"></span>
+  {
+    options.map((option) => (
+      <button
+        type="button"
+        data-theme-value={option.value}
+        aria-pressed="false"
+        aria-label={option.label}
+        title={option.label}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {option.value === 'light' ? (
+            <>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+            </>
+          ) : (
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+          )}
+        </svg>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  import { initSwitchIndicator } from '../scripts/switch-indicator';
+
+  const storageKey = 'starlight-theme';
+
+  const parseTheme = (value: unknown) => (value === 'dark' ? 'dark' : 'light');
+
+  /* If nothing explicit was stored yet, keep whatever the page bootstrapped
+     from the system preference and mark it as the active segment. */
+  const loadTheme = () => {
+    const stored = localStorage.getItem(storageKey);
+    if (stored === 'light' || stored === 'dark') return stored;
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  };
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-value]');
+
+  function paint(theme: string): void {
+    document.documentElement.dataset.theme = theme;
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
+    });
+  }
+
+  function setTheme(theme: string): void {
+    localStorage.setItem(storageKey, theme);
+    paint(theme);
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => setTheme(parseTheme(button.dataset.themeValue)));
+  });
+
+  paint(loadTheme());
+  initSwitchIndicator();
+</script>
