@@ -5,6 +5,7 @@ import MoonMark from "./MoonMark.astro";
 import NativeCardFx from "./NativeCardFx.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
+import HeaderPreferences from "./HeaderPreferences.astro";
 import { landing, type Locale } from "../data/landing";
 
 interface Props {
@@ -40,6 +41,8 @@ const canonical =
   locale === "ru"
     ? "https://nightrunner91.github.io/nightcss/ru/"
     : "https://nightrunner91.github.io/nightcss/";
+
+const otherLanguage = locale === "en" ? languageLinks[1] : languageLinks[0];
 
 const escapeHtml = (value: string) =>
   value
@@ -189,14 +192,12 @@ const initialCode = tokenCode(225, 4, 16, 55);
           >
             <span class="ph ph-github-logo" aria-hidden="true"></span>
           </a>
-          <div class="pref-cluster">
-            <ThemeSwitch
-              label={c.nav.theme}
-              light={c.nav.themeLight}
-              dark={c.nav.themeDark}
-            />
-            <LanguageSwitch label={c.nav.language} links={languageLinks} />
-          </div>
+          <HeaderPreferences
+            toLight={c.nav.themeToLight}
+            toDark={c.nav.themeToDark}
+            language={c.nav.language}
+            link={otherLanguage}
+          />
           <a class="btn btn-primary nav-cta" href={c.hero.primary.href}
             >{c.nav.getStarted}</a
           >

@@ -1,0 +1,31 @@
+---
+/* The two flags the site links between. Kept in one place so the segmented
+   language switch and the landing header's compact toggle draw the same mark. */
+
+interface Props {
+  lang: string;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+---
+
+<span class:list={['lang-flag', className]} aria-hidden="true">
+  {
+    lang === 'en' ? (
+      <svg viewBox="0 0 20 14" preserveAspectRatio="none">
+        <rect width="20" height="14" fill="#012169" />
+        <path d="M0 0 20 14M20 0 0 14" stroke="#ffffff" stroke-width="3" />
+        <path d="M0 0 20 14M20 0 0 14" stroke="#c8102e" stroke-width="1.2" />
+        <path d="M10 0v14M0 7h20" stroke="#ffffff" stroke-width="4.4" />
+        <path d="M10 0v14M0 7h20" stroke="#c8102e" stroke-width="2.6" />
+      </svg>
+    ) : (
+      <svg viewBox="0 0 20 14" preserveAspectRatio="none">
+        <rect width="20" height="14" fill="#ffffff" />
+        <rect y="4.667" width="20" height="4.667" fill="#0039a6" />
+        <rect y="9.333" width="20" height="4.667" fill="#d52b1e" />
+      </svg>
+    )
+  }
+</span>

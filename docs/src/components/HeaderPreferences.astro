@@ -1,0 +1,98 @@
+---
+/* The header's preference controls: two quiet single-action buttons instead of
+   segmented toolbars, so they stay subordinate to the one filled CTA.
+   The theme button flips the same stored value the docs shell uses; the
+   language button is a plain link to the other locale and works without JS. */
+
+import Flag from './Flag.astro';
+
+interface LanguageLink {
+  href: string;
+  short: string;
+  label: string;
+  lang: string;
+}
+
+interface Props {
+  toLight: string;
+  toDark: string;
+  language: string;
+  link: LanguageLink;
+}
+
+const { toLight, toDark, language, link } = Astro.props;
+---
+
+<div class="pref-toggles">
+  <button
+    class="pref-toggle theme-toggle"
+    type="button"
+    data-theme-toggle
+    data-to-light={toLight}
+    data-to-dark={toDark}
+    aria-pressed="false"
+    aria-label={toDark}
+    title={toDark}
+  >
+    <span class="ph ph-sun theme-icon-sun" aria-hidden="true"></span>
+    <span class="ph ph-moon theme-icon-moon" aria-hidden="true"></span>
+  </button>
+  <a
+    class="pref-toggle lang-toggle"
+    href={link.href}
+    hreflang={link.lang}
+    lang={link.lang}
+    aria-label={`${link.short} — ${link.label}`}
+    title={`${language}: ${link.label}`}
+  >
+    <Flag lang={link.lang} />
+    <span class="lang-toggle-label">{link.short}</span>
+  </a>
+</div>
+
+<script>
+  const storageKey = 'starlight-theme';
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>(
+    '[data-theme-toggle]',
+  );
+
+  const current = (): 'light' | 'dark' =>
+    root.dataset.theme === 'dark' ? 'dark' : 'light';
+
+  const sync = (): void => {
+    const theme = current();
+    buttons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+      const label =
+        theme === 'dark' ? button.dataset.toLight : button.dataset.toDark;
+      if (label) {
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+      }
+    });
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch {
+        /* the theme still flips for this session */
+      }
+      root.dataset.theme = next;
+      sync();
+    });
+  });
+
+  /* The mobile menu keeps its segmented switch, so follow the root attribute
+     instead of owning the state: whichever control flips the theme, both
+     stay in sync. */
+  new MutationObserver(sync).observe(root, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+
+  sync();
+</script>

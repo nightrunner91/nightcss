@@ -51,7 +51,10 @@ const options = [
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-value]');
 
   function paint(theme: string): void {
-    document.documentElement.dataset.theme = theme;
+    /* Guard the write so the observer below cannot feed back into itself. */
+    if (document.documentElement.dataset.theme !== theme) {
+      document.documentElement.dataset.theme = theme;
+    }
     buttons.forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.themeValue === theme));
     });
@@ -64,6 +67,13 @@ const options = [
 
   buttons.forEach((button) => {
     button.addEventListener('click', () => setTheme(parseTheme(button.dataset.themeValue)));
+  });
+
+  /* Another control (the landing header's single-button toggle) may flip the
+     theme too; follow the root attribute so both stay on the same state. */
+  new MutationObserver(() => paint(loadTheme())).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
   });
 
   paint(loadTheme());

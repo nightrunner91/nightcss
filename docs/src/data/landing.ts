@@ -57,6 +57,8 @@ const en = {
     theme: 'Theme',
     themeLight: 'Light',
     themeDark: 'Dark',
+    themeToLight: 'Switch to light theme',
+    themeToDark: 'Switch to dark theme',
     language: 'Language',
   },
   hero: {
@@ -334,6 +336,8 @@ const ru = {
     theme: 'Тема',
     themeLight: 'Светлая',
     themeDark: 'Тёмная',
+    themeToLight: 'Включить светлую тему',
+    themeToDark: 'Включить тёмную тему',
     language: 'Язык',
   },
   hero: {

@@ -512,6 +512,73 @@ svg {
   font-size: 18px;
 }
 
+/* The preferences are two borderless targets with the same 40px footprint as
+   the GitHub mark: muted ink, no track, no frame. The CTA is the only filled
+   element in this row, so the toggles read as quiet chrome next to it. */
+.pref-toggles {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pref-toggle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--control);
+  block-size: var(--control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.pref-toggle:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.pref-toggle .ph {
+  font-size: 18px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  inline-size: auto;
+  padding-inline: 8px;
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.lang-toggle .lang-flag {
+  inline-size: 15px;
+  block-size: 11px;
+}
+
+/* The icon shows the theme the button leads to: a moon in the light edition,
+   a sun in the dark one. The root attribute is set before paint, so the right
+   glyph is there on the first frame. */
+.theme-toggle .theme-icon-sun {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .theme-icon-sun {
+  display: inline-block;
+}
+
+:root[data-theme='dark'] .theme-toggle .theme-icon-moon {
+  display: none;
+}
+
 .icon-button {
   display: grid;
   place-items: center;
@@ -3093,10 +3160,6 @@ main>section {
   .nav-cta {
     display: none;
   }
-
-  .site-header .lang-switch {
-    display: none;
-  }
 }
 
 @media (max-width: 359px) {
@@ -3108,7 +3171,7 @@ main>section {
     font-size: 18px;
   }
 
-  .site-header .pref-cluster {
+  .site-header .pref-toggles {
     display: none;
   }
 }
@@ -3118,7 +3181,8 @@ main>section {
   .btn,
   .copy,
   .icon-button,
-  .nav-link {
+  .nav-link,
+  .pref-toggle {
     min-block-size: 44px;
   }
 
