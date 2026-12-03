@@ -9,14 +9,16 @@
 :root {
   color-scheme: light;
 
-  --nc-accent: oklch(45% 0.1 190);
-  --nc-accent-contrast: oklch(99% 0 0);
-  --nc-surface: oklch(97.4% 0.009 85);
-  --nc-surface-raised: oklch(94.2% 0.009 85);
-  --nc-text: oklch(21% 0.008 85);
-  --nc-text-muted: oklch(47% 0.012 85);
-  --nc-border: oklch(85% 0.012 85);
-  --nc-border-strong: oklch(72% 0.012 85);
+  /* Palette mirrored from the landing page (landing.css), so docs and landing
+     read as one site: white paper, warm ink, and the deep brand blue. */
+  --nc-accent: #1c46b8;
+  --nc-accent-contrast: #ffffff;
+  --nc-surface: #ffffff;
+  --nc-surface-raised: #f4f4f2;
+  --nc-text: #26251e;
+  --nc-text-muted: #46453e;
+  --nc-border: #e3e3df;
+  --nc-border-strong: #c9c9c3;
   --nc-ring: var(--nc-accent);
 
   /* Same families as the landing page, so docs and landing read as one site. */
@@ -74,14 +76,14 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --nc-accent: oklch(78% 0.11 185);
-  --nc-accent-contrast: oklch(17% 0.012 185);
-  --nc-surface: oklch(16% 0.008 85);
-  --nc-surface-raised: oklch(20.5% 0.008 85);
-  --nc-text: oklch(93% 0.008 85);
-  --nc-text-muted: oklch(70% 0.01 85);
-  --nc-border: oklch(28% 0.01 85);
-  --nc-border-strong: oklch(42% 0.01 85);
+  --nc-accent: #5ab9fc;
+  --nc-accent-contrast: #0a0d14;
+  --nc-surface: #0a0d14;
+  --nc-surface-raised: #131824;
+  --nc-text: #e9edf3;
+  --nc-text-muted: #9aa6b8;
+  --nc-border: #2a3242;
+  --nc-border-strong: #3b4558;
 }
 
 /* Shell ------------------------------------------------------------------- */
