@@ -355,17 +355,17 @@ body.menu-open .site-header::before {
 }
 
 .brand-mark {
-  inline-size: 26px;
-  block-size: 26px;
+  inline-size: 6px;
+  block-size: 6px;
   flex: none;
   color: var(--accent);
 }
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.03em;
   line-height: 1;
 }
 
@@ -800,33 +800,18 @@ body.menu-open .site-header::before {
   .h1-aurora {
     color: transparent;
     background-image:
-      radial-gradient(
-        calc(var(--text-aurora-rx) * 1.1) var(--text-aurora-ry) at
-          var(--text-aurora-x1) var(--text-aurora-y1),
+      radial-gradient(calc(var(--text-aurora-rx) * 1.1) var(--text-aurora-ry) at var(--text-aurora-x1) var(--text-aurora-y1),
         var(--text-aurora-1),
-        transparent 64%
-      ),
-      radial-gradient(
-        calc(var(--text-aurora-rx) * 0.95)
-          calc(var(--text-aurora-ry) * 0.92) at var(--text-aurora-x2)
-          var(--text-aurora-y2),
+        transparent 64%),
+      radial-gradient(calc(var(--text-aurora-rx) * 0.95) calc(var(--text-aurora-ry) * 0.92) at var(--text-aurora-x2) var(--text-aurora-y2),
         var(--text-aurora-2),
-        transparent 62%
-      ),
-      radial-gradient(
-        calc(var(--text-aurora-rx) * 1.15)
-          calc(var(--text-aurora-ry) * 0.9) at var(--text-aurora-x3)
-          var(--text-aurora-y3),
+        transparent 62%),
+      radial-gradient(calc(var(--text-aurora-rx) * 1.15) calc(var(--text-aurora-ry) * 0.9) at var(--text-aurora-x3) var(--text-aurora-y3),
         var(--text-aurora-3),
-        transparent 64%
-      ),
-      radial-gradient(
-        calc(var(--text-aurora-rx) * 0.82)
-          calc(var(--text-aurora-ry) * 0.85) at var(--text-aurora-x4)
-          var(--text-aurora-y4),
+        transparent 64%),
+      radial-gradient(calc(var(--text-aurora-rx) * 0.82) calc(var(--text-aurora-ry) * 0.85) at var(--text-aurora-x4) var(--text-aurora-y4),
         var(--text-aurora-4),
-        transparent 58%
-      ),
+        transparent 58%),
       linear-gradient(100deg,
         var(--text-aurora-base-1),
         var(--text-aurora-base-2) 55%,
