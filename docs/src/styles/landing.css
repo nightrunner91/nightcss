@@ -1073,7 +1073,7 @@ main>section {
 .about-points {
   display: grid;
   gap: 0;
-  margin: 40px 0 0;
+  margin: 28px 0 0;
   padding: 0;
   list-style: none;
   border-block-end: 1px solid var(--line);
@@ -1081,9 +1081,9 @@ main>section {
 
 .about-point {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 14px;
-  padding-block: 18px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 13px;
   border-block-start: 1px solid var(--line);
 }
 
@@ -1094,26 +1094,21 @@ main>section {
   letter-spacing: 0.1em;
 }
 
-.about-point-tag {
-  margin: 0 0 4px;
-  color: var(--muted);
-}
-
 .about-point h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
 
 .about-point p:last-child {
-  margin: 6px 0 0;
+  margin: 3px 0 0;
   max-inline-size: 48ch;
   color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 13.5px;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
@@ -1179,17 +1174,29 @@ main>section {
 }
 
 .sheet-stack {
+  position: relative;
   display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.sheet-stack::before {
+  content: '';
+  position: absolute;
+  inset-block: 25px;
+  inset-inline-start: 33px;
+  z-index: 1;
+  inline-size: 1px;
+  background: linear-gradient(to top, var(--line-strong), var(--accent));
+  pointer-events: none;
+}
+
 .sheet-row {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) auto;
   gap: 12px;
-  align-items: baseline;
+  align-items: start;
   padding: 14px 18px;
   border-block-end: 1px solid var(--line);
 }
@@ -1212,9 +1219,20 @@ main>section {
 }
 
 .sheet-num {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  margin-inline-start: 4px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface-2);
   color: var(--muted);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
 
 .sheet-row .sheet-size {
@@ -1230,8 +1248,11 @@ main>section {
 }
 
 .sheet-row--yours .sheet-num {
-  color: var(--accent);
-  font-size: 15px;
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  letter-spacing: 0;
 }
 
 .sheet-row--yours h3 {
@@ -2691,10 +2712,6 @@ main>section {
     grid-column: auto;
   }
 
-  .about-points {
-    margin-block-start: 28px;
-  }
-
   .bench,
   .token-board {
     block-size: auto;
@@ -2944,10 +2961,6 @@ main>section {
     gap: 10px;
   }
 
-  .about-point h3 {
-    font-size: 17px;
-  }
-
   .sheet-head,
   .sheet-order,
   .sheet-row,
@@ -2959,6 +2972,14 @@ main>section {
   .sheet-row--yours {
     grid-template-columns: 24px minmax(0, 1fr);
     gap: 10px;
+  }
+
+  .sheet-stack::before {
+    inset-inline-start: 26px;
+  }
+
+  .sheet-num {
+    margin-inline-start: 1px;
   }
 
   .sheet-row .sheet-size {

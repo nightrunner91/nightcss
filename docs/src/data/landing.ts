@@ -80,22 +80,19 @@ const en = {
   about: {
     kicker: 'What it is',
     title: 'The layer under your CSS.',
-    lede: 'NightCSS is the CSS you would otherwise write before the first component: a modern reset, design tokens, sensible defaults for native HTML, layout primitives and utilities. No components, no JavaScript, no build.',
+    lede: 'A reset, design tokens, base styles, layout primitives and utilities in one file. No components, no JavaScript, no build.',
     points: [
       {
-        tag: 'Zero build',
-        title: 'One link installs it.',
-        body: 'No bundler, no PostCSS chain, no config file. The browser receives one CSS file.',
+        title: 'Zero build',
+        body: 'One link, no config.',
       },
       {
-        tag: 'Cascade',
-        title: 'Your CSS always wins.',
-        body: 'Everything sits in `@layer`, so your unlayered rules beat the baseline without `!important`.',
+        title: 'Your CSS wins',
+        body: 'Unlayered rules beat layers.',
       },
       {
-        tag: 'Tokens',
-        title: 'Theme it at runtime.',
-        body: 'Every scale is a `--nc-*` property. Change one value and the page follows, with no rebuild.',
+        title: 'Runtime tokens',
+        body: 'Override `--nc-*`, no rebuild.',
       },
     ],
     sheet: {
@@ -107,32 +104,32 @@ const en = {
       yours: { name: 'your CSS', note: 'unlayered · always wins' },
       layers: [
         {
-          name: 'Reset',
-          size: '0.3 KB',
-          body: 'Box model, margins, media and form normalization.',
-        },
-        {
-          name: 'Tokens',
-          size: '1.7 KB',
-          body: 'Colour, type, space, radius, shadow, motion and z-index as `--nc-*` properties.',
-        },
-        {
-          name: 'Base',
-          size: '0.8 KB',
-          body: 'Headings, links, code, tables, forms and media, styled once.',
+          name: 'Utilities',
+          size: '19.8 KB',
+          body: 'Spacing, flex, grid, type, colour, borders, motion.',
         },
         {
           name: 'Layout',
           size: '0.9 KB',
-          body: 'container, grid, stack, cluster, sidebar, switcher, cover, frame.',
+          body: 'container, grid, stack, cluster and four more.',
         },
         {
-          name: 'Utilities',
-          size: '19.8 KB',
-          body: 'Spacing, display, flex, grid, type, colour, borders, shadows and breakpoints.',
+          name: 'Base',
+          size: '0.8 KB',
+          body: 'Headings, links, code, tables, forms, media.',
+        },
+        {
+          name: 'Tokens',
+          size: '1.7 KB',
+          body: 'Colour, type, space, radius, shadow, motion.',
+        },
+        {
+          name: 'Reset',
+          size: '0.3 KB',
+          body: 'Box model, margins, media, forms.',
         },
       ],
-      note: 'Optional: light and dark themes, the Sass subpackage, and imports per module.',
+      note: 'Themes, Sass and per-module imports are optional.',
     },
   },
   install: {
@@ -380,22 +377,19 @@ const ru = {
   about: {
     kicker: 'Что это',
     title: 'Слой под вашим CSS.',
-    lede: 'NightCSS — это CSS, который обычно пишешь до первого компонента: современный сброс, дизайн-токены, разумные умолчания для нативного HTML, layout-примитивы и утилиты. Без компонентов, JavaScript и сборки.',
+    lede: 'Сброс, дизайн-токены, базовые стили, layout-примитивы и утилиты в одном файле. Без компонентов, JavaScript и сборки.',
     points: [
       {
-        tag: 'Без сборки',
-        title: 'Установка — одна ссылка.',
-        body: 'Без бандлера, PostCSS и конфига. Браузер получает один CSS-файл.',
+        title: 'Без сборки',
+        body: 'Одна ссылка, без конфига.',
       },
       {
-        tag: 'Каскад',
-        title: 'Ваш CSS всегда сверху.',
-        body: 'Всё лежит в `@layer`, поэтому ваши неслоёные правила побеждают без `!important`.',
+        title: 'Ваш CSS сверху',
+        body: 'Неслоёные правила побеждают.',
       },
       {
-        tag: 'Токены',
-        title: 'Тема в рантайме.',
-        body: 'Каждый масштаб — свойство `--nc-*`. Меняете одно значение, и страница следует за ним без пересборки.',
+        title: 'Токены в рантайме',
+        body: 'Переопределение `--nc-*`, без пересборки.',
       },
     ],
     sheet: {
@@ -407,32 +401,32 @@ const ru = {
       yours: { name: 'ваш CSS', note: 'вне слоёв · всегда сверху' },
       layers: [
         {
-          name: 'Сброс',
-          size: '0,3 КБ',
-          body: 'Box model, отступы, медиа и нормализация форм.',
-        },
-        {
-          name: 'Токены',
-          size: '1,7 КБ',
-          body: 'Цвет, типографика, отступы, радиусы, тени, движение и z-index как свойства `--nc-*`.',
-        },
-        {
-          name: 'База',
-          size: '0,8 КБ',
-          body: 'Заголовки, ссылки, код, таблицы, формы и медиа с разумными умолчаниями.',
+          name: 'Утилиты',
+          size: '19,8 КБ',
+          body: 'Отступы, flex, grid, типографика, цвет, границы.',
         },
         {
           name: 'Layout',
           size: '0,9 КБ',
-          body: 'container, grid, stack, cluster, sidebar, switcher, cover, frame.',
+          body: 'container, grid, stack, cluster и ещё четыре.',
         },
         {
-          name: 'Утилиты',
-          size: '19,8 КБ',
-          body: 'Отступы, display, flex, grid, типографика, цвет, границы, тени и брейкпоинты.',
+          name: 'База',
+          size: '0,8 КБ',
+          body: 'Заголовки, ссылки, код, таблицы, формы, медиа.',
+        },
+        {
+          name: 'Токены',
+          size: '1,7 КБ',
+          body: 'Цвет, типографика, отступы, радиусы, тени.',
+        },
+        {
+          name: 'Сброс',
+          size: '0,3 КБ',
+          body: 'Box model, отступы, медиа, формы.',
         },
       ],
-      note: 'Опционально: светлая и тёмная темы, Sass-подпакет и импорт по модулям.',
+      note: 'Темы, Sass и импорт по модулям — опционально.',
     },
   },
   install: {

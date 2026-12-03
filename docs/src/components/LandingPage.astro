@@ -282,7 +282,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
                         {String(index + 1).padStart(2, '0')}
                       </span>
                       <div>
-                        <p class="about-point-tag mono-label">{point.tag}</p>
                         <h3>{point.title}</h3>
                         <p set:html={inline(point.body)} />
                       </div>
@@ -315,7 +314,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
                   c.about.sheet.layers.map((layer, index) => (
                     <li class="sheet-row">
                       <span class="sheet-num mono" aria-hidden="true">
-                        {String(index + 1).padStart(2, '0')}
+                        {String(c.about.sheet.layers.length - index).padStart(2, '0')}
                       </span>
                       <div class="sheet-copy">
                         <h3>{layer.name}</h3>
