@@ -215,3 +215,23 @@ Knob'ы: `--bg`, `--clr`, `--fill`.
 - `color-mix()` и `light-dark()` — современный CSS; для критичного UI держите
   осмысленный фолбэк.
 - Градиенты из этих токенов — в разделе [Градиенты](../gradients/).
+
+## Использование в CSS
+
+Класс — сокращение для разметки. То же самое в стилях компонента:
+
+```css
+.cta {
+  background-color: var(--nc-accent);
+  color: var(--nc-accent-contrast);
+}
+.meta {
+  color: var(--nc-text-muted);
+}
+```
+
+Sass-сабпакет возвращает те же значения: `nc.nc-color("accent")` и
+`nc.nc-color("text-muted")`. Именованные цвета палитры берутся через
+`nc.nc-palette("primary")`. См. [Sass-сабпакет](../../sass/).
+
+Брейкпоинт — это то же объявление внутри media query; второй класс не нужен.

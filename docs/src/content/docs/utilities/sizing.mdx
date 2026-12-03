@@ -117,3 +117,25 @@ For a responsive shell, the `cover`, `frame`, and `switcher` primitives often
 express the intent better than a stack of width classes. See
 [Layout Primitives](../../layout/).
 :::
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.hero {
+  inline-size: 100%;
+  min-block-size: var(--nc-space-24);
+}
+.avatar {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+```
+
+The Sass subpackage exposes the same value: `nc.nc-space(24)`. The fixed 4px
+steps map to the spacing accessor; percentage and viewport keywords stay
+literal. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

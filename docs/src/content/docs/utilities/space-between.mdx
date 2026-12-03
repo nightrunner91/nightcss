@@ -43,3 +43,19 @@ the layout and does not need a rule on every child.
 
 Do not combine `space-y-*` with margins on the same children; the two compete for
 the same space. See [Margin](../margin/) for the per-child tools.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.stack > :not(:last-child) {
+  margin-block-end: var(--nc-space-4);
+}
+```
+
+The Sass subpackage exposes the same value: `nc.nc-space(4)`. See [Sass
+subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

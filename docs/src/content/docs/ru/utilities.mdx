@@ -34,6 +34,50 @@ description: Справочник классов — семейства утил
 <div class="p-4" style="--p: 37px">Разовое значение</div>
 ```
 
+## Не только в HTML, но и в CSS
+
+Класс — лишь один способ добраться до значения. Класс, обычный CSS-токен и
+Sass-аксессор указывают на одну и ту же шкалу `--nc-*`, поэтому стиль можно
+держать в разметке или в stylesheet, не дублируя значения.
+
+| Класс | Обычный CSS | Sass |
+|---|---|---|
+| `p-4` | `padding: var(--nc-space-4)` | `padding: nc.nc-space(4)` |
+| `rounded-lg` | `border-radius: var(--nc-radius-lg)` | `border-radius: nc.nc-radius("lg")` |
+| `shadow-md` | `box-shadow: var(--nc-shadow-md)` | `box-shadow: nc.nc-shadow("md")` |
+| `bg-accent` | `background-color: var(--nc-accent)` | `background-color: nc.nc-color("accent")` |
+| `text-lg` | `font-size: var(--nc-text-lg)` | `font-size: nc.nc-text("lg")` |
+
+```css
+/* Обычный CSS: без Sass и сборки. */
+.card {
+  padding: var(--nc-space-4);
+  border-radius: var(--nc-radius-lg);
+  box-shadow: var(--nc-shadow-md);
+  background-color: var(--nc-accent);
+}
+```
+
+```scss
+/* SCSS: опциональные аксессоры добавляют литеральный fallback и сохраняют темизацию. */
+@use "nightcss/scss" as nc;
+
+.card {
+  padding: nc.nc-space(4);
+  border-radius: nc.nc-radius("lg");
+  box-shadow: nc.nc-shadow("md");
+  background-color: nc.nc-color("accent");
+}
+```
+
+Выбирайте класс, когда стиль локально относится к разметке, и обычный токен или
+Sass-аксессор, когда правило живёт в стилях компонента, media query или
+селекторе состояния. Аксессоры покрывают токен-ориентированные шкалы значений;
+поведенческие семейства вроде display, flex и overflow остаются только
+классами — так задумано. Полный список функций — в разделе
+[Sass-сабпакет](../sass/). Семейства на токенах ниже заканчиваются коротким
+примером **«Использование в CSS»**.
+
 ## Knob'ы
 
 У большинства семейств есть короткое свойство. Оно переопределяет всё семейство

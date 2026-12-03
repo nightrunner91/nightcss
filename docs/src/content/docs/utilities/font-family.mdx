@@ -48,3 +48,22 @@ face without changing the body font:
 - Font family has no breakpoint variants. A different face at a breakpoint is
   rare and better expressed in a component style.
 - Use `font-display: swap` so text is readable before the web font arrives.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.body {
+  font-family: var(--nc-font-sans);
+}
+.code {
+  font-family: var(--nc-font-mono);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-font("sans")` and
+`nc.nc-font("mono")`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

@@ -47,3 +47,22 @@ Responsive: `line-height-sm-25` … `line-height-2xl-2`.
 Very large text needs tighter leading than body copy; the default browser line
 height is usually too loose above `2rem`. See [Type Scale](../type-scale/) for
 the size steps.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.heading {
+  line-height: 1.25;
+}
+.copy {
+  line-height: var(--nc-leading-relaxed);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-line-height(25)` and
+`nc.nc-leading("relaxed")`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

@@ -208,6 +208,8 @@ NightCSS also ships an optional Sass subpackage (`nightcss/scss`) for projects t
 }
 ```
 
+The functions use the same scales as the utility classes: `nc-space(4)` and `p-4` both resolve to `--nc-space-4`, and plain CSS can read that token directly.
+
 The token maps are re-exported too, for compile-time access and math: `map.get(nc.$nc-space, 4)` → `1rem`.
 
 That is all there is to it — NightCSS needs no JavaScript and no bundler configuration.

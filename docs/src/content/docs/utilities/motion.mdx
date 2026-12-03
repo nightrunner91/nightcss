@@ -253,3 +253,20 @@ essential state in the transition.
   do not delay the ring.
 - Flashing, strobing, and large parallax effects are not worth the risk. Keep
   motion subtle and purposeful.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.chip {
+  transition-duration: var(--nc-speed-short);
+  transition-timing-function: var(--nc-timing-standard);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-speed("short")` and
+`nc.nc-timing("standard")`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

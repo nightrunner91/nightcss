@@ -46,3 +46,19 @@ Responsive: `font-weight-sm-600` … `font-weight-2xl-900`.
   property in your CSS; see [Font Style](../font-style/).
 - Use `text-muted` for quieter copy. Weight is not a substitute for colour
   contrast.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.label {
+  font-weight: var(--nc-weight-medium);
+}
+```
+
+The Sass subpackage exposes the same value: `nc.nc-weight("medium")`. See [Sass
+subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

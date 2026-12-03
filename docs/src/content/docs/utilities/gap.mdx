@@ -48,3 +48,20 @@ margin belongs to each child and has to be removed from the last one.
 For a vertical stack of prose, see [Space Between](../space-between/). For the
 layout primitives that encode `gap` for you, see
 [Layout Primitives](../../layout/).
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.cluster {
+  display: flex;
+  gap: var(--nc-space-4);
+}
+```
+
+The Sass subpackage exposes the same value: `nc.nc-space(4)`. See [Sass
+subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

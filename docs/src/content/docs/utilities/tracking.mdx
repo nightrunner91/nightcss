@@ -43,3 +43,22 @@ Responsive: `spacing-sm-tight` … `spacing-2xl-wider`.
   loose.
 - Open up small uppercase labels so they stay legible.
 - Avoid wide tracking on body copy: it slows reading and makes lines longer.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.overline {
+  letter-spacing: var(--nc-tracking-wider);
+}
+.hero {
+  letter-spacing: var(--nc-tracking-tight);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-tracking("wider")` and
+`nc.nc-tracking("tight")`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

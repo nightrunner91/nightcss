@@ -104,3 +104,22 @@ documented on its own page.
 - Do not rely on size alone to show hierarchy. Weight, spacing, and position do
   more work than another 2px.
 - For readable line length, use `max-w-prose` from [Sizing](../sizing/).
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.lede {
+  font-size: var(--nc-text-lg);
+}
+.hero {
+  font-size: var(--nc-text-4xl);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-text("lg")` and
+`nc.nc-text("4xl")`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

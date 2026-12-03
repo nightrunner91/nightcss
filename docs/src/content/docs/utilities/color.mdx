@@ -215,3 +215,24 @@ surrounding text, use `currentColor` and set the text colour on the parent:
 - `color-mix()` and `light-dark()` are modern CSS; keep a meaningful fallback for
   critical UI.
 - For gradients built from these tokens, see [Gradients](../gradients/).
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.cta {
+  background-color: var(--nc-accent);
+  color: var(--nc-accent-contrast);
+}
+.meta {
+  color: var(--nc-text-muted);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-color("accent")` and
+`nc.nc-color("text-muted")`. Named palette colours use
+`nc.nc-palette("primary")`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

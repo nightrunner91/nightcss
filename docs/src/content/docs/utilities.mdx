@@ -34,6 +34,49 @@ That gives you three levels of control:
 <div class="p-4" style="--p: 37px">One-off value</div>
 ```
 
+## Use in CSS, not only in HTML
+
+The class is only one way to reach a value. The class, the plain CSS token, and
+the Sass accessor all resolve to the same `--nc-*` scale, so a style can live in
+markup or in a stylesheet without being redefined.
+
+| Class | Plain CSS | Sass |
+|---|---|---|
+| `p-4` | `padding: var(--nc-space-4)` | `padding: nc.nc-space(4)` |
+| `rounded-lg` | `border-radius: var(--nc-radius-lg)` | `border-radius: nc.nc-radius("lg")` |
+| `shadow-md` | `box-shadow: var(--nc-shadow-md)` | `box-shadow: nc.nc-shadow("md")` |
+| `bg-accent` | `background-color: var(--nc-accent)` | `background-color: nc.nc-color("accent")` |
+| `text-lg` | `font-size: var(--nc-text-lg)` | `font-size: nc.nc-text("lg")` |
+
+```css
+/* Plain CSS: no Sass, no build step. */
+.card {
+  padding: var(--nc-space-4);
+  border-radius: var(--nc-radius-lg);
+  box-shadow: var(--nc-shadow-md);
+  background-color: var(--nc-accent);
+}
+```
+
+```scss
+/* SCSS: the optional accessors add a literal fallback and stay themeable. */
+@use "nightcss/scss" as nc;
+
+.card {
+  padding: nc.nc-space(4);
+  border-radius: nc.nc-radius("lg");
+  box-shadow: nc.nc-shadow("md");
+  background-color: nc.nc-color("accent");
+}
+```
+
+Choose a class when the style is local to markup, and a plain token or Sass
+accessor when the rule belongs in a component stylesheet, a media query, or a
+state selector. The accessors cover the token-backed value scales; behavioral
+families such as display, flex, and overflow stay class-only by design. See the
+[Sass subpackage](../sass/) for the full function list. Token-backed families
+below end with a short **Use in CSS** example for their own properties.
+
 ## Knobs
 
 Most families read one short property. The property overrides the whole family on

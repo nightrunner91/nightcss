@@ -11,6 +11,12 @@ exposes accessor functions and mixins — all on the modern module system
 @use "nightcss/scss" as nc;
 ```
 
+The accessors read the same scales that back the utility classes: `nc-space(4)`
+and `p-4` both resolve to `--nc-space-4`. That means one value can be a class in
+markup or a property in a component stylesheet. Plain CSS can skip the subpackage
+and read the token directly: `padding: var(--nc-space-4)`. See
+[Utilities](../utilities/) for the side-by-side examples.
+
 ## Token maps
 
 The token maps are re-exported for compile-time access and math. Every map is

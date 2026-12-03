@@ -77,3 +77,22 @@ the `frame` primitive, otherwise the image corners stay square:
 ```
 
 See [Border](../border/) for the edge and [Shadow](../shadow/) for elevation.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.card {
+  border-radius: var(--nc-radius-lg);
+}
+.pill {
+  border-radius: var(--nc-radius-full);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-radius("lg")` and
+`nc.nc-radius("full")`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

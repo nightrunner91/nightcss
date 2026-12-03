@@ -50,3 +50,25 @@ own CSS when direction matters.
 
 Offsets are base-only. A responsive offset is rare enough that a media query is
 clearer than another matrix of classes.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.badge {
+  position: absolute;
+  inset-block-start: var(--nc-space-4);
+  inset-inline-start: var(--nc-space-4);
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+```
+
+The Sass subpackage exposes the same value: `nc.nc-space(4)`. See [Sass
+subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

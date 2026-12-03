@@ -150,3 +150,19 @@ for the tokens.
 - Check contrast against the lightest and darkest stop, not the average.
 - Keep gradient text to short lines.
 - Gradients have no breakpoint variants. They are colour, not layout.
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.hero {
+  background-image: var(--nc-gradient-primary-success);
+}
+```
+
+The Sass subpackage exposes the same value: `nc.nc-gradient("primary_success")`.
+See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.

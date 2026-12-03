@@ -47,3 +47,22 @@ query for the rare responsive side.
 
 For outer spacing, see [Margin](../margin/). For space between children, see
 [Gap](../gap/).
+
+## Use in CSS
+
+The class is the markup shorthand. The same style in a component stylesheet:
+
+```css
+.article {
+  padding: var(--nc-space-4);
+}
+.article-wide {
+  padding-inline: var(--nc-space-6);
+}
+```
+
+The Sass subpackage exposes the same values: `nc.nc-space(4)` and
+`nc.nc-space(6)`. See [Sass subpackage](../../sass/).
+
+A breakpoint is the same declaration inside a media query; you do not need a
+second class.
