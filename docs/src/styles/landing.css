@@ -64,6 +64,16 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur: 180ms;
 
+  /* The landing header gathers into an island once the page moves. One curve
+     drives the whole morph, so the shape reads as a single gesture. */
+  --ease-island: cubic-bezier(0.32, 0.72, 0, 1);
+  --island-dur: 460ms;
+  --island-fill: color-mix(in srgb, var(--bg) 78%, transparent);
+  --island-max: 1040px;
+  --island-shadow:
+    0 16px 36px -28px rgb(0 0 0 / 0.18),
+    0 2px 8px -6px rgb(0 0 0 / 0.08);
+
   /* Hero haze: three blurred colour fields under a grain plate. Light mode
      reads as a pale print wash; dark mode lights up like the night sky. */
   --hero-aura-1: color-mix(in srgb, #6328da 50%, transparent);
@@ -119,6 +129,13 @@
   --accent: #5ab9fc;
   --accent-ink: #0a0d14;
   --wave-opacity: 0.15;
+
+  /* The same shadow geometry as light, sunk into the night surface, with the
+     fill kept translucent so the frosted layer has something to show. */
+  --island-fill: color-mix(in srgb, #10151f 78%, transparent);
+  --island-shadow:
+    0 16px 36px -28px rgb(0 0 0 / 0.7),
+    0 2px 8px -6px rgb(0 0 0 / 0.35);
 
   --hero-aura-1: color-mix(in srgb, #6328da 62%, transparent);
   --hero-aura-2: color-mix(in srgb, #ff1bf1 34%, transparent);
@@ -306,36 +323,21 @@ svg {
 
 /* ---------------------------------------------------------------- header */
 
+/* The landing header is one element that morphs rather than two states that
+   swap: at the top of the page it is a transparent row on the container grid,
+   and once the page moves it gathers into a compact island. The brand, the
+   links and the preferences ride the same shape, so nothing jumps and no
+   second header is mounted. */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
   block-size: var(--nav);
   background: transparent;
-}
 
-/* the fill and the rule live on a layer so they fade instead of snapping */
-.site-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--bg);
-  border-block-end: 1px solid var(--line);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 320ms var(--ease);
-}
-
-.site-header.is-scrolled::before,
-body.menu-open .site-header::before {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-header::before {
-    transition-duration: 0ms;
-  }
+  --island-inset: 12px;
+  --island-rise: 10px;
+  --island-pad: 10px;
 }
 
 .header-inner {
@@ -344,7 +346,84 @@ body.menu-open .site-header::before {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 24px;
-  block-size: 100%;
+  block-size: var(--nav);
+  margin-block-start: 0;
+  padding-block: 0;
+  padding-inline: 0;
+  border-radius: 0;
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  backdrop-filter: blur(0px) saturate(1);
+  /* The hairline is an inset ring, not a border: it cannot push the brand a
+     pixel off the page grid while the header still rests on it. */
+  box-shadow:
+    inset 0 0 0 1px transparent,
+    0 16px 36px -28px transparent,
+    0 2px 8px -6px transparent;
+}
+
+/* Transitions are armed after the first frame: a deep link that lands
+   mid-page settles straight into the island instead of morphing on load. */
+.site-header.is-header-ready .header-inner {
+  transition:
+    inline-size var(--island-dur) var(--ease-island),
+    block-size var(--island-dur) var(--ease-island),
+    margin-block-start var(--island-dur) var(--ease-island),
+    padding-block var(--island-dur) var(--ease-island),
+    padding-inline var(--island-dur) var(--ease-island),
+    border-radius var(--island-dur) var(--ease-island),
+    background-color var(--island-dur) var(--ease-island),
+    -webkit-backdrop-filter var(--island-dur) var(--ease-island),
+    backdrop-filter var(--island-dur) var(--ease-island),
+    box-shadow var(--island-dur) var(--ease-island);
+}
+
+/* The island: a fixed ceiling keeps it from stretching into a bar on wide
+   screens, while the gutter keeps it shy of the viewport edges on narrow
+   ones. Height, horizontal padding and vertical padding all resolve from the
+   control size, so the row sits identically on every side. */
+.site-header.is-scrolled .header-inner {
+  inline-size: min(
+    100% - 2 * var(--gut) - 2 * var(--island-inset),
+    var(--island-max)
+  );
+  block-size: calc(var(--control) + 2 * var(--island-pad));
+  margin-block-start: var(--island-rise);
+  padding: var(--island-pad);
+  border-radius: 16px;
+  background-color: var(--island-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--line-strong) 55%, transparent),
+    var(--island-shadow);
+}
+
+@media (max-width: 639px) {
+  .site-header {
+    --island-inset: 8px;
+    --island-rise: 6px;
+    --island-pad: 6px;
+  }
+}
+
+/* The pills are drawn by their fill alone: a frame inside the island's glass
+   only adds another edge to read. The fill takes over the definition, and the
+   extra padding keeps the 40px height and 32px segments where they were.
+
+   The active segment is a muted ink chip mixed with a touch of accent: a
+   tinted chip on a tinted track is a colour-only state and fails non-text
+   contrast, but a solid accent chip shouts louder than the CTA next to it.
+   The ink keeps the state unmistakable and lets the CTA stay the loudest
+   element in the row. */
+.theme-switch,
+.lang-switch {
+  --switch-active-bg: color-mix(in srgb, var(--nc-accent) 30%, var(--nc-text));
+  --switch-active-ink: var(--nc-accent-contrast);
+
+  border: 0;
+  padding: calc(var(--switch-pad) + 1px);
+  background: color-mix(in srgb, var(--nc-border-strong) 30%, var(--nc-surface));
 }
 
 .brand {
@@ -355,6 +434,14 @@ body.menu-open .site-header::before {
   gap: 8px;
   block-size: var(--control);
   color: var(--ink);
+  transform: translateX(0);
+  transition: transform var(--island-dur) var(--ease-island);
+}
+
+/* Inside the island the brand eases a touch off the rounded corner and steps
+   down a size, so it sits in the slab rather than on its edge. */
+.site-header.is-scrolled .brand {
+  transform: translateX(4px);
 }
 
 .brand-mark {
@@ -371,6 +458,11 @@ body.menu-open .site-header::before {
   font-weight: 500;
   letter-spacing: 0.03em;
   line-height: 1;
+  transition: font-size var(--island-dur) var(--ease-island);
+}
+
+.site-header.is-scrolled .brand-name {
+  font-size: 16px;
 }
 
 .brand-tail {

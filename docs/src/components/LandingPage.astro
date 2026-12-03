@@ -896,13 +896,30 @@ const initialCode = tokenCode(225, 4, 16, 55);
     <script>
       const copyStatus = document.querySelector("[data-copy-status]");
 
+      /* The landing bar rests on the page while the page is at the top and
+         gathers into an island once scroll begins. Two thresholds keep the
+         state from flickering when the page is parked right at the edge. The
+         transitions themselves live in CSS and stay off until the first frame,
+         so a deep link opens already settled. */
       const siteHeader = document.querySelector(".site-header");
       if (siteHeader instanceof HTMLElement) {
+        const collapseAt = 8;
+        const expandAt = 3;
+        let collapsed = false;
         let headerTick = false;
+
         const syncHeader = () => {
           headerTick = false;
-          siteHeader.classList.toggle("is-scrolled", window.scrollY > 0);
+          const y = window.scrollY;
+          if (!collapsed && y > collapseAt) {
+            collapsed = true;
+            siteHeader.classList.add("is-scrolled");
+          } else if (collapsed && y <= expandAt) {
+            collapsed = false;
+            siteHeader.classList.remove("is-scrolled");
+          }
         };
+
         window.addEventListener(
           "scroll",
           () => {
@@ -912,7 +929,13 @@ const initialCode = tokenCode(225, 4, 16, 55);
           },
           { passive: true },
         );
+        window.addEventListener("resize", syncHeader, { passive: true });
         syncHeader();
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            siteHeader.classList.add("is-header-ready");
+          });
+        });
       }
 
       /* The pen's wave loop, unchanged: one point per pixel, the sine centered
