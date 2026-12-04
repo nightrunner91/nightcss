@@ -43,3 +43,27 @@
 .ph-github-logo::before {
   content: '\e576';
 }
+
+.ph-squares-four::before {
+  content: '\e464';
+}
+
+.ph-layout::before {
+  content: '\e6d6';
+}
+
+.ph-text-aa::before {
+  content: '\e6ee';
+}
+
+.ph-palette::before {
+  content: '\e6c8';
+}
+
+.ph-arrow-counter-clockwise::before {
+  content: '\e038';
+}
+
+.ph-arrows-horizontal::before {
+  content: '\eb06';
+}

@@ -60,9 +60,6 @@ const escapeHtml = (value: string) =>
 const inline = (value: string) =>
   escapeHtml(value).replace(/`([^`]+)`/g, "<code>$1</code>");
 
-const breakable = (value: string) =>
-  escapeHtml(value).replaceAll("/", "/<wbr>");
-
 const tokenCode = (
   hue: number,
   radius: number,
@@ -270,7 +267,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
       </section>
 
       <section
-        class="section section--proof section--screen"
+        class="section section--proof"
         id="install"
         aria-labelledby="install-title"
       >
@@ -281,30 +278,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
                 <h2 id="install-title">{c.install.title}</h2>
                 <p class="lead" set:html={inline(c.install.lede)} />
               </header>
-
-              <dl class="methods">
-                {
-                  c.install.methods.map((method) => (
-                    <div class="method">
-                      <dt>{method.name}</dt>
-                      <dd>
-                        <code set:html={breakable(method.code)} />
-                      </dd>
-                      <dd>
-                        <button
-                          class="copy"
-                          type="button"
-                          data-copy={method.code}
-                          data-copied-label={c.hero.copied}
-                          data-failed-label={c.hero.copyFailed}
-                        >
-                          {c.hero.copy}
-                        </button>
-                      </dd>
-                    </div>
-                  ))
-                }
-              </dl>
             </div>
 
             <figure class="proof-visual">
@@ -319,29 +292,52 @@ const initialCode = tokenCode(225, 4, 16, 55);
                   </span>
                 </div>
                 <div class="bench" data-ui>
-                  <div class="bench-panes">
-                    <section
-                      class="pane pane--raw"
-                      aria-label={c.install.compare.rawLabel}
-                    >
-                      <div class="pane-head">
+                  <div class="compare">
+                    <div class="compare-head">
+                      <div class="compare-meta">
                         <span class="mono">{c.install.compare.rawLabel}</span>
-                        <span class="pane-note">{c.install.compare.rawNote}</span>
+                        <span class="compare-subnote">{c.install.compare.rawNote}</span>
                       </div>
-                      <div class="pane-host" data-specimen="raw"></div>
-                    </section>
-                    <section
-                      class="pane pane--styled"
-                      aria-label={c.install.compare.styledLabel}
-                    >
-                      <div class="pane-head">
+                      <div class="compare-meta compare-meta--end">
                         <span class="mono">{c.install.compare.styledLabel}</span>
-                        <span class="pane-note"
-                          >{c.install.compare.styledNote}</span
-                        >
+                        <span class="compare-subnote">{c.install.compare.styledNote}</span>
                       </div>
-                      <div class="pane-host" data-specimen="styled"></div>
-                    </section>
+                    </div>
+                    <div class="compare-frame" data-compare-frame style="--pos: 50%">
+                      <span class="compare-line" aria-hidden="true"></span>
+                      <div
+                        class="compare-handle"
+                        role="slider"
+                        tabindex="0"
+                        aria-label={c.install.compare.dividerLabel}
+                        aria-describedby="compare-hint"
+                        aria-orientation="horizontal"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="50"
+                        aria-valuetext={`${c.install.compare.rawLabel} 50%, ${c.install.compare.styledLabel} 50%`}
+                        data-compare-handle
+                        data-raw-label={c.install.compare.rawLabel}
+                        data-styled-label={c.install.compare.styledLabel}
+                      >
+                        <span class="compare-grip" aria-hidden="true">
+                          <span class="ph ph-arrows-horizontal"></span>
+                        </span>
+                      </div>
+                      <div
+                        class="compare-layer compare-layer--raw"
+                        data-specimen="raw"
+                        aria-hidden="true"
+                        inert
+                      ></div>
+                      <div
+                        class="compare-layer compare-layer--styled"
+                        data-specimen="styled"
+                      ></div>
+                    </div>
+                    <p class="sr-only" id="compare-hint">
+                      {c.install.compare.dividerHint}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -360,12 +356,14 @@ const initialCode = tokenCode(225, 4, 16, 55);
             <div class="cascade-copy">
               <h2 id="cascade-title">{c.cascade.title}</h2>
               <p class="lead" set:html={inline(c.cascade.lede)} />
-              <p class="cascade-note">{c.cascade.note}</p>
             </div>
 
             <div class="cascade-visual">
               <ol class="cascade-stack" data-cascade>
-                <li class="cascade-slab cascade-slab--yours" style="--i: 5">
+                <li
+                  class="cascade-slab cascade-slab--yours"
+                  style="--i: 5; --level: 0"
+                >
                   <span class="cascade-slab-index mono" aria-hidden="true"
                     >↑</span
                   >
@@ -374,13 +372,14 @@ const initialCode = tokenCode(225, 4, 16, 55);
                 </li>
                 {
                   c.cascade.layers.map((layer, index) => (
-                    <li class="cascade-slab" style={`--i: ${4 - index}`}>
-                      <span class="cascade-slab-index mono" aria-hidden="true">
-                        {String(c.cascade.layers.length - index).padStart(
-                          2,
-                          '0',
-                        )}
-                      </span>
+                    <li
+                      class="cascade-slab"
+                      style={`--i: ${4 - index}; --level: ${index + 1}`}
+                    >
+                      <span
+                        class={`cascade-slab-index ph ph-${layer.icon}`}
+                        aria-hidden="true"
+                      />
                       <span class="cascade-slab-name">{layer.name}</span>
                       <span class="cascade-slab-meta">{layer.body}</span>
                       <span class="cascade-slab-size mono">{layer.size}</span>
@@ -1354,7 +1353,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
           shadow.append(bundle.content.cloneNode(true));
           const extra = document.createElement("style");
           extra.textContent = `
-            :host { display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; background: var(--nc-surface); color: var(--nc-text); font-family: var(--nc-font-sans); font-size: var(--nc-text-base); line-height: var(--nc-leading-normal); padding: 24px; }
+            :host { display: flex; flex-direction: column; justify-content: flex-start; min-block-size: 100%; background: var(--nc-surface); color: var(--nc-text); font-family: var(--nc-font-sans); font-size: var(--nc-text-base); line-height: var(--nc-leading-normal); padding: 24px; }
             .demo-card { padding: 20px; border: 1px solid var(--nc-border); border-radius: var(--nc-radius-lg); background: var(--nc-surface-raised); }
             .demo-btn { padding: 10px 16px; border: 0; border-radius: var(--nc-radius-md); background: var(--nc-accent); color: var(--nc-accent-contrast); font: 500 14px/1 var(--nc-font-sans); }
             .demo-form { display: grid; gap: 10px; margin-top: 14px; }
@@ -1364,16 +1363,18 @@ const initialCode = tokenCode(225, 4, 16, 55);
             .demo-card h3 { margin: 0 0 8px; }
             .demo-card p { margin: 0 0 10px; color: var(--nc-text-muted); }
             .demo-link { color: var(--nc-accent); }
+            @media (max-width: 639px) { :host { padding: 16px; } .demo-card { padding: 16px; } }
           `;
           shadow.append(extra);
         } else {
           const rawStyle = document.createElement("style");
           rawStyle.textContent = `
-            :host { all: initial; display: flex; flex-direction: column; justify-content: center; min-block-size: 100%; background: #ffffff; color: #000000; padding: 24px; font-family: initial; }
+            :host { all: initial; display: flex; flex-direction: column; justify-content: flex-start; min-block-size: 100%; background: #ffffff; color: #000000; padding: 24px; font-family: initial; }
             .demo-card { display: block; }
             .demo-form { display: block; margin-top: 12px; }
             .demo-form label { display: block; margin-bottom: 8px; }
             .demo-form input, .demo-form select { display: inline-block; }
+            @media (max-width: 639px) { :host { padding: 16px; } }
           `;
           shadow.append(rawStyle);
         }
@@ -1382,6 +1383,111 @@ const initialCode = tokenCode(225, 4, 16, 55);
 
       mountSpecimen(rawHost, false);
       mountSpecimen(styledHost, true);
+
+      /* The two renderings sit in the same grid cell. The divider only changes
+         a clip on each layer, so both keep the full width they were designed
+         for and the split stays aligned at any viewport. */
+      const compareFrame = document.querySelector("[data-compare-frame]");
+      const compareHandle = document.querySelector("[data-compare-handle]");
+
+      if (
+        compareFrame instanceof HTMLElement &&
+        compareHandle instanceof HTMLElement
+      ) {
+        const rawLabel = compareHandle.dataset.rawLabel ?? "";
+        const styledLabel = compareHandle.dataset.styledLabel ?? "";
+        let position = 50;
+
+        const render = (next: number) => {
+          position = Math.min(100, Math.max(0, next));
+          const rounded = Math.round(position);
+          compareFrame.style.setProperty("--pos", `${position}%`);
+          compareHandle.setAttribute("aria-valuenow", String(rounded));
+          compareHandle.setAttribute(
+            "aria-valuetext",
+            `${rawLabel} ${rounded}%, ${styledLabel} ${100 - rounded}%`,
+          );
+        };
+
+        const positionFromPointer = (event: PointerEvent) => {
+          const box = compareFrame.getBoundingClientRect();
+          if (box.width <= 0) return position;
+          return ((event.clientX - box.left) / box.width) * 100;
+        };
+
+        compareHandle.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          compareHandle.focus({ preventScroll: true });
+          event.preventDefault();
+          compareHandle.setPointerCapture(event.pointerId);
+          compareFrame.classList.add("is-dragging");
+          render(positionFromPointer(event));
+        });
+
+        compareHandle.addEventListener("pointermove", (event) => {
+          if (!compareHandle.hasPointerCapture(event.pointerId)) return;
+          render(positionFromPointer(event));
+        });
+
+        const release = (event: PointerEvent) => {
+          if (compareHandle.hasPointerCapture(event.pointerId)) {
+            compareHandle.releasePointerCapture(event.pointerId);
+          }
+          compareFrame.classList.remove("is-dragging");
+        };
+
+        compareHandle.addEventListener("pointerup", release);
+        compareHandle.addEventListener("pointercancel", release);
+        compareHandle.addEventListener("lostpointercapture", () => {
+          compareFrame.classList.remove("is-dragging");
+        });
+
+        compareHandle.addEventListener("dblclick", () => render(50));
+
+        compareHandle.addEventListener("keydown", (event) => {
+          const step = event.shiftKey ? 10 : 2;
+
+          switch (event.key) {
+            case "ArrowLeft":
+            case "ArrowDown":
+              render(position - step);
+              break;
+            case "ArrowRight":
+            case "ArrowUp":
+              render(position + step);
+              break;
+            case "PageDown":
+              render(position - 10);
+              break;
+            case "PageUp":
+              render(position + 10);
+              break;
+            case "Home":
+              render(0);
+              break;
+            case "End":
+              render(100);
+              break;
+            default:
+              return;
+          }
+
+          event.preventDefault();
+        });
+
+        /* Keyboard focus can land on a control that the divider is clipping.
+           Reveal the styled rendering in full so the focus ring is never lost. */
+        styledHost?.addEventListener("focusin", (event) => {
+          const target = event.composedPath()[0];
+          if (!(target instanceof HTMLElement)) return;
+          const box = compareFrame.getBoundingClientRect();
+          if (box.width <= 0) return;
+          const split = box.left + (box.width * position) / 100;
+          if (target.getBoundingClientRect().left < split) render(0);
+        });
+
+        render(50);
+      }
     </script>
   </body>
 </html>

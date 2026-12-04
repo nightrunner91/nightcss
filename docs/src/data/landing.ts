@@ -7,8 +7,6 @@ const docs = {
 
 const github = 'https://github.com/nightrunner91/nightcss';
 const npm = 'https://www.npmjs.com/package/nightcss';
-const cdn =
-  '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">';
 
 const nativeHref = {
   en: '/nightcss/native-patterns/',
@@ -66,9 +64,6 @@ const en = {
     titleBefore: 'The CSS foundation',
     titleAccent: 'in one file.',
     lede: 'No config, no JavaScript, no build step.',
-    copy: 'Copy',
-    copied: 'Copied',
-    copyFailed: 'Select and copy',
     primary: { label: 'Get started', href: docs.en },
     secondary: { label: 'View source', href: github },
     facts: [
@@ -87,44 +82,46 @@ const en = {
         name: 'Utilities',
         size: '19.8 KB',
         body: 'Spacing, flex, grid, type, colour, borders, motion.',
+        icon: 'squares-four',
       },
       {
         name: 'Layout',
         size: '0.9 KB',
         body: 'container, grid, stack, cluster and four more.',
+        icon: 'layout',
       },
       {
         name: 'Base',
         size: '0.8 KB',
         body: 'Headings, links, code, tables, forms, media.',
+        icon: 'text-aa',
       },
       {
         name: 'Tokens',
         size: '1.7 KB',
         body: 'Colour, type, space, radius, shadow, motion.',
+        icon: 'palette',
       },
       {
         name: 'Reset',
         size: '0.3 KB',
         body: 'Box model, margins, media, forms.',
+        icon: 'arrow-counter-clockwise',
       },
     ],
-    note: 'Themes, Sass and per-module imports are optional.',
   },
   install: {
     title: 'Same markup. Two browsers.',
-    lede: 'The left pane is the browser default. The right pane is the same HTML after one import and a few lines of your own CSS.',
-    methods: [
-      { name: 'CDN', code: cdn },
-      { name: 'npm', code: 'npm install nightcss' },
-      { name: 'CSS', code: '@import "nightcss";' },
-    ],
+    lede: 'The left side is the browser default. The right side is the same HTML after one import and a few lines of your own CSS.',
     compare: {
       title: 'The same markup, twice.',
       rawLabel: 'Browser default',
       styledLabel: 'NightCSS + your CSS',
       rawNote: 'No stylesheet',
       styledNote: 'One import, your rules',
+      dividerLabel: 'Comparison position',
+      dividerHint:
+        'Drag the divider, or focus it and use the arrow keys, to compare the two renderings.',
       specimen: {
         title: 'Field notes',
         body: 'The base layer styles the elements the browser already ships: headings, links, code, forms and media.',
@@ -341,9 +338,6 @@ const ru = {
     titleBefore: 'CSS-фундамент',
     titleAccent: 'в одном файле.',
     lede: 'Без конфига, без JavaScript, без сборки.',
-    copy: 'Копировать',
-    copied: 'Скопировано',
-    copyFailed: 'Скопируйте вручную',
     primary: { label: 'Начать', href: docs.ru },
     secondary: { label: 'Исходники', href: github },
     facts: [
@@ -362,44 +356,46 @@ const ru = {
         name: 'Утилиты',
         size: '19,8 КБ',
         body: 'Отступы, flex, grid, типографика, цвет, границы.',
+        icon: 'squares-four',
       },
       {
         name: 'Layout',
         size: '0,9 КБ',
         body: 'container, grid, stack, cluster и ещё четыре.',
+        icon: 'layout',
       },
       {
         name: 'База',
         size: '0,8 КБ',
         body: 'Заголовки, ссылки, код, таблицы, формы, медиа.',
+        icon: 'text-aa',
       },
       {
         name: 'Токены',
         size: '1,7 КБ',
         body: 'Цвет, типографика, отступы, радиусы, тени.',
+        icon: 'palette',
       },
       {
         name: 'Сброс',
         size: '0,3 КБ',
         body: 'Box model, отступы, медиа, формы.',
+        icon: 'arrow-counter-clockwise',
       },
     ],
-    note: 'Темы, Sass и импорт по модулям — по желанию.',
   },
   install: {
     title: 'Тот же HTML. Два браузера.',
     lede: 'Слева — то, что браузер рисует по умолчанию. Справа — тот же HTML после одного импорта и пары ваших правил.',
-    methods: [
-      { name: 'CDN', code: cdn },
-      { name: 'npm', code: 'npm install nightcss' },
-      { name: 'CSS', code: '@import "nightcss";' },
-    ],
     compare: {
       title: 'Одна и та же разметка, дважды.',
       rawLabel: 'Браузер по умолчанию',
       styledLabel: 'NightCSS + ваш CSS',
       rawNote: 'Без стилей',
       styledNote: 'Один импорт и ваши правила',
+      dividerLabel: 'Положение сравнения',
+      dividerHint:
+        'Двигайте разделитель мышью или стрелками клавиатуры, чтобы сравнить два варианта.',
       specimen: {
         title: 'Заметки',
         body: 'Базовый слой оформляет элементы, которые браузер уже умеет: заголовки, ссылки, код, формы и медиа.',
