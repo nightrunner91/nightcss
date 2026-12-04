@@ -35,6 +35,7 @@ const options = [
 
 <script>
   import { initSwitchIndicator } from '../scripts/switch-indicator';
+  import { commitTheme } from '../scripts/theme-transition';
 
   const storageKey = 'starlight-theme';
 
@@ -62,7 +63,7 @@ const options = [
 
   function setTheme(theme: string): void {
     localStorage.setItem(storageKey, theme);
-    paint(theme);
+    commitTheme(() => paint(theme));
   }
 
   buttons.forEach((button) => {

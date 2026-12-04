@@ -230,6 +230,21 @@ body.menu-open {
   color: var(--accent-ink);
 }
 
+/* A theme flip is committed as a snapshot: every property must jump to its
+   final value inside the incoming frame. If a transition is still easing, the
+   snapshot would capture the old colour and the crossfade would show it twice. */
+.is-theme-swapping *,
+.is-theme-swapping *::before,
+.is-theme-swapping *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -3864,5 +3879,10 @@ main>section.section--screen {
   .m-enter .hero-copy {
     opacity: 1;
     transform: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

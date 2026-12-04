@@ -51,6 +51,8 @@ const { toLight, toDark, language, link } = Astro.props;
 </div>
 
 <script>
+  import { commitTheme } from '../scripts/theme-transition';
+
   const storageKey = 'starlight-theme';
   const root = document.documentElement;
   const buttons = document.querySelectorAll<HTMLButtonElement>(
@@ -81,8 +83,10 @@ const { toLight, toDark, language, link } = Astro.props;
       } catch {
         /* the theme still flips for this session */
       }
-      root.dataset.theme = next;
-      sync();
+      commitTheme(() => {
+        root.dataset.theme = next;
+        sync();
+      });
     });
   });
 
