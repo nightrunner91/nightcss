@@ -1088,6 +1088,43 @@ const initialCode = tokenCode(225, 4, 16, 55);
         sizeLegends.forEach((el, index) => wireSize(el, index));
       }
 
+      /* The size bars draw themselves once, when the chart first comes into
+         view: each segment grows from its left edge, a beat after the one
+         before. Nothing is hidden before that, so the chart is still complete
+         without script, in print, and in a screenshot. */
+      const measureChart = document.querySelector(".measure");
+      const measureBarEl = document.querySelector(".measure-bar");
+      if (
+        measureChart instanceof HTMLElement &&
+        measureBarEl instanceof HTMLElement &&
+        "IntersectionObserver" in window
+      ) {
+        const measureSegments = [
+          ...measureBarEl.querySelectorAll("span"),
+        ];
+        const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const drawOnce = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            drawOnce.disconnect();
+            if (motion.matches) return;
+            measureSegments.forEach((segment, index) => {
+              segment.animate(
+                [{ transform: "scaleX(0)" }, { transform: "none" }],
+                {
+                  duration: 600,
+                  delay: index * 40,
+                  easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+                  fill: "backwards",
+                },
+              );
+            });
+          },
+          { threshold: 0.45 },
+        );
+        drawOnce.observe(measureChart);
+      }
+
       /* The pen's wave loop: one point every four pixels, a steady 80 px/s of
          phase, painted at 30 fps. The phase follows elapsed time, so a 120 Hz
          screen drifts at the same speed as a 60 Hz one. */

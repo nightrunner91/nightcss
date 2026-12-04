@@ -2210,6 +2210,7 @@ main>section.section--screen {
   inline-size: var(--w);
   background: color-mix(in srgb, var(--layer, var(--accent)) 70%, var(--line));
   cursor: pointer;
+  transform-origin: left center;
   transition:
     inline-size 0.6s var(--ease),
     background-color 0.2s var(--ease),
