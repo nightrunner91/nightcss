@@ -464,10 +464,11 @@ svg {
   }
 }
 
-/* Over the cascade plate the island turns into the plate's own glass and the
-   shell swaps to the inverted ink, so the header reads as part of the band
-   rather than a grey slab laid on top of it. */
-.site-header.is-on-plate {
+/* Over the dark cascade plate the island turns into the plate's own glass and
+   the shell swaps to the inverted ink, so the header reads as part of the band
+   rather than a grey slab laid on top of it. In light the plate is a pale tint
+   of the same paper, so the regular island already belongs there. */
+:root[data-theme='dark'] .site-header.is-on-plate {
   --ink: #eef2f8;
   --bg: #0c1017;
   --muted: #9aa6b8;
@@ -1324,29 +1325,27 @@ main>section.section--screen {
 /* ---------------------------------------------------------------- cascade */
 
 .section--cascade {
-  --plate-bg: #0c1017;
-  --plate-raised: #141a24;
-  --plate-line: #252d3a;
-  --plate-ink: #eef2f8;
-  --plate-muted: #9aa6b8;
-  --plate-accent: #7cb8ff;
-
-  /* The plate is dark in both themes, so it always uses the lit palette. */
-  --layer-utilities: #a78bfa;
-  --layer-layout: #4ade80;
-  --layer-base: #fcd34d;
-  --layer-tokens: #f472b6;
-  --layer-reset: #5ab9fc;
+  /* On paper the plate is a tinted band, not a block of another palette: the
+     same ink and lines as the rest of the page, one surface step deeper. */
+  --plate-bg: var(--surface);
+  --plate-raised: var(--surface-2);
+  --plate-line: var(--line);
+  --plate-ink: var(--ink);
+  --plate-muted: var(--muted);
+  --plate-accent: var(--accent);
 
   border-block: 1px solid var(--plate-line);
   background: var(--plate-bg);
   color: var(--plate-ink);
 }
 
+/* The night edition keeps the original deep plate, since a pale band on a dark
+   page would cut as hard as the dark band did on paper. */
 :root[data-theme='dark'] .section--cascade {
   --plate-bg: #05070c;
   --plate-raised: #0d121b;
   --plate-line: #1c2431;
+  --plate-ink: #eef2f8;
   --plate-muted: #93a0b3;
   --plate-accent: #5ab9fc;
 }
