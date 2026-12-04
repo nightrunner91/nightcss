@@ -2616,7 +2616,7 @@ main>section.section--screen {
 .compare-table thead th {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -2628,7 +2628,7 @@ main>section.section--screen {
 
 .compare-table tbody th {
   color: var(--ink);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -2636,7 +2636,7 @@ main>section.section--screen {
 
 .compare-table tbody td {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -2646,7 +2646,7 @@ main>section.section--screen {
 
 .compare-table tbody td.is-yes {
   color: var(--accent);
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .compare-table tbody td.is-no {
@@ -2660,7 +2660,7 @@ main>section.section--screen {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .compare-table tbody tr {
@@ -3931,11 +3931,11 @@ main>section.section--screen {
 
   .compare-table tbody th {
     grid-column: 1 / -1;
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .compare-table tbody td {
-    font-size: 13.5px;
+    font-size: 15px;
   }
 
   .compare-table tbody td::before {
