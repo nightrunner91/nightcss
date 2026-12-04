@@ -64,8 +64,8 @@
   content: '\e038';
 }
 
-.ph-arrows-horizontal::before {
-  content: '\eb06';
+.ph-split-horizontal::before {
+  content: '\e872';
 }
 
 .ph-arrow-right::before {

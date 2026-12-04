@@ -1670,10 +1670,7 @@ main>section.section--screen {
   inset-inline-start: var(--pos);
   z-index: 1;
   inline-size: 2px;
-  background: color-mix(in srgb, var(--ink) 42%, transparent);
-  box-shadow:
-    0 0 12px color-mix(in srgb, var(--accent) 36%, transparent),
-    0 0 2px color-mix(in srgb, var(--ink) 55%, transparent);
+  background: var(--accent);
   pointer-events: none;
   transform: translateX(-50%);
 }
