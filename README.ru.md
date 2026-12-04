@@ -74,7 +74,7 @@ NightCSS рассчитан на то, что стили пишет агент, 
 Коротко: семантический HTML, токены `--nc-*`, layout-примитивы вместо
 самодельного flex/grid, без `!important` и утилитарной каши, и проверка перед
 завершением. Полное руководство —
-[nightcss.vercel.app/agents](https://nightcss.vercel.app/ru/agents/).
+[nightcss.vercel.app/getting-started](https://nightcss.vercel.app/ru/getting-started/#agents).
 
 ## Возможности
 

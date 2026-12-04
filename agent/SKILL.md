@@ -151,7 +151,7 @@ Config lives in `.nightcssrc.json`. A minimal file:
 
 ## Docs
 
-- Agents guide: https://nightcss.vercel.app/agents/
+- Getting started and agent workflow: https://nightcss.vercel.app/getting-started/#agents
 - Tokens: https://nightcss.vercel.app/tokens/
 - Layout primitives: https://nightcss.vercel.app/layout/
 - Utilities: https://nightcss.vercel.app/utilities/

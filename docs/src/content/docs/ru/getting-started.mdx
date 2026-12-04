@@ -1,18 +1,20 @@
 ---
 title: Начало работы
-description: Подключите один файл стилей и получите современный сброс, дизайн-токены и тёмную тему.
+description: Что такое NightCSS, как его подключить и как с ним работать — вручную или с AI-агентом.
 ---
 
-NightCSS — это CSS-фундамент, подключаемый одной строкой. Один `<link>` или
-`@import` даёт современный сброс, разумные значения по умолчанию для заголовков,
-форм и медиа, а также полный набор дизайн-токенов `--nc-*` — со светлой и тёмной
-темами, которые следуют за операционной системой.
+NightCSS — CSS-фундамент для страниц, которые собирают агенты: один подключаемый
+файл стилей с современным сбросом, базовыми стилями элементов,
+layout-примитивами, утилитами и полным набором дизайн-токенов `--nc-*`. Светлая
+и тёмная темы следуют за операционной системой. Здесь нет компонентов,
+JavaScript и шага сборки.
 
-NightCSS находится между голым сбросом и полноценным фреймворком: больше, чем
-сброс (токены, темизация, утилиты, layout-примитивы), и меньше, чем Bootstrap
-(нет компонентов, нет JavaScript, нет сборки).
+Он даёт вам и вашему агенту один и тот же небольшой словарь — токены,
+layout-примитивы, утилиты — плюс контракт из десяти правил и `nightcss-check`,
+который превращает контракт в шаг сборки. Цель не в том, чтобы писать больше
+CSS. Цель в том, чтобы CSS было удобно ревьюить.
 
-## Подключение NightCSS
+## Быстрый старт
 
 Самый быстрый путь — один `<link>` на странице:
 
@@ -39,8 +41,8 @@ npm install nightcss
 @import "nightcss/utilities/responsive";
 ```
 
-Либо возьмите полный бандл: `@import "nightcss/full";`. Версии обоих для CDN —
-в разделе [«Установка»](../installation/).
+Либо возьмите полный бандл: `@import "nightcss/full";`. Версии обоих для CDN и
+подключение отдельных модулей — в разделе [«Установка»](../installation/).
 
 ## Что вы получаете
 
@@ -60,7 +62,7 @@ npm install nightcss
 цветовые токены, стилизованные формы и кнопки, а также тёмную тему — и всё это
 с нулевой специфичностью, поэтому ваши собственные стили всегда побеждают.
 
-## Темизация одной строкой
+## Тема через токены
 
 Каждый цвет, отступ и радиус — это custom property. Переопределите весь
 фундамент в рантайме:
@@ -80,6 +82,186 @@ NightCSS `2.0.0` делает лёгкий бандл дефолтным, а API
 замороженным. Дополнения выходят минорными релизами; переименование или
 удаление — мажорный релиз.
 :::
+
+<span id="agents"></span>
+
+## Работа с агентом
+
+NightCSS можно использовать и вручную. Слой для агентов просто делает те же
+правила явными: агент может им следовать, а сборка — проверять результат, вместо
+того чтобы полагаться на прозу в `AGENTS.md`, которую ничто не проверяет.
+
+### Добавьте checker
+
+```bash
+npm install nightcss
+npm install -D nightcss-check
+```
+
+`nightcss-check` — dev-зависимость. В браузер она не попадает.
+
+:::note
+`nightcss-check` — ранняя alpha. Набор правил намеренно небольшой, а стабильная
+часть — контракт. Ожидайте новые правила, а не новый CSS API.
+:::
+
+### Подключите skill
+
+`agent/SKILL.md` — компактный Agent Skill. Скопируйте его в каталог skills
+вашего агента: для Claude Code это `.claude/skills/nightcss/SKILL.md`.
+
+```bash
+mkdir -p .claude/skills/nightcss
+cp node_modules/nightcss/agent/SKILL.md .claude/skills/nightcss/SKILL.md
+```
+
+Если ваш агент не поддерживает skills, вставьте блок из
+`node_modules/nightcss/agent/AGENTS.md` в `AGENTS.md`. Блок намеренно короткий:
+он ссылается на контракт, а не дублирует его.
+
+[`llms.txt`](/llms.txt) — индекс для обнаружения: в нём перечислены документация,
+skill, контракт и checker.
+
+## Контракт
+
+Полный контракт с хорошими и плохими примерами лежит в
+[`agent/contract.md`](https://github.com/nightrunner91/nightcss/blob/main/agent/contract.md).
+Десять правил:
+
+1. **Семантический HTML раньше классов.** Используйте `header`, `nav`, `main`,
+   `section`, `article`, `footer`; не собирайте страницу из `div`.
+2. **Токены раньше сырых значений.** Цвета, отступы, радиусы, тени и движение —
+   из `--nc-*`. Никаких hex, `rgb()` и магических чисел в компонентном CSS.
+3. **Layout-примитивы раньше самодельного layout.** Используйте `container`,
+   `stack`, `cluster`, `sidebar`, `switcher`, `cover`, `frame`, `grid`.
+4. **Утилиты — для точечных правок.** Повторяющийся паттерн становится
+   семантическим классом в компонентном CSS.
+5. **Повторяющийся паттерн становится семантическим классом.** Называйте его по
+   смыслу, а не по стилям.
+6. **Плоские селекторы, без `!important`.** Без ID, глубокой вложенности,
+   инлайн-стилей и новых имён `@layer`.
+7. **Mobile-first.** Используйте брейкпоинты и шкалы NightCSS.
+8. **Доступность входит в «готово».** Лендмарки, порядок заголовков, лейблы,
+   alt-текст, видимый фокус, reduced motion.
+9. **Маленький diff.** Не переформатируйте и не переименовывайте несвязанный код.
+10. **Запускайте `npx nightcss-check`.**
+
+## Порядок свойств
+
+Свойства идут от общего к частному, семью группами. Внутри группы — по часовой
+стрелке: top → right → bottom → left.
+
+| # | Группа | Свойства |
+|---|---|---|
+| 1 | Положение | `position`, `top`, `right`, `bottom`, `left`, `float`, `z-index` |
+| 2 | Тип | `display`, flex/grid-свойства, `gap`, `justify-*`, `align-*` |
+| 3 | Размеры и отступы | width/height, `margin`, `padding` |
+| 4 | Границы | `border`, `outline`, `border-radius`, `overflow` |
+| 5 | Внешний вид | `background-*`, `opacity`, `box-shadow`, `object-fit` |
+| 6 | Текст | `color`, `font-*`, `line-height`, `letter-spacing`, `text-*`, `white-space` |
+| 7 | Движение | `cursor`, `transition`, `transform`, `animation` |
+
+Шорткаты идут раньше longhand-свойств (`margin` раньше `margin-top`). Custom
+properties — первыми в правиле.
+
+```css
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--nc-space-3);
+  max-width: 32rem;
+  padding: var(--nc-space-4);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface-raised);
+  color: var(--nc-text);
+  transition: border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+```
+
+Порядок checker показывает как warning. В `--strict` это error.
+
+## Запуск проверки
+
+```bash
+npx nightcss-check
+npx nightcss-check --strict
+npx nightcss-check src/styles/card.css --html dist/index.html
+npx nightcss-check --json
+```
+
+По умолчанию проверяются `src/**/*.css` и `dist/**/*.html`. Проверяется
+собранный HTML, а не исходники Astro или JSX, поэтому результат не зависит от
+фреймворка.
+
+```text
+nightcss-check 0.1.0
+CSS: 3 files · HTML: 2 files
+
+src/styles/card.css
+  4:23  error  Raw colour `#f4f4f2` outside a token file. Use a --nc-* token.  (raw-color)
+  5:5   warn   `padding` is out of order; it belongs to the size and spacing group.  (property-order)
+  5:14  warn   Magic number `13px`; use a --nc-* token or a documented scale.  (magic-number)
+  6:12  error  Raw colour `#26251e` outside a token file. Use a --nc-* token.  (raw-color)
+  7:5   error  `!important` is never needed with NightCSS layers. Remove it.  (important)
+
+3 errors, 2 warnings
+```
+
+Ошибки завершают процесс с кодом 1. Warnings дают код 0, если не передан
+`--strict`.
+
+### Ошибки
+
+- неизвестные свойства и невалидные значения;
+- `!important`;
+- сырые цвета вне файлов токенов;
+- новые имена `@layer`;
+- инлайн `style` кроме `--*`-knob;
+- классы, похожие на утилиты NightCSS, но отсутствующие в API.
+
+### Предупреждения
+
+- больше шести утилит на элементе;
+- страница из множества `div` без семантических лендмарков;
+- страница без `<main>`;
+- px-магические числа вне шкалы;
+- компонентный CSS без токена `--nc-*`;
+- порядок объявлений.
+
+## Конфигурация
+
+`.nightcssrc.json` в корне проекта:
+
+```json
+{
+  "css": ["src/**/*.css"],
+  "html": ["dist/**/*.html"],
+  "tokenFiles": ["src/tokens/**/*.css", "src/themes/**/*.css"],
+  "ignore": ["src/generated/**"],
+  "rules": {
+    "utility-density": { "severity": "warn", "max": 8 },
+    "property-order": "warn",
+    "magic-number": "off"
+  }
+}
+```
+
+Значения правил: `"error"`, `"warn"` или `"off"`. У `utility-density` есть
+`max`. `tokenFiles` — файлы, где сырые цвета разрешены; всё остальное должно
+использовать `--nc-*`.
+
+## Определение готовности
+
+- Семантические лендмарки и порядок заголовков.
+- Цвета, отступы, радиусы, тени и движение — из токенов.
+- Layout-примитивы там, где они подходят.
+- Повторяющиеся паттерны — в компонентном CSS с семантическими классами.
+- Без `!important`, ID-селекторов, инлайн-визуальных стилей и новых слоёв.
+- Объявления в порядке семи групп.
+- `npx nightcss-check` не показывает ошибок.
+- Warnings прочитаны; реальные исправлены.
+- В CI — `npx nightcss-check --strict`.
 
 ## Дальше
 

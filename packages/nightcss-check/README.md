@@ -98,7 +98,7 @@ console.log(result.errors, result.warnings);
 ## Part of NightCSS
 
 - [Agent contract](https://github.com/nightrunner91/nightcss/blob/main/agent/contract.md)
-- [Agents guide](https://nightcss.vercel.app/agents/)
+- [Getting started and agent workflow](https://nightcss.vercel.app/getting-started/#agents)
 - [NightCSS](https://nightcss.vercel.app/)
 
 MIT.

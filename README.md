@@ -74,7 +74,7 @@ output is not clean.
 The short version: semantic HTML, `--nc-*` tokens, layout primitives before
 custom flex/grid, no `!important`, no utility soup, and run the check before you
 finish. The full guide is at
-[nightcss.vercel.app/agents](https://nightcss.vercel.app/agents/).
+[nightcss.vercel.app/getting-started](https://nightcss.vercel.app/getting-started/#agents).
 
 ## Features
 

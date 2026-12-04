@@ -6,7 +6,7 @@ This project uses NightCSS as its CSS foundation. Read the full contract before
 writing styles:
 
 - Contract: https://github.com/nightrunner91/nightcss/blob/main/agent/contract.md
-- Agents guide: https://nightcss.vercel.app/agents/
+- Getting started and agent workflow: https://nightcss.vercel.app/getting-started/#agents
 - Tokens: https://nightcss.vercel.app/tokens/
 - Layout primitives: https://nightcss.vercel.app/layout/
 

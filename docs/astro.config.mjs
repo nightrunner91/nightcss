@@ -21,11 +21,18 @@ const utilitiesRedirects = {
   '/utilities/effects/': '/utilities/opacity/',
 };
 
+// The agent guide was merged into Getting Started. Keep the old URL working.
+const mergedPageRedirects = {
+  '/agents/': '/getting-started/',
+};
+
 const redirects = Object.fromEntries(
-  Object.entries(utilitiesRedirects).flatMap(([from, to]) => [
-    [from, to],
-    [`/ru${from}`, `/ru/${to.slice(1)}`],
-  ]),
+  [...Object.entries(utilitiesRedirects), ...Object.entries(mergedPageRedirects)].flatMap(
+    ([from, to]) => [
+      [from, to],
+      [`/ru${from}`, `/ru/${to.slice(1)}`],
+    ],
+  ),
 );
 
 const fontPreloads = [
@@ -83,17 +90,6 @@ export default defineConfig({
               link: '/getting-started/',
             },
             { label: 'Installation', translations: { ru: 'Установка' }, link: '/installation/' },
-          ],
-        },
-        {
-          label: 'Agent Workflow',
-          translations: { ru: 'Работа с агентами' },
-          items: [
-            {
-              label: 'AI Agents',
-              translations: { ru: 'AI-агенты' },
-              link: '/agents/',
-            },
           ],
         },
         {

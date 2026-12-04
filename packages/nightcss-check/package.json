@@ -10,7 +10,7 @@
     "url": "git+https://github.com/nightrunner91/nightcss.git",
     "directory": "packages/nightcss-check"
   },
-  "homepage": "https://nightcss.vercel.app/agents/",
+  "homepage": "https://nightcss.vercel.app/getting-started/",
   "bugs": {
     "url": "https://github.com/nightrunner91/nightcss/issues"
   },

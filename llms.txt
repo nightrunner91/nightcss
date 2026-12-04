@@ -11,7 +11,7 @@ about 13 KB gzip. Use `nightcss-check` to validate agent output before review.
 
 ## Start here
 
-- [Getting Started](https://nightcss.vercel.app/getting-started/): link one stylesheet, add tokens and a dark theme.
+- [Getting Started](https://nightcss.vercel.app/getting-started/): what NightCSS is, how to add it, and how to work with it — by hand or with an agent.
 - [Installation](https://nightcss.vercel.app/installation/): npm, CDN, and per-module imports.
 - [Design Tokens](https://nightcss.vercel.app/tokens/): colours, type, space, radius, shadow, motion, z-index.
 - [Layout Primitives](https://nightcss.vercel.app/layout/): container, stack, cluster, sidebar, switcher, cover, frame, grid.
@@ -21,7 +21,7 @@ about 13 KB gzip. Use `nightcss-check` to validate agent output before review.
 
 ## For AI agents
 
-- [Agents Guide](https://nightcss.vercel.app/agents/): why NightCSS exists, the contract, property order, and the check.
+- [Agent workflow](https://nightcss.vercel.app/getting-started/#agents): the contract, property order, and the check.
 - [Agent Contract](https://github.com/nightrunner91/nightcss/blob/main/agent/contract.md): the ten rules and the declaration order.
 - [Skill](https://github.com/nightrunner91/nightcss/blob/main/agent/SKILL.md): installable Agent Skill for NightCSS projects.
 - [AGENTS.md snippet](https://github.com/nightrunner91/nightcss/blob/main/agent/AGENTS.md): a short block to paste into a project that does not support skills.
