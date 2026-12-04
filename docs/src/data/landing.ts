@@ -163,7 +163,6 @@ const en = {
     copy: 'Copy tokens',
     copied: 'Copied',
     copyFailed: 'Select and copy',
-    note: 'The page itself uses the same tokens. The specimen is scoped so the controls do not repaint the site.',
   },
   size: {
     title: 'The bundle, module by module.',
@@ -437,7 +436,6 @@ const ru = {
     copy: 'Копировать токены',
     copied: 'Скопировано',
     copyFailed: 'Скопируйте вручную',
-    note: 'Страница использует те же токены. Образец изолирован, поэтому ползунки не перекрашивают сайт.',
   },
   size: {
     title: 'Бандл по модулям.',

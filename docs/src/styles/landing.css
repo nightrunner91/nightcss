@@ -1668,15 +1668,10 @@ main>section.section--screen {
   min-inline-size: 0;
 }
 
-.tokens-controls .fine {
-  margin-block-start: auto;
-  padding-block-start: 24px;
-}
-
 .token-console {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-  gap: 28px;
+  gap: 44px;
   align-items: end;
   margin-block-end: 28px;
   padding-block: 18px 22px;
@@ -1689,8 +1684,15 @@ main>section.section--screen {
 }
 
 .token-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-block-end: 2px;
   white-space: nowrap;
+}
+
+.token-reset .ph {
+  font-size: 14px;
 }
 
 .field {
@@ -1871,7 +1873,7 @@ main>section.section--screen {
 }
 
 .token-code {
-  margin-block-start: 16px;
+  margin-block-start: 0;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: var(--r-md);

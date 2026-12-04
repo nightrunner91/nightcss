@@ -426,8 +426,9 @@ const initialCode = tokenCode(225, 4, 16, 55);
                 </div>
               ))
             }
-            <button class="text-button token-reset" type="button" data-token-reset
-              >{c.tokens.reset}</button
+            <button class="text-button token-reset" type="button" data-token-reset>
+              <span class="ph ph-arrow-counter-clockwise" aria-hidden="true"
+              ></span>{c.tokens.reset}</button
             >
           </div>
 
@@ -511,7 +512,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
                 </div>
                 <pre><code data-token-css>{initialCode}</code></pre>
               </div>
-              <p class="fine">{c.tokens.note}</p>
             </div>
           </div>
         </div>
