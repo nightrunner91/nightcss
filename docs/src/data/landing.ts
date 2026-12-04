@@ -39,6 +39,48 @@ const tree = [
   '└── index.css',
 ];
 
+/* The checker sample is verbatim output: `npx nightcss-check` on the five-line
+   file below reports exactly these positions and messages. Keep it wired to the
+   real CLI when the rules or the sample change. */
+const cardBefore = `.card {
+  padding: 13px;
+  background: var(--nc-surface-raised);
+  color: #26251e !important;
+}`;
+
+const cardAfter = `.card {
+  padding: var(--nc-space-3);
+  background: var(--nc-surface-raised);
+  color: var(--nc-text);
+}`;
+
+const checkNotes = [
+  {
+    line: 2,
+    col: 12,
+    severity: 'warn',
+    rule: 'magic-number',
+    message:
+      'Magic number `13px`; use a --nc-* token or a documented scale.',
+  },
+  {
+    line: 4,
+    col: 3,
+    severity: 'error',
+    rule: 'important',
+    message:
+      '`!important` is never needed with NightCSS layers. Remove it.',
+  },
+  {
+    line: 4,
+    col: 10,
+    severity: 'error',
+    rule: 'raw-color',
+    message:
+      'Raw colour `#26251e` outside a token file. Use a --nc-* token.',
+  },
+] as const;
+
 const en = {
   lang: 'en',
   meta: {
@@ -73,7 +115,7 @@ const en = {
     titleAccent: 'for agent-built pages.',
     lede: 'Clean CSS, even when an agent writes it. One stylesheet, no config, no build step.',
     primary: { label: 'Get started', href: docs.en },
-    secondary: { label: 'For AI agents', href: agents.en },
+    secondary: { label: 'Docs on GitHub', href: github },
     facts: [
       { value: '13.0 KB', label: 'gzip' },
       { value: '0', label: 'dependencies' },
@@ -81,109 +123,57 @@ const en = {
       { value: 'MIT', label: 'licence' },
     ],
   },
-  why: {
-    title: 'Why now',
-    kicker: 'The state of agent CSS',
-    facts: [
-      {
-        value: '84%',
-        label: 'use or plan to use AI tools',
-        source: 'Stack Overflow 2025',
-        href: 'https://survey.stackoverflow.co/2025/ai',
-      },
-      {
-        value: '66%',
-        label: 'get code that is almost right',
-        source: 'Stack Overflow 2025',
-        href: 'https://survey.stackoverflow.co/2025/ai',
-      },
-      {
-        value: '60k+',
-        label: 'projects ship an AGENTS.md',
-        source: 'agents.md',
-        href: 'https://agents.md/',
-      },
-    ],
-    conclusionBefore: 'Agent rules are prose.',
-    conclusionAfter: 'NightCSS is a check.',
-    note: 'The semantic-minimal framework everyone recommended is archived. The slot is open.',
-  },
   agent: {
-    kicker: 'Agent workflow',
     title: 'A contract the build can enforce.',
-    lede: 'The skill tells an agent what good looks like. The checker makes sure it happened.',
-    terminalLabel: 'nightcss-check',
-    terminal: [
-      '$ npx nightcss-check',
-      '',
-      'src/styles/card.css',
-      '  4:23  error  Raw colour `#f4f4f2` outside a token file.  (raw-color)',
-      '  7:5   error  `!important` is never needed.  (important)',
-      '  5:5   warn   `padding` is out of order.  (property-order)',
-      '',
-      '2 errors, 1 warning',
-    ],
-    before: {
-      label: 'Before',
-      code: `.card {
-  background-color: #f4f4f2;
-  padding: 13px;
-  color: #26251e !important;
-}`,
-    },
-    after: {
-      label: 'After',
-      code: `.card {
-  padding: var(--nc-space-3);
-  background: var(--nc-surface-raised);
-  color: var(--nc-text);
-}`,
-    },
-    caption:
-      'Same page. The values moved into tokens, the override is gone, and the layer order does its job.',
+    lede: 'Agent skills explain how to write code. NightCSS **checks** it.',
+    command: 'npx nightcss-check',
+    file: 'src/styles/card.css',
+    switchLabel: 'File state',
+    beforeLabel: 'Before',
+    afterLabel: 'After',
+    errors: '2 errors · 1 warning',
+    clean: 'No problems found',
+    notes: checkNotes,
+    before: cardBefore,
+    after: cardAfter,
     link: 'Read the agent guide',
     href: agents.en,
   },
   cascade: {
     title: 'The layer under your CSS.',
     lede: 'Five layers in one file. Unlayered CSS — yours — always wins.',
-    yours: { name: 'your CSS', note: 'unlayered · always wins' },
+    yours: { name: 'your CSS' },
     layers: [
       {
         name: 'Utilities',
-        size: '9.7 KB',
         body: 'Spacing, flex, grid, type, colour, borders, motion.',
         icon: 'squares-four',
       },
       {
         name: 'Layout',
-        size: '0.9 KB',
         body: 'container, grid, stack, cluster and four more.',
         icon: 'layout',
       },
       {
         name: 'Base',
-        size: '0.8 KB',
         body: 'Headings, links, code, tables, forms, media.',
         icon: 'text-aa',
       },
       {
         name: 'Tokens',
-        size: '1.7 KB',
         body: 'Colour, type, space, radius, shadow, motion.',
         icon: 'palette',
       },
       {
         name: 'Reset',
-        size: '0.3 KB',
         body: 'Box model, margins, media, forms.',
         icon: 'arrow-counter-clockwise',
       },
     ],
   },
   install: {
-    title: 'Same markup. Two browsers.',
-    lede: 'The left side is the browser default. The right side is the same HTML after one import and a few lines of your own CSS.',
+    title: 'A reset, not a blank page.',
+    lede: 'Most resets strip the browser defaults and stop there. NightCSS puts tokens, type and spacing back, so your markup looks finished before you write a rule.',
     compare: {
       title: 'The same markup, twice.',
       rawLabel: 'Browser default',
@@ -208,7 +198,7 @@ const en = {
   tokens: {
     title: 'Every value is a variable.',
     controls: [
-      { id: 'accent', label: 'Accent hue', unit: '°', min: 0, max: 360, value: 225 },
+      { id: 'accent', label: 'Accent hue', unit: '°', min: 0, max: 360, value: 264 },
       { id: 'radius', label: 'Radius', unit: 'px', min: 0, max: 24, value: 4 },
       { id: 'density', label: 'Density', unit: 'px', min: 8, max: 28, value: 16 },
       { id: 'contrast', label: 'Contrast', unit: '', min: 0, max: 100, value: 55 },
@@ -216,11 +206,11 @@ const en = {
     reset: 'Reset',
     specimen: {
       ramp: [
-        { text: 'Reset', token: '--nc-text-3xl' },
-        { text: 'Tokens', token: '--nc-text-xl' },
-        { text: 'Base', token: '--nc-text-lg' },
-        { text: 'Body copy', token: '--nc-text-base' },
-        { text: 'Small print', token: '--nc-text-sm' },
+        { text: 'Aa', token: '--nc-text-3xl' },
+        { text: 'Aa', token: '--nc-text-xl' },
+        { text: 'Aa', token: '--nc-text-lg' },
+        { text: 'Aa', token: '--nc-text-base' },
+        { text: 'Aa', token: '--nc-text-sm' },
       ],
       colour: 'Colour',
       radius: 'Radius',
@@ -283,7 +273,7 @@ const en = {
         cells: ['—', '—', '--nc-*', '✓', '✓', '13.0 KB'],
       },
     ],
-    note: 'Sizes are approximate gzip for the latest major versions; NightCSS is measured for its lean default (the full bundle is 23.1 KB).',
+    note: 'Sizes are approximate gzip for the latest major versions.',
     link: 'Read the installation guide',
     href: '/installation/',
   },
@@ -323,36 +313,13 @@ const en = {
         items: ['Install', 'Tokens', 'Native patterns'],
       },
     ],
-    note: 'All four are in the browser. NightCSS only sets the baseline.',
+    note: 'No components to install. NightCSS styles the native elements the browser already ships.',
     link: 'Open the native-pattern guides',
     href: nativeHref.en,
   },
-  showcase: {
-    kicker: 'Showcase',
-    title: 'Built with an agent. Reviewed by a person.',
-    lede: 'Real pages only. When the first projects ship, they land here with the before/after and the check output.',
-    status: 'Reserved',
-    slots: [
-      {
-        title: 'SaaS product page',
-        body: 'A landing page built from a brief, the skill, and the checker.',
-      },
-      {
-        title: 'Local service',
-        body: 'A small business site with hours, a form, and a map.',
-      },
-      {
-        title: 'Personal portfolio',
-        body: 'A one-page portfolio with a case study and a contact link.',
-      },
-    ],
-    note: 'No invented logos, numbers, or testimonials. The first real projects are coming.',
-    link: 'Build one with NightCSS',
-    href: agents.en,
-  },
   close: {
     title: 'One line, then your own CSS.',
-    lede: 'Link the file, override a token, and let the agent write the rest. The check keeps it clean.',
+    lede: 'Link the file, override a token, and let the agent write the rest.',
     primary: { label: 'Get started', href: docs.en },
     secondary: { label: 'For AI agents', href: agents.en },
     word: 'nightcss',
@@ -436,7 +403,7 @@ const ru = {
     titleAccent: 'для страниц, которые собирают агенты.',
     lede: 'Чистый CSS, даже когда его пишет агент. Один файл, без конфига, без сборки.',
     primary: { label: 'Начать', href: docs.ru },
-    secondary: { label: 'Для AI-агентов', href: agents.ru },
+    secondary: { label: 'Документация на GitHub', href: github },
     facts: [
       { value: '13,0 КБ', label: 'gzip' },
       { value: '0', label: 'зависимостей' },
@@ -444,109 +411,57 @@ const ru = {
       { value: 'MIT', label: 'лицензия' },
     ],
   },
-  why: {
-    title: 'Почему сейчас',
-    kicker: 'Состояние агентского CSS',
-    facts: [
-      {
-        value: '84%',
-        label: 'используют AI или планируют',
-        source: 'Stack Overflow 2025',
-        href: 'https://survey.stackoverflow.co/2025/ai',
-      },
-      {
-        value: '66%',
-        label: 'получают код, который «почти правильный»',
-        source: 'Stack Overflow 2025',
-        href: 'https://survey.stackoverflow.co/2025/ai',
-      },
-      {
-        value: '60k+',
-        label: 'проектов содержат AGENTS.md',
-        source: 'agents.md',
-        href: 'https://agents.md/',
-      },
-    ],
-    conclusionBefore: 'Правила агентов — проза.',
-    conclusionAfter: 'NightCSS — проверка.',
-    note: 'Семантический минималистичный фреймворк, который все советовали, архивирован. Место свободно.',
-  },
   agent: {
-    kicker: 'Работа с агентом',
     title: 'Контракт, который проверяет сборка.',
-    lede: 'Skill объясняет агенту, как выглядит хороший результат. Checker проверяет, что он получился.',
-    terminalLabel: 'nightcss-check',
-    terminal: [
-      '$ npx nightcss-check',
-      '',
-      'src/styles/card.css',
-      '  4:23  error  Raw colour `#f4f4f2` outside a token file.  (raw-color)',
-      '  7:5   error  `!important` is never needed.  (important)',
-      '  5:5   warn   `padding` is out of order.  (property-order)',
-      '',
-      '2 errors, 1 warning',
-    ],
-    before: {
-      label: 'До',
-      code: `.card {
-  background-color: #f4f4f2;
-  padding: 13px;
-  color: #26251e !important;
-}`,
-    },
-    after: {
-      label: 'После',
-      code: `.card {
-  padding: var(--nc-space-3);
-  background: var(--nc-surface-raised);
-  color: var(--nc-text);
-}`,
-    },
-    caption:
-      'Та же страница. Значения переехали в токены, override исчез, а порядок слоёв делает свою работу.',
+    lede: 'Агентские скиллы объясняют агенту, как писать код. NightCSS **проверяет**.',
+    command: 'npx nightcss-check',
+    file: 'src/styles/card.css',
+    switchLabel: 'Состояние файла',
+    beforeLabel: 'До',
+    afterLabel: 'После',
+    errors: '2 errors · 1 warning',
+    clean: 'No problems found',
+    notes: checkNotes,
+    before: cardBefore,
+    after: cardAfter,
     link: 'Открыть гайд для агентов',
     href: agents.ru,
   },
   cascade: {
     title: 'Слой под вашим CSS.',
     lede: 'Пять слоёв в одном файле. Ваш CSS вне слоёв лежит сверху и всегда побеждает.',
-    yours: { name: 'ваш CSS', note: 'вне слоёв · всегда сверху' },
+    yours: { name: 'ваш CSS' },
     layers: [
       {
         name: 'Утилиты',
-        size: '9,7 КБ',
         body: 'Отступы, flex, grid, типографика, цвет, границы.',
         icon: 'squares-four',
       },
       {
         name: 'Layout',
-        size: '0,9 КБ',
         body: 'container, grid, stack, cluster и ещё четыре.',
         icon: 'layout',
       },
       {
         name: 'База',
-        size: '0,8 КБ',
         body: 'Заголовки, ссылки, код, таблицы, формы, медиа.',
         icon: 'text-aa',
       },
       {
         name: 'Токены',
-        size: '1,7 КБ',
         body: 'Цвет, типографика, отступы, радиусы, тени.',
         icon: 'palette',
       },
       {
         name: 'Сброс',
-        size: '0,3 КБ',
         body: 'Box model, отступы, медиа, формы.',
         icon: 'arrow-counter-clockwise',
       },
     ],
   },
   install: {
-    title: 'Тот же HTML. Два браузера.',
-    lede: 'Слева — то, что браузер рисует по умолчанию. Справа — тот же HTML после одного импорта и пары ваших правил.',
+    title: 'Сброс, а не пустая страница.',
+    lede: 'Сброс снимает стили браузера. NightCSS возвращает токены и типографику, так что разметка выглядит собранной.',
     compare: {
       title: 'Одна и та же разметка, дважды.',
       rawLabel: 'Браузер по умолчанию',
@@ -571,7 +486,7 @@ const ru = {
   tokens: {
     title: 'Каждое значение — переменная.',
     controls: [
-      { id: 'accent', label: 'Оттенок акцента', unit: '°', min: 0, max: 360, value: 225 },
+      { id: 'accent', label: 'Оттенок акцента', unit: '°', min: 0, max: 360, value: 264 },
       { id: 'radius', label: 'Радиус', unit: 'px', min: 0, max: 24, value: 4 },
       { id: 'density', label: 'Плотность', unit: 'px', min: 8, max: 28, value: 16 },
       { id: 'contrast', label: 'Контраст', unit: '', min: 0, max: 100, value: 55 },
@@ -579,11 +494,11 @@ const ru = {
     reset: 'Сбросить',
     specimen: {
       ramp: [
-        { text: 'Сброс', token: '--nc-text-3xl' },
-        { text: 'Токены', token: '--nc-text-xl' },
-        { text: 'База', token: '--nc-text-lg' },
-        { text: 'Текст', token: '--nc-text-base' },
-        { text: 'Сноска', token: '--nc-text-sm' },
+        { text: 'Aa', token: '--nc-text-3xl' },
+        { text: 'Aa', token: '--nc-text-xl' },
+        { text: 'Aa', token: '--nc-text-lg' },
+        { text: 'Aa', token: '--nc-text-base' },
+        { text: 'Aa', token: '--nc-text-sm' },
       ],
       colour: 'Цвет',
       radius: 'Радиус',
@@ -646,7 +561,7 @@ const ru = {
         cells: ['—', '—', '--nc-*', '✓', '✓', '13,0 КБ'],
       },
     ],
-    note: 'Размеры — примерный gzip последних мажорных версий; NightCSS измерен для лёгкого дефолта (полный бандл — 23,1 КБ).',
+    note: 'Размеры — примерный gzip последних мажорных версий.',
     link: 'Открыть руководство по установке',
     href: '/ru/installation/',
   },
@@ -686,36 +601,13 @@ const ru = {
         items: ['Установка', 'Токены', 'Паттерны'],
       },
     ],
-    note: 'Все четыре — в браузере. NightCSS задаёт только базу.',
+    note: 'Готовых компонентов здесь нет. NightCSS оформляет нативные элементы, которые браузер уже умеет.',
     link: 'Открыть гайды по нативным паттернам',
     href: nativeHref.ru,
   },
-  showcase: {
-    kicker: 'Витрина',
-    title: 'Собрано агентом. Проверено человеком.',
-    lede: 'Только реальные страницы. Когда первые проекты выйдут, они появятся здесь с before/after и выводом проверки.',
-    status: 'Зарезервировано',
-    slots: [
-      {
-        title: 'Страница SaaS-продукта',
-        body: 'Лендинг, собранный по брифу, skill и checker.',
-      },
-      {
-        title: 'Локальный сервис',
-        body: 'Сайт небольшой компании с часами работы, формой и картой.',
-      },
-      {
-        title: 'Личное портфолио',
-        body: 'Одностраничное портфолио с кейсом и контактом.',
-      },
-    ],
-    note: 'Без выдуманных логотипов, цифр и отзывов. Первые реальные проекты уже скоро.',
-    link: 'Собрать страницу на NightCSS',
-    href: agents.ru,
-  },
   close: {
     title: 'Одна строка, дальше ваш CSS.',
-    lede: 'Подключите файл, переопределите токен и дайте агенту написать остальное. Проверка сохранит чистоту.',
+    lede: 'Подключите файл, переопределите токен и дайте агенту написать остальное.',
     primary: { label: 'Начать', href: docs.ru },
     secondary: { label: 'Для AI-агентов', href: agents.ru },
     word: 'nightcss',

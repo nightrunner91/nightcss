@@ -63,7 +63,42 @@ const escapeHtml = (value: string) =>
     .replaceAll(">", "&gt;");
 
 const inline = (value: string) =>
-  escapeHtml(value).replace(/`([^`]+)`/g, "<code>$1</code>");
+  escapeHtml(value)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+/* The checker sample is one code block with the CLI's notes interleaved under
+   the lines they point at. The positions and messages come from a real run, so
+   the page never drifts from the tool. */
+type CheckNote = (typeof c.agent.notes)[number];
+
+const renderNote = (note: CheckNote) =>
+  `<span class="agent-note agent-note--${note.severity}">` +
+  `<span class="agent-note-pos">${note.line}:${note.col}</span>` +
+  `<span class="agent-note-sev">${note.severity}</span>` +
+  `<span class="agent-note-text">${inline(note.message)}</span>` +
+  `<span class="agent-note-rule">(${note.rule})</span>` +
+  `</span>`;
+
+const annotateCss = (source: string, notes: readonly CheckNote[]) => {
+  const html = highlightCss(source);
+  return html
+    .split("\n")
+    .map((line, index) => {
+      const number = index + 1;
+      const noteHtml = notes
+        .filter((note) => note.line === number)
+        .map(renderNote)
+        .join("");
+      return `<span class="agent-line" data-line="${number}">${line || " "}</span>${noteHtml}`;
+    })
+    .join("");
+};
+
+const beforeCodeHtml = annotateCss(c.agent.before, c.agent.notes);
+const afterCodeHtml = annotateCss(c.agent.after, []);
+
+const round2 = (value: number) => Math.round(value * 100) / 100;
 
 const tokenCode = (
   hue: number,
@@ -77,12 +112,12 @@ const tokenCode = (
   --nc-accent: light-dark(oklch(48% 0.16 ${hue}), oklch(75% 0.12 ${hue}));
   --nc-radius-md: ${radius}px;
   --nc-space-4: ${density}px;
-  --nc-text: light-dark(oklch(${text}% 0 0), oklch(${72 + contrast * 0.08}% 0 0));
-  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${54 + contrast * 0.12}% 0 0));
+  --nc-text: light-dark(oklch(${text}% 0 0), oklch(${round2(72 + contrast * 0.08)}% 0 0));
+  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${round2(54 + contrast * 0.12)}% 0 0));
 }`;
 };
 
-const initialCode = tokenCode(225, 4, 16, 55);
+const initialCode = tokenCode(264, 4, 16, 55);
 const initialCodeHtml = highlightCss(initialCode);
 const treeHtml = highlightTree(c.size.tree.join('\n'));
 
@@ -274,39 +309,72 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         </div>
       </section>
 
-      <section class="why-now" aria-labelledby="why-title">
-        <div class="wrap why-now-wrap">
-          <header class="why-now-head">
-            <p class="mono-label">{c.why.kicker}</p>
-            <h2 id="why-title" class="sr-only">{c.why.title}</h2>
+      <section
+        class="section section--agent"
+        id="agents"
+        aria-labelledby="agent-title"
+      >
+        <div class="wrap">
+          <header class="sec-head sec-head--split">
+            <h2 id="agent-title">{c.agent.title}</h2>
+            <p class="lead" set:html={inline(c.agent.lede)} />
           </header>
 
-          <dl class="why-facts">
-            {
-              c.why.facts.map((fact) => (
-                <div class="why-fact">
-                  <dt class="why-value">{fact.value}</dt>
-                  <dd>
-                    <span class="why-label">{fact.label}</span>
-                    <a
-                      class="why-source mono"
-                      href={fact.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {fact.source}
-                    </a>
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
+          <div class="agent-workbench" data-ui>
+            <input
+              class="agent-state"
+              type="radio"
+              name="agent-state"
+              id="agent-state-before"
+              checked
+            />
+            <input
+              class="agent-state"
+              type="radio"
+              name="agent-state"
+              id="agent-state-after"
+            />
 
-          <p class="why-conclusion">
-            <span>{c.why.conclusionBefore}</span>
-            <strong>{c.why.conclusionAfter}</strong>
-          </p>
-          <p class="fine why-note">{c.why.note}</p>
+            <div class="agent-bar">
+              <code class="agent-cmd"
+                ><span class="agent-prompt" aria-hidden="true">$</span
+                >{c.agent.command}</code
+              >
+              <div
+                class="agent-switch"
+                role="group"
+                aria-label={c.agent.switchLabel}
+              >
+                <span class="agent-switch-thumb" aria-hidden="true"></span>
+                <label for="agent-state-before">{c.agent.beforeLabel}</label>
+                <label for="agent-state-after">{c.agent.afterLabel}</label>
+              </div>
+            </div>
+
+            <div class="agent-meta">
+              <span class="agent-file mono">{c.agent.file}</span>
+              <span class="agent-status agent-status--errors">
+                <i aria-hidden="true"></i>{c.agent.errors}
+              </span>
+              <span class="agent-status agent-status--clean">
+                <span class="ph ph-check" aria-hidden="true"></span>{c.agent.clean}
+              </span>
+            </div>
+
+            <div class="agent-panel agent-panel--before">
+              <pre class="agent-code"><code set:html={beforeCodeHtml} /></pre>
+            </div>
+            <div class="agent-panel agent-panel--after">
+              <pre class="agent-code"><code set:html={afterCodeHtml} /></pre>
+            </div>
+          </div>
+
+          <div class="agent-foot">
+            <a class="more-link" href={c.agent.href}>
+              {c.agent.link}
+              <span class="ph ph-arrow-right" aria-hidden="true"></span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -331,9 +399,6 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                     <i></i><i></i><i></i>
                   </span>
                   <span class="window-url mono">index.html</span>
-                  <span class="window-live mono">
-                    <i aria-hidden="true"></i>{locale === "ru" ? "вживую" : "live"}
-                  </span>
                 </div>
                 <div class="bench" data-ui>
                   <div class="compare">
@@ -411,7 +476,6 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                   <span class="cascade-slab-index ph ph-arrow-up" aria-hidden="true"
                     />
                   <span class="cascade-slab-name">{c.cascade.yours.name}</span>
-                  <span class="cascade-slab-meta">{c.cascade.yours.note}</span>
                 </li>
                 {
                   c.cascade.layers.map((layer, index) => (
@@ -425,7 +489,6 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                       />
                       <span class="cascade-slab-name">{layer.name}</span>
                       <span class="cascade-slab-meta">{layer.body}</span>
-                      <span class="cascade-slab-size mono">{layer.size}</span>
                     </li>
                   ))
                 }
@@ -441,7 +504,7 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         aria-labelledby="tokens-title"
       >
         <div class="wrap">
-          <header class="sec-head sec-head--split">
+          <header class="sec-head sec-head--wide">
             <h2 id="tokens-title">{c.tokens.title}</h2>
           </header>
 
@@ -677,6 +740,71 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
       </section>
 
       <section
+        class="section section--compare"
+        id="compare"
+        aria-labelledby="compare-title"
+      >
+        <div class="wrap">
+          <header class="sec-head sec-head--split">
+            <h2 id="compare-title">{c.compare.title}</h2>
+            <p class="lead" set:html={inline(c.compare.lede)} />
+          </header>
+
+          <div class="compare-table" data-ui>
+            <table>
+              <caption class="sr-only">{c.compare.title}</caption>
+              <thead>
+                <tr>
+                  {
+                    c.compare.headers.map((header) => (
+                      <th scope="col">{header}</th>
+                    ))
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  c.compare.rows.map((row) => (
+                    <tr class:list={{ "is-night": row.name === "NightCSS" }}>
+                      <th scope="row">{row.name}</th>
+                      {row.cells.map((cell, cellIndex) => (
+                        <td
+                          data-label={c.compare.headers[cellIndex + 1]}
+                          class:list={{
+                            "is-yes": cell === "✓",
+                            "is-no": cell === "—",
+                            "is-code": cell.startsWith("--"),
+                          }}
+                        >
+                          {cell.startsWith("--") ? (
+                            <code>{cell}</code>
+                          ) : cell === "✓" ? (
+                            <>
+                              <span class="ph ph-check" aria-hidden="true" />
+                              <span class="sr-only">
+                                {locale === "ru" ? "да" : "yes"}
+                              </span>
+                            </>
+                          ) : (
+                            cell
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="fine compare-note">{c.compare.note}</p>
+          <a class="more-link compare-more" href={c.compare.href}>
+            {c.compare.link}
+            <span class="ph ph-arrow-right" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <section
         class="section section--native"
         id="native"
         aria-labelledby="native-title"
@@ -684,6 +812,7 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         <div class="wrap">
           <header class="sec-head sec-head--split">
             <h2 id="native-title">{c.native.title}</h2>
+            <p class="lead" set:html={inline(c.native.note)} />
           </header>
 
           <div class="native-grid" data-ui>
@@ -759,7 +888,6 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
           </div>
 
           <div class="native-foot">
-            <p class="fine">{c.native.note}</p>
             <a class="more-link" href={c.native.href}>
               {c.native.link}
               <span class="ph ph-arrow-right" aria-hidden="true"></span>
@@ -768,150 +896,6 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         </div>
       </section>
 
-      <section
-        class="section section--agent"
-        id="agents"
-        aria-labelledby="agent-title"
-      >
-        <div class="wrap">
-          <p class="mono-label agent-kicker">{c.agent.kicker}</p>
-          <header class="sec-head sec-head--split">
-            <h2 id="agent-title">{c.agent.title}</h2>
-            <p class="lead" set:html={inline(c.agent.lede)} />
-          </header>
-
-          <div class="agent-layout">
-            <figure class="agent-terminal">
-              <div class="window-bar">
-                <span class="window-dots" aria-hidden="true">
-                  <i></i><i></i><i></i>
-                </span>
-                <span class="window-url mono">{c.agent.terminalLabel}</span>
-                <span class="window-live mono">
-                  <i aria-hidden="true"></i>{locale === "ru" ? "проверка" : "check"}
-                </span>
-              </div>
-              <pre class="agent-terminal-body mono" tabindex="0"><code>{c.agent.terminal.join("\n")}</code></pre>
-            </figure>
-
-            <div class="agent-diff">
-              <div class="agent-code agent-code--before">
-                <p class="mono-label">{c.agent.before.label}</p>
-                <pre><code>{c.agent.before.code}</code></pre>
-              </div>
-              <div class="agent-code agent-code--after">
-                <p class="mono-label">{c.agent.after.label}</p>
-                <pre><code>{c.agent.after.code}</code></pre>
-              </div>
-              <p class="agent-caption">{c.agent.caption}</p>
-            </div>
-          </div>
-
-          <a class="more-link agent-more" href={c.agent.href}>
-            {c.agent.link}
-            <span class="ph ph-arrow-right" aria-hidden="true"></span>
-          </a>
-        </div>
-      </section>
-
-      <section
-        class="section section--compare"
-        id="compare"
-        aria-labelledby="compare-title"
-      >
-        <div class="wrap">
-          <header class="sec-head sec-head--split">
-            <h2 id="compare-title">{c.compare.title}</h2>
-            <p class="lead" set:html={inline(c.compare.lede)} />
-          </header>
-
-          <div class="compare-table" data-ui>
-            <table>
-              <caption class="sr-only">{c.compare.title}</caption>
-              <thead>
-                <tr>
-                  {
-                    c.compare.headers.map((header) => (
-                      <th scope="col">{header}</th>
-                    ))
-                  }
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  c.compare.rows.map((row) => (
-                    <tr class:list={{ "is-night": row.name === "NightCSS" }}>
-                      <th scope="row">{row.name}</th>
-                      {row.cells.map((cell, cellIndex) => (
-                        <td
-                          data-label={c.compare.headers[cellIndex + 1]}
-                          class:list={{
-                            "is-yes": cell === "✓",
-                            "is-no": cell === "—",
-                            "is-code": cell.startsWith("--"),
-                          }}
-                        >
-                          {cell.startsWith("--") ? (
-                            <code>{cell}</code>
-                          ) : cell === "✓" ? (
-                            <>
-                              <span class="ph ph-check" aria-hidden="true" />
-                              <span class="sr-only">
-                                {locale === "ru" ? "да" : "yes"}
-                              </span>
-                            </>
-                          ) : (
-                            cell
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
-          </div>
-          <p class="fine compare-note">{c.compare.note}</p>
-          <a class="more-link compare-more" href={c.compare.href}>
-            {c.compare.link}
-            <span class="ph ph-arrow-right" aria-hidden="true"></span>
-          </a>
-        </div>
-      </section>
-
-      <section
-        class="section section--showcase"
-        id="showcase"
-        aria-labelledby="showcase-title"
-      >
-        <div class="wrap">
-          <p class="mono-label showcase-kicker">{c.showcase.kicker}</p>
-          <header class="sec-head sec-head--split">
-            <h2 id="showcase-title">{c.showcase.title}</h2>
-            <p class="lead">{c.showcase.lede}</p>
-          </header>
-
-          <ul class="showcase-grid" role="list">
-            {
-              c.showcase.slots.map((slot) => (
-                <li class="showcase-card">
-                  <span class="showcase-status mono">{c.showcase.status}</span>
-                  <h3>{slot.title}</h3>
-                  <p>{slot.body}</p>
-                </li>
-              ))
-            }
-          </ul>
-
-          <div class="showcase-foot">
-            <p class="fine">{c.showcase.note}</p>
-            <a class="more-link" href={c.showcase.href}>
-              {c.showcase.link}
-              <span class="ph ph-arrow-right" aria-hidden="true"></span>
-            </a>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="closing" id="close" aria-labelledby="close-title">
@@ -1371,7 +1355,9 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         ...document.querySelectorAll('.field input[type="range"]'),
       ];
 
-      const tokens = { accent: 225, radius: 4, density: 16, contrast: 55 };
+      const tokens = { accent: 264, radius: 4, density: 16, contrast: 55 };
+
+      const round2 = (value) => Math.round(value * 100) / 100;
 
       const tokenOutput = () => {
         const text = Math.round(16 + tokens.contrast * 0.12);
@@ -1380,8 +1366,8 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
   --nc-accent: light-dark(oklch(48% 0.16 ${tokens.accent}), oklch(75% 0.12 ${tokens.accent}));
   --nc-radius-md: ${tokens.radius}px;
   --nc-space-4: ${tokens.density}px;
-  --nc-text: light-dark(oklch(${text}% 0 0), oklch(${72 + tokens.contrast * 0.08}% 0 0));
-  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${54 + tokens.contrast * 0.12}% 0 0));
+  --nc-text: light-dark(oklch(${text}% 0 0), oklch(${round2(72 + tokens.contrast * 0.08)}% 0 0));
+  --nc-text-muted: light-dark(oklch(${muted}% 0 0), oklch(${round2(54 + tokens.contrast * 0.12)}% 0 0));
 }`;
       };
 
@@ -1445,7 +1431,7 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         .querySelector("[data-token-reset]")
         ?.addEventListener("click", () => {
           const defaults = {
-            accent: 225,
+            accent: 264,
             radius: 4,
             density: 16,
             contrast: 55,
