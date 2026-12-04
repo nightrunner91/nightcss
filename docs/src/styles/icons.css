@@ -1,4 +1,4 @@
-/* Phosphor Icons, self-hosted, bold cut. One woff2 file ships and the handful
+/* Phosphor Icons, self-hosted, regular cut. One woff2 file ships and the handful
    of glyphs the site actually uses are mapped below, so the page pays for one
    small font and no third-party request.
 
@@ -6,9 +6,9 @@
 
 @font-face {
   font-family: 'Phosphor';
-  src: url('/fonts/phosphor-bold.woff2') format('woff2');
+  src: url('/fonts/phosphor-regular.woff2') format('woff2');
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   font-display: block;
 }
 
@@ -16,7 +16,7 @@
   display: inline-block;
   font-family: 'Phosphor';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   font-variant: normal;
   line-height: 1;
   text-rendering: auto;
