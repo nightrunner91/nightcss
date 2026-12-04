@@ -274,6 +274,42 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         </div>
       </section>
 
+      <section class="why-now" aria-labelledby="why-title">
+        <div class="wrap why-now-wrap">
+          <header class="why-now-head">
+            <p class="mono-label">{c.why.kicker}</p>
+            <h2 id="why-title" class="sr-only">{c.why.title}</h2>
+          </header>
+
+          <dl class="why-facts">
+            {
+              c.why.facts.map((fact) => (
+                <div class="why-fact">
+                  <dt class="why-value">{fact.value}</dt>
+                  <dd>
+                    <span class="why-label">{fact.label}</span>
+                    <a
+                      class="why-source mono"
+                      href={fact.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {fact.source}
+                    </a>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <p class="why-conclusion">
+            <span>{c.why.conclusionBefore}</span>
+            <strong>{c.why.conclusionAfter}</strong>
+          </p>
+          <p class="fine why-note">{c.why.note}</p>
+        </div>
+      </section>
+
       <section
         class="section section--proof"
         id="install"
@@ -733,6 +769,52 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
       </section>
 
       <section
+        class="section section--agent"
+        id="agents"
+        aria-labelledby="agent-title"
+      >
+        <div class="wrap">
+          <p class="mono-label agent-kicker">{c.agent.kicker}</p>
+          <header class="sec-head sec-head--split">
+            <h2 id="agent-title">{c.agent.title}</h2>
+            <p class="lead" set:html={inline(c.agent.lede)} />
+          </header>
+
+          <div class="agent-layout">
+            <figure class="agent-terminal">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="window-url mono">{c.agent.terminalLabel}</span>
+                <span class="window-live mono">
+                  <i aria-hidden="true"></i>{locale === "ru" ? "проверка" : "check"}
+                </span>
+              </div>
+              <pre class="agent-terminal-body mono" tabindex="0"><code>{c.agent.terminal.join("\n")}</code></pre>
+            </figure>
+
+            <div class="agent-diff">
+              <div class="agent-code agent-code--before">
+                <p class="mono-label">{c.agent.before.label}</p>
+                <pre><code>{c.agent.before.code}</code></pre>
+              </div>
+              <div class="agent-code agent-code--after">
+                <p class="mono-label">{c.agent.after.label}</p>
+                <pre><code>{c.agent.after.code}</code></pre>
+              </div>
+              <p class="agent-caption">{c.agent.caption}</p>
+            </div>
+          </div>
+
+          <a class="more-link agent-more" href={c.agent.href}>
+            {c.agent.link}
+            <span class="ph ph-arrow-right" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <section
         class="section section--compare"
         id="compare"
         aria-labelledby="compare-title"
@@ -794,6 +876,40 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
             {c.compare.link}
             <span class="ph ph-arrow-right" aria-hidden="true"></span>
           </a>
+        </div>
+      </section>
+
+      <section
+        class="section section--showcase"
+        id="showcase"
+        aria-labelledby="showcase-title"
+      >
+        <div class="wrap">
+          <p class="mono-label showcase-kicker">{c.showcase.kicker}</p>
+          <header class="sec-head sec-head--split">
+            <h2 id="showcase-title">{c.showcase.title}</h2>
+            <p class="lead">{c.showcase.lede}</p>
+          </header>
+
+          <ul class="showcase-grid" role="list">
+            {
+              c.showcase.slots.map((slot) => (
+                <li class="showcase-card">
+                  <span class="showcase-status mono">{c.showcase.status}</span>
+                  <h3>{slot.title}</h3>
+                  <p>{slot.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="showcase-foot">
+            <p class="fine">{c.showcase.note}</p>
+            <a class="more-link" href={c.showcase.href}>
+              {c.showcase.link}
+              <span class="ph ph-arrow-right" aria-hidden="true"></span>
+            </a>
+          </div>
         </div>
       </section>
     </main>

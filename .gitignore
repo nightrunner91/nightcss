@@ -1,5 +1,6 @@
 node_modules/
 dist/
+docs/public/llms.txt
 *.log
 *.tgz
 .astro/

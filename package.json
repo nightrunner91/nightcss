@@ -1,7 +1,7 @@
 {
   "name": "nightcss",
   "version": "1.0.0",
-  "description": "A zero-build CSS foundation: layers, design tokens, reset, utilities, and layout primitives.",
+  "description": "The CSS foundation for agent-built pages: tokens, reset, layout primitives, utilities, and a checkable contract.",
   "type": "module",
   "license": "MIT",
   "author": "nightrunner91",
@@ -48,6 +48,8 @@
   "files": [
     "dist",
     "src/scss",
+    "agent",
+    "llms.txt",
     "CHANGELOG.md",
     "LICENSE",
     "README.md",
@@ -55,20 +57,23 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "check": "node packages/nightcss-check/bin/nightcss-check.mjs",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "changeset publish",
-    "docs:dev": "npm run build && astro dev --root docs",
-    "docs:build": "npm run build && astro build --root docs",
+    "docs:dev": "npm run build && node scripts/sync-docs-public.mjs && astro dev --root docs",
+    "docs:build": "npm run build && node scripts/sync-docs-public.mjs && astro build --root docs",
     "docs:preview": "astro preview --root docs",
     "prepublishOnly": "npm run build && npm test",
     "lint": "stylelint \"src/**/*.css\"",
-    "test": "node tests/size.mjs && node tests/layer-order.mjs && node tests/modules.mjs && node tests/scss.mjs && node tests/api.mjs",
+    "test": "node tests/size.mjs && node tests/layer-order.mjs && node tests/modules.mjs && node tests/scss.mjs && node tests/api.mjs && node packages/nightcss-check/test/run.mjs",
     "test:size": "node tests/size.mjs",
     "test:layers": "node tests/layer-order.mjs",
     "test:modules": "node tests/modules.mjs",
     "test:scss": "node tests/scss.mjs",
     "test:api": "node tests/api.mjs",
+    "test:check": "node packages/nightcss-check/test/run.mjs",
+    "checker:api": "node scripts/checker-api.mjs",
     "test:docs": "node tests/docs.mjs"
   },
   "keywords": [
@@ -77,7 +82,9 @@
     "css-foundation",
     "zero-build",
     "css-layers",
-    "utilities"
+    "utilities",
+    "ai-agents",
+    "agent-native"
   ],
   "engines": {
     "node": ">=18"
@@ -87,6 +94,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@changesets/cli": "^2.31.1",
     "astro": "^7.4.13",
+    "css-tree": "^3.2.1",
     "lightningcss": "^1.29.0",
     "playwright": "^1.65.1",
     "sass": "^1.108.2",

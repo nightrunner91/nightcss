@@ -1,0 +1,212 @@
+---
+title: For AI Agents
+description: The NightCSS contract, the skill, the AGENTS.md snippet, and nightcss-check.
+---
+
+NightCSS is the CSS foundation for agent-built pages. It gives an agent a small
+vocabulary — tokens, layout primitives, utilities — and a contract that says when
+to stop. `nightcss-check` turns that contract into a build step.
+
+The goal is not to make agents write more CSS. It is to make the CSS they write
+reviewable.
+
+## Why this exists
+
+Agents are good at following explicit, checkable rules and bad at guessing taste.
+The current tooling gives them context — `AGENTS.md`, `llms.txt`, skills, MCP —
+but almost nothing checks the result.
+
+- **84%** of developers use or plan to use AI tools, and **66%** say the answers
+  are “almost right, but not quite” ([Stack Overflow 2025](https://survey.stackoverflow.co/2025/ai)).
+- **60,000+** open-source projects ship an `AGENTS.md`, but the rules inside are
+  prose ([agents.md](https://agents.md/)).
+- The semantic-minimal CSS framework many teams recommended is archived and no
+  longer maintained ([Pico CSS](https://github.com/picocss/pico)).
+
+Agent rules are prose. NightCSS is a check.
+
+## Install
+
+```bash
+npm install nightcss
+npm install -D nightcss-check
+```
+
+Import NightCSS once in your stylesheet:
+
+```css
+@import "nightcss";
+```
+
+`nightcss-check` is a dev dependency. It never ships to the browser.
+
+:::note
+`nightcss-check` is an early alpha. The rule set is deliberately small, and the
+contract is the stable part. Expect new rules, not a new CSS API.
+:::
+
+## Add the skill
+
+`agent/SKILL.md` is a compact Agent Skill. Copy it into your agent's skills
+directory — for Claude Code that is `.claude/skills/nightcss/SKILL.md` — or
+reference it from your own instructions.
+
+```bash
+mkdir -p .claude/skills/nightcss
+cp node_modules/nightcss/agent/SKILL.md .claude/skills/nightcss/SKILL.md
+```
+
+If your agent does not support skills, paste the block from
+`node_modules/nightcss/agent/AGENTS.md` into `AGENTS.md`. The block is short on
+purpose: it points at the contract instead of duplicating it.
+
+[`llms.txt`](/llms.txt) is the discovery index: it lists the docs, the skill, the
+contract, and the checker.
+
+## The contract
+
+The full contract, with good and bad examples, is in
+[`agent/contract.md`](https://github.com/nightrunner91/nightcss/blob/main/agent/contract.md).
+The ten rules:
+
+1. **Semantic HTML before classes.** Use `header`, `nav`, `main`, `section`,
+   `article`, `footer`; do not build the page out of `div`s.
+2. **Tokens before raw values.** Colours, spacing, radii, shadows, and motion come
+   from `--nc-*`. No hex, `rgb()`, or magic numbers in component CSS.
+3. **Layout primitives before custom layout.** Use `container`, `stack`,
+   `cluster`, `sidebar`, `switcher`, `cover`, `frame`, `grid`.
+4. **Utilities are for one-off adjustments.** A repeated pattern becomes a
+   semantic class in component CSS.
+5. **A repeated pattern becomes a semantic class.** Name it after the thing, not
+   after the styles.
+6. **Flat selectors, no `!important`.** No IDs, deep nesting, inline visual
+   styles, or new `@layer` names.
+7. **Mobile-first.** Use the NightCSS breakpoints and scales.
+8. **Accessibility is part of done.** Landmarks, heading order, labels, alt text,
+   visible focus, reduced motion.
+9. **Small diffs.** Do not reformat or rename unrelated code.
+10. **Run `npx nightcss-check`.**
+
+## Property order
+
+Declarations go from general to specific, in seven groups. Inside a group, go
+clockwise: top → right → bottom → left.
+
+| # | Group | Properties |
+|---|---|---|
+| 1 | Position | `position`, `top`, `right`, `bottom`, `left`, `float`, `z-index` |
+| 2 | Type | `display`, flex/grid properties, `gap`, `justify-*`, `align-*` |
+| 3 | Size and spacing | width/height, `margin`, `padding` |
+| 4 | Borders | `border`, `outline`, `border-radius`, `overflow` |
+| 5 | Appearance | `background-*`, `opacity`, `box-shadow`, `object-fit` |
+| 6 | Text | `color`, `font-*`, `line-height`, `letter-spacing`, `text-*`, `white-space` |
+| 7 | Motion | `cursor`, `transition`, `transform`, `animation` |
+
+Shorthands come before longhands (`margin` before `margin-top`). Custom
+properties go first in the rule.
+
+```css
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--nc-space-3);
+  max-width: 32rem;
+  padding: var(--nc-space-4);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  background: var(--nc-surface-raised);
+  color: var(--nc-text);
+  transition: border-color var(--nc-duration-fast) var(--nc-ease-standard);
+}
+```
+
+The checker reports order as a warning. In `--strict` it is an error.
+
+## Run the check
+
+```bash
+npx nightcss-check
+npx nightcss-check --strict
+npx nightcss-check src/styles/card.css --html dist/index.html
+npx nightcss-check --json
+```
+
+By default it reads `src/**/*.css` and `dist/**/*.html`. It checks the built HTML,
+not Astro or JSX source, so the result does not depend on the framework.
+
+```text
+nightcss-check 0.1.0
+CSS: 3 files · HTML: 2 files
+
+src/styles/card.css
+  4:23  error  Raw colour `#f4f4f2` outside a token file. Use a --nc-* token.  (raw-color)
+  5:5   warn   `padding` is out of order; it belongs to the size and spacing group.  (property-order)
+  5:14  warn   Magic number `13px`; use a --nc-* token or a documented scale.  (magic-number)
+  6:12  error  Raw colour `#26251e` outside a token file. Use a --nc-* token.  (raw-color)
+  7:5   error  `!important` is never needed with NightCSS layers. Remove it.  (important)
+
+3 errors, 2 warnings
+```
+
+Errors exit with code 1. Warnings exit with 0 unless you pass `--strict`.
+
+### Errors
+
+- unknown properties and invalid values;
+- `!important`;
+- raw colours outside the token files;
+- new `@layer` names;
+- inline `style` other than `--*` knobs;
+- classes shaped like NightCSS utilities but missing from the API.
+
+### Warnings
+
+- more than six utilities on one element;
+- a page built from many `div`s and no semantic landmarks;
+- a page without `<main>`;
+- px magic numbers outside the scale;
+- component CSS with no `--nc-*` token;
+- declaration order.
+
+## Config
+
+`.nightcssrc.json` in the project root:
+
+```json
+{
+  "css": ["src/**/*.css"],
+  "html": ["dist/**/*.html"],
+  "tokenFiles": ["src/tokens/**/*.css", "src/themes/**/*.css"],
+  "ignore": ["src/generated/**"],
+  "rules": {
+    "utility-density": { "severity": "warn", "max": 8 },
+    "property-order": "warn",
+    "magic-number": "off"
+  }
+}
+```
+
+Rule values are `"error"`, `"warn"`, or `"off"`. `utility-density` also takes
+`max`. `tokenFiles` is where raw colours are allowed; everything else must use
+`--nc-*`.
+
+## Definition of done
+
+- Semantic landmarks and heading order.
+- Colours, spacing, radii, shadows, and motion from tokens.
+- Layout primitives where they fit.
+- Repeated patterns in component CSS with semantic class names.
+- No `!important`, ID selectors, inline visual styles, or new layers.
+- Declarations in the seven-group order.
+- `npx nightcss-check` reports no errors.
+- Warnings have been read; real ones are fixed.
+- In CI, `npx nightcss-check --strict`.
+
+## Sources
+
+- [Stack Overflow 2025 Developer Survey — AI](https://survey.stackoverflow.co/2025/ai)
+- [agents.md](https://agents.md/)
+- [Pico CSS](https://github.com/picocss/pico)
+- [Agent contract](https://github.com/nightrunner91/nightcss/blob/main/agent/contract.md)
+- [Skill](https://github.com/nightrunner91/nightcss/blob/main/agent/SKILL.md)
+- [nightcss-check](https://github.com/nightrunner91/nightcss/tree/main/packages/nightcss-check)

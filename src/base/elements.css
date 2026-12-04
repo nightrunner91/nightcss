@@ -3,18 +3,18 @@
 
 @layer nightcss.base {
   :where(body) {
-    font-family: var(--nc-font-sans);
+    background-color: var(--nc-surface);
+    color: var(--nc-text);
     font-size: var(--nc-text-base);
     line-height: var(--nc-leading-normal);
-    color: var(--nc-text);
-    background-color: var(--nc-surface);
+    font-family: var(--nc-font-sans);
   }
 
   :where(h1, h2, h3, h4, h5, h6) {
     margin-block-start: 0;
-    font-weight: var(--nc-weight-semibold);
-    line-height: var(--nc-leading-tight);
     color: var(--nc-text);
+    line-height: var(--nc-leading-tight);
+    font-weight: var(--nc-weight-semibold);
     text-wrap: balance;
   }
 
@@ -59,18 +59,18 @@
   :where(code, kbd, samp) {
     padding: 0.2em 0.4em;
     border-radius: var(--nc-radius-sm);
-    font-family: var(--nc-font-mono);
-    font-size: 0.875em;
     background-color: var(--nc-surface-raised);
+    font-size: 0.875em;
+    font-family: var(--nc-font-mono);
   }
 
   :where(pre) {
     padding: 1rem;
-    overflow-x: auto;
     border-radius: var(--nc-radius-md);
-    font-family: var(--nc-font-mono);
-    font-size: 0.875em;
+    overflow-x: auto;
     background-color: var(--nc-surface-raised);
+    font-size: 0.875em;
+    font-family: var(--nc-font-mono);
   }
 
   :where(pre code) {

@@ -1,0 +1,18 @@
+/* The kind of CSS an agent writes without a contract. */
+@layer components {
+  .card {
+    background-color: #f4f4f2;
+    padding: 13px;
+    color: #26251e !important;
+    widht: 100%;
+    display: block;
+    margin: 0;
+  }
+
+  .card .title {
+    font-size: 17px;
+    color: red;
+    transition: color 150ms ease;
+    display: flex;
+  }
+}

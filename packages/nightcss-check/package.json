@@ -1,0 +1,51 @@
+{
+  "name": "nightcss-check",
+  "version": "0.1.0",
+  "description": "Validate NightCSS projects: catch invented properties, raw colours, !important, utility soup, and declaration-order drift in CSS and built HTML.",
+  "type": "module",
+  "license": "MIT",
+  "author": "nightrunner91",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nightrunner91/nightcss.git",
+    "directory": "packages/nightcss-check"
+  },
+  "homepage": "https://nightcss.vercel.app/agents/",
+  "bugs": {
+    "url": "https://github.com/nightrunner91/nightcss/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "bin": {
+    "nightcss-check": "./bin/nightcss-check.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "api",
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "keywords": [
+    "css",
+    "nightcss",
+    "lint",
+    "checker",
+    "design-tokens",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "css-tree": "^3.2.1"
+  }
+}

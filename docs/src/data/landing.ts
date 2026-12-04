@@ -5,6 +5,11 @@ const docs = {
   ru: '/ru/getting-started/',
 };
 
+const agents = {
+  en: '/agents/',
+  ru: '/ru/agents/',
+};
+
 const github = 'https://github.com/nightrunner91/nightcss';
 const npm = 'https://www.npmjs.com/package/nightcss';
 
@@ -37,12 +42,12 @@ const tree = [
 const en = {
   lang: 'en',
   meta: {
-    title: 'NightCSS — the CSS foundation in one file',
+    title: 'NightCSS — the CSS foundation for agent-built pages',
     description:
-      'A reset, design tokens, layout primitives and utilities in 13.0 KB gzip. One stylesheet, no config, no JavaScript, no build step.',
-    ogTitle: 'NightCSS — the CSS foundation in one file',
+      'Clean CSS, even when an agent writes it. Tokens, reset, layout primitives and utilities in 13.0 KB gzip, plus a contract and a checker.',
+    ogTitle: 'NightCSS — the CSS foundation for agent-built pages',
     ogDescription:
-      'A reset, design tokens, layout primitives and utilities in one 13.0 KB CSS file. No config, no JavaScript, no build step.',
+      'Clean CSS, even when an agent writes it. One 13.0 KB stylesheet, a contract agents can follow, and nightcss-check.',
   },
   skip: 'Skip to content',
   nav: {
@@ -51,6 +56,7 @@ const en = {
     tokens: 'Tokens',
     compare: 'Compare',
     native: 'Native',
+    agents: 'Agents',
     docs: 'Docs',
     github: 'GitHub',
     getStarted: 'Get started',
@@ -62,18 +68,81 @@ const en = {
     language: 'Language',
   },
   hero: {
-    kicker: 'Zero-build CSS foundation',
+    kicker: 'Agent-native CSS foundation',
     titleBefore: 'The CSS foundation',
-    titleAccent: 'in one file.',
-    lede: 'No config, no JavaScript, no build step.',
+    titleAccent: 'for agent-built pages.',
+    lede: 'Clean CSS, even when an agent writes it. One stylesheet, no config, no build step.',
     primary: { label: 'Get started', href: docs.en },
-    secondary: { label: 'View source', href: github },
+    secondary: { label: 'For AI agents', href: agents.en },
     facts: [
       { value: '13.0 KB', label: 'gzip' },
       { value: '0', label: 'dependencies' },
       { value: '6', label: 'modules' },
       { value: 'MIT', label: 'licence' },
     ],
+  },
+  why: {
+    title: 'Why now',
+    kicker: 'The state of agent CSS',
+    facts: [
+      {
+        value: '84%',
+        label: 'use or plan to use AI tools',
+        source: 'Stack Overflow 2025',
+        href: 'https://survey.stackoverflow.co/2025/ai',
+      },
+      {
+        value: '66%',
+        label: 'get code that is almost right',
+        source: 'Stack Overflow 2025',
+        href: 'https://survey.stackoverflow.co/2025/ai',
+      },
+      {
+        value: '60k+',
+        label: 'projects ship an AGENTS.md',
+        source: 'agents.md',
+        href: 'https://agents.md/',
+      },
+    ],
+    conclusionBefore: 'Agent rules are prose.',
+    conclusionAfter: 'NightCSS is a check.',
+    note: 'The semantic-minimal framework everyone recommended is archived. The slot is open.',
+  },
+  agent: {
+    kicker: 'Agent workflow',
+    title: 'A contract the build can enforce.',
+    lede: 'The skill tells an agent what good looks like. The checker makes sure it happened.',
+    terminalLabel: 'nightcss-check',
+    terminal: [
+      '$ npx nightcss-check',
+      '',
+      'src/styles/card.css',
+      '  4:23  error  Raw colour `#f4f4f2` outside a token file.  (raw-color)',
+      '  7:5   error  `!important` is never needed.  (important)',
+      '  5:5   warn   `padding` is out of order.  (property-order)',
+      '',
+      '2 errors, 1 warning',
+    ],
+    before: {
+      label: 'Before',
+      code: `.card {
+  background-color: #f4f4f2;
+  padding: 13px;
+  color: #26251e !important;
+}`,
+    },
+    after: {
+      label: 'After',
+      code: `.card {
+  padding: var(--nc-space-3);
+  background: var(--nc-surface-raised);
+  color: var(--nc-text);
+}`,
+    },
+    caption:
+      'Same page. The values moved into tokens, the override is gone, and the layer order does its job.',
+    link: 'Read the agent guide',
+    href: agents.en,
   },
   cascade: {
     title: 'The layer under your CSS.',
@@ -258,11 +327,34 @@ const en = {
     link: 'Open the native-pattern guides',
     href: nativeHref.en,
   },
+  showcase: {
+    kicker: 'Showcase',
+    title: 'Built with an agent. Reviewed by a person.',
+    lede: 'Real pages only. When the first projects ship, they land here with the before/after and the check output.',
+    status: 'Reserved',
+    slots: [
+      {
+        title: 'SaaS product page',
+        body: 'A landing page built from a brief, the skill, and the checker.',
+      },
+      {
+        title: 'Local service',
+        body: 'A small business site with hours, a form, and a map.',
+      },
+      {
+        title: 'Personal portfolio',
+        body: 'A one-page portfolio with a case study and a contact link.',
+      },
+    ],
+    note: 'No invented logos, numbers, or testimonials. The first real projects are coming.',
+    link: 'Build one with NightCSS',
+    href: agents.en,
+  },
   close: {
     title: 'One line, then your own CSS.',
-    lede: 'Link the file, override a token, and keep writing the styles only your product needs.',
+    lede: 'Link the file, override a token, and let the agent write the rest. The check keeps it clean.',
     primary: { label: 'Get started', href: docs.en },
-    secondary: { label: 'View source', href: github },
+    secondary: { label: 'For AI agents', href: agents.en },
     word: 'nightcss',
   },
   footer: {
@@ -271,6 +363,7 @@ const en = {
         title: 'Read',
         links: [
           { label: 'Getting started', href: docs.en },
+          { label: 'For AI agents', href: agents.en },
           { label: 'Installation', href: '/installation/' },
           { label: 'Design tokens', href: '/tokens/' },
           { label: 'Layout primitives', href: '/layout/' },
@@ -312,12 +405,12 @@ const en = {
 const ru = {
   lang: 'ru',
   meta: {
-    title: 'NightCSS — CSS-фундамент в одном файле',
+    title: 'NightCSS — CSS-фундамент для страниц, которые собирают агенты',
     description:
-      'Сброс, дизайн-токены, layout-примитивы и утилиты в 13,0 КБ gzip. Один файл стилей, без конфига, без JavaScript, без сборки.',
-    ogTitle: 'NightCSS — CSS-фундамент в одном файле',
+      'Чистый CSS, даже когда его пишет агент. Токены, сброс, layout-примитивы и утилиты в 13,0 КБ gzip, плюс контракт и проверка.',
+    ogTitle: 'NightCSS — CSS-фундамент для страниц, которые собирают агенты',
     ogDescription:
-      'Сброс, дизайн-токены, layout-примитивы и утилиты в одном CSS-файле на 13,0 КБ. Без конфига, без JavaScript, без сборки.',
+      'Чистый CSS, даже когда его пишет агент. Один файл на 13,0 КБ, контракт для агентов и nightcss-check.',
   },
   skip: 'Перейти к содержимому',
   nav: {
@@ -326,6 +419,7 @@ const ru = {
     tokens: 'Токены',
     compare: 'Сравнение',
     native: 'Платформа',
+    agents: 'Агенты',
     docs: 'Документация',
     github: 'GitHub',
     getStarted: 'Начать',
@@ -337,18 +431,81 @@ const ru = {
     language: 'Язык',
   },
   hero: {
-    kicker: 'CSS-фундамент без сборки',
+    kicker: 'CSS-фундамент для агентов',
     titleBefore: 'CSS-фундамент',
-    titleAccent: 'в одном файле.',
-    lede: 'Без конфига, без JavaScript, без сборки.',
+    titleAccent: 'для страниц, которые собирают агенты.',
+    lede: 'Чистый CSS, даже когда его пишет агент. Один файл, без конфига, без сборки.',
     primary: { label: 'Начать', href: docs.ru },
-    secondary: { label: 'Исходники', href: github },
+    secondary: { label: 'Для AI-агентов', href: agents.ru },
     facts: [
       { value: '13,0 КБ', label: 'gzip' },
       { value: '0', label: 'зависимостей' },
       { value: '6', label: 'модулей' },
       { value: 'MIT', label: 'лицензия' },
     ],
+  },
+  why: {
+    title: 'Почему сейчас',
+    kicker: 'Состояние агентского CSS',
+    facts: [
+      {
+        value: '84%',
+        label: 'используют AI или планируют',
+        source: 'Stack Overflow 2025',
+        href: 'https://survey.stackoverflow.co/2025/ai',
+      },
+      {
+        value: '66%',
+        label: 'получают код, который «почти правильный»',
+        source: 'Stack Overflow 2025',
+        href: 'https://survey.stackoverflow.co/2025/ai',
+      },
+      {
+        value: '60k+',
+        label: 'проектов содержат AGENTS.md',
+        source: 'agents.md',
+        href: 'https://agents.md/',
+      },
+    ],
+    conclusionBefore: 'Правила агентов — проза.',
+    conclusionAfter: 'NightCSS — проверка.',
+    note: 'Семантический минималистичный фреймворк, который все советовали, архивирован. Место свободно.',
+  },
+  agent: {
+    kicker: 'Работа с агентом',
+    title: 'Контракт, который проверяет сборка.',
+    lede: 'Skill объясняет агенту, как выглядит хороший результат. Checker проверяет, что он получился.',
+    terminalLabel: 'nightcss-check',
+    terminal: [
+      '$ npx nightcss-check',
+      '',
+      'src/styles/card.css',
+      '  4:23  error  Raw colour `#f4f4f2` outside a token file.  (raw-color)',
+      '  7:5   error  `!important` is never needed.  (important)',
+      '  5:5   warn   `padding` is out of order.  (property-order)',
+      '',
+      '2 errors, 1 warning',
+    ],
+    before: {
+      label: 'До',
+      code: `.card {
+  background-color: #f4f4f2;
+  padding: 13px;
+  color: #26251e !important;
+}`,
+    },
+    after: {
+      label: 'После',
+      code: `.card {
+  padding: var(--nc-space-3);
+  background: var(--nc-surface-raised);
+  color: var(--nc-text);
+}`,
+    },
+    caption:
+      'Та же страница. Значения переехали в токены, override исчез, а порядок слоёв делает свою работу.',
+    link: 'Открыть гайд для агентов',
+    href: agents.ru,
   },
   cascade: {
     title: 'Слой под вашим CSS.',
@@ -533,11 +690,34 @@ const ru = {
     link: 'Открыть гайды по нативным паттернам',
     href: nativeHref.ru,
   },
+  showcase: {
+    kicker: 'Витрина',
+    title: 'Собрано агентом. Проверено человеком.',
+    lede: 'Только реальные страницы. Когда первые проекты выйдут, они появятся здесь с before/after и выводом проверки.',
+    status: 'Зарезервировано',
+    slots: [
+      {
+        title: 'Страница SaaS-продукта',
+        body: 'Лендинг, собранный по брифу, skill и checker.',
+      },
+      {
+        title: 'Локальный сервис',
+        body: 'Сайт небольшой компании с часами работы, формой и картой.',
+      },
+      {
+        title: 'Личное портфолио',
+        body: 'Одностраничное портфолио с кейсом и контактом.',
+      },
+    ],
+    note: 'Без выдуманных логотипов, цифр и отзывов. Первые реальные проекты уже скоро.',
+    link: 'Собрать страницу на NightCSS',
+    href: agents.ru,
+  },
   close: {
     title: 'Одна строка, дальше ваш CSS.',
-    lede: 'Подключите файл, переопределите токен и пишите только те стили, которые нужны продукту.',
+    lede: 'Подключите файл, переопределите токен и дайте агенту написать остальное. Проверка сохранит чистоту.',
     primary: { label: 'Начать', href: docs.ru },
-    secondary: { label: 'Исходники', href: github },
+    secondary: { label: 'Для AI-агентов', href: agents.ru },
     word: 'nightcss',
   },
   footer: {
@@ -546,6 +726,7 @@ const ru = {
         title: 'Читать',
         links: [
           { label: 'С чего начать', href: docs.ru },
+          { label: 'Для AI-агентов', href: agents.ru },
           { label: 'Установка', href: '/ru/installation/' },
           { label: 'Дизайн-токены', href: '/ru/tokens/' },
           { label: 'Layout-примитивы', href: '/ru/layout/' },

@@ -6,7 +6,7 @@
 </h1>
 
 <p align="center">
-  <strong>A design system in a single CSS file.</strong>
+  <strong>The CSS foundation for agent-built pages.</strong>
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@
 ## Table of Contents
 
 - [Project Overview](#project-overview)
+- [For AI agents](#for-ai-agents)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -56,6 +57,25 @@ It sits between a bare reset and a full framework — more than a reset, because
 > [!NOTE]
 > `2.0.0` makes the default bundle lean: core plus base utilities, with breakpoint variants and per-family modules as separate imports. Class names, `--nc-*` tokens, layer names, and package exports remain frozen public API: a rename or removal is a major release. The API is enforced by `tests/api-snapshot.json` in CI.
 
+## For AI agents
+
+NightCSS is built to be written by agents and reviewed by people. It gives an
+agent a small vocabulary — tokens, layout primitives, utilities — and a contract
+that says when to stop. `nightcss-check` turns that contract into a build step:
+it reads CSS and built HTML, reports errors and warnings, and fails CI when the
+output is not clean.
+
+- **Skill** — [`agent/SKILL.md`](agent/SKILL.md) for agents that support Agent Skills.
+- **Contract** — [`agent/contract.md`](agent/contract.md): ten rules and the declaration order.
+- **`AGENTS.md` snippet** — [`agent/AGENTS.md`](agent/AGENTS.md) for agents without skills.
+- **Discovery index** — [`llms.txt`](llms.txt).
+- **Check** — `npm install -D nightcss-check`, then `npx nightcss-check`.
+
+The short version: semantic HTML, `--nc-*` tokens, layout primitives before
+custom flex/grid, no `!important`, no utility soup, and run the check before you
+finish. The full guide is at
+[nightcss.vercel.app/agents](https://nightcss.vercel.app/agents/).
+
 ## Features
 
 - **Zero build step** — one `<link>` or `@import`; no bundler, no PostCSS chain, no config file.
@@ -67,6 +87,7 @@ It sits between a bare reset and a full framework — more than a reset, because
 - **Utility classes** — display, flex, grid, spacing, sizing, typography, color, gradients, borders, radius, shadows, opacity, rotation, motion, and z-index. Every family reads a `--nc-*` token, accepts an inline knob, and the generated families ship breakpoint variants.
 - **Layout primitives** — `container`, `grid`, `stack`, `cluster`, `sidebar`, `switcher`, `cover`, and `frame`, implemented with `gap`, `flex-wrap`, and `min()`/`clamp()` instead of media queries.
 - **Documentation** — a bilingual class reference grouped by layout, typography, colour, surfaces, and motion, with live examples and copyable markup.
+- **Agent layer** — an installable skill, a ten-rule contract, an `AGENTS.md` snippet, `llms.txt`, and `nightcss-check` for CSS and built HTML.
 
 ## Tech Stack
 
@@ -130,9 +151,14 @@ nightcss/
 │   ├── scss.mjs              # Sass subpackage checks
 │   ├── api.mjs               # Frozen class/token API check
 │   ├── api-snapshot.json     # 1.0.0 public API snapshot
-│   └── docs.mjs              # axe + Playwright docs gate
+│   ├── docs.mjs              # axe + Playwright docs gate
+│   └── fixtures/             # Checker fixture pages
+├── agent/                    # Skill, contract, AGENTS.md snippet
+├── packages/
+│   └── nightcss-check/       # Dev-only checker CLI
 ├── .changeset/               # Pending release notes
 ├── docs/                     # Astro Starlight docs + landing page
+├── llms.txt                  # Agent discovery index
 ├── package.json
 ├── LICENSE
 ├── CHANGELOG.md
@@ -346,7 +372,10 @@ The migration guide in the [documentation](https://nightcss.vercel.app/migration
 |---|---|
 | `npm run build` | Bundle and minify the CSS into `dist/` |
 | `npm run lint` | Lint the source CSS with Stylelint |
-| `npm test` | Run the size, layer, Sass, and API-freeze checks |
+| `npm test` | Run the size, layer, Sass, API-freeze, and checker tests |
+| `npm run check` | Run `nightcss-check` on the source CSS |
+| `npm run test:check` | Run the checker fixture suite |
+| `npm run checker:api` | Regenerate the checker's class and token snapshot |
 | `npm run test:size` | Check the gzip size budget |
 | `npm run test:layers` | Verify layer order, `!important`-freedom, and no duplicate selectors |
 | `npm run test:modules` | Verify per-family files cover every class in the full utility bundle |

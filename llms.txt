@@ -1,0 +1,56 @@
+# NightCSS
+
+> NightCSS is the CSS foundation for agent-built pages: design tokens, a modern
+> reset, layout primitives, and utilities in one zero-build stylesheet. A small
+> vocabulary and a checkable contract keep agent-written CSS clean and
+> reviewable.
+
+NightCSS is plain CSS built on cascade layers and custom properties. It has no
+components, no JavaScript, and no runtime dependencies. The default bundle is
+about 13 KB gzip. Use `nightcss-check` to validate agent output before review.
+
+## Start here
+
+- [Getting Started](https://nightcss.vercel.app/getting-started/): link one stylesheet, add tokens and a dark theme.
+- [Installation](https://nightcss.vercel.app/installation/): npm, CDN, and per-module imports.
+- [Design Tokens](https://nightcss.vercel.app/tokens/): colours, type, space, radius, shadow, motion, z-index.
+- [Layout Primitives](https://nightcss.vercel.app/layout/): container, stack, cluster, sidebar, switcher, cover, frame, grid.
+- [Utilities](https://nightcss.vercel.app/utilities/): the full class reference.
+- [Theming](https://nightcss.vercel.app/theming/): light/dark and `data-theme` overrides.
+- [Native Patterns](https://nightcss.vercel.app/native-patterns/): dialog, details, `:has()`, popover.
+
+## For AI agents
+
+- [Agents Guide](https://nightcss.vercel.app/agents/): why NightCSS exists, the contract, property order, and the check.
+- [Agent Contract](https://github.com/nightrunner91/nightcss/blob/main/agent/contract.md): the ten rules and the declaration order.
+- [Skill](https://github.com/nightrunner91/nightcss/blob/main/agent/SKILL.md): installable Agent Skill for NightCSS projects.
+- [AGENTS.md snippet](https://github.com/nightrunner91/nightcss/blob/main/agent/AGENTS.md): a short block to paste into a project that does not support skills.
+- [nightcss-check](https://github.com/nightrunner91/nightcss/tree/main/packages/nightcss-check): the CLI that validates CSS and built HTML.
+
+## Rules
+
+1. Semantic HTML before classes.
+2. Tokens before raw values.
+3. Layout primitives before custom layout CSS.
+4. Utilities for one-off adjustments, not as a design system.
+5. A repeated pattern becomes a semantic class.
+6. One class per component; no IDs, deep nesting, `!important`, or new layers.
+7. Mobile-first, using NightCSS breakpoints and scales.
+8. Accessibility is part of done.
+9. Small diffs.
+10. Run `npx nightcss-check` before finishing.
+
+## Commands
+
+```bash
+npm install nightcss
+npx nightcss-check
+npx nightcss-check --strict
+```
+
+## Notes
+
+- `nightcss` is the CSS package. `nightcss-check` is the dev-only checker.
+- The public API is frozen: class names, `--nc-*` tokens, layer names, and package exports.
+- NightCSS is greenfield-first. It does not try to refactor an existing stylesheet.
+- MCP is not part of the product yet. Start with the skill, the contract, and the check.

@@ -52,7 +52,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'NightCSS',
-      description: 'Zero-build CSS foundation: layers, tokens, reset, utilities, and layout primitives.',
+      description: 'The CSS foundation for agent-built pages: tokens, reset, layout primitives, utilities, and a checkable contract.',
       favicon: '/brand/favicon.svg?v=3',
       head: fontPreloads,
       defaultLocale: 'root',
@@ -83,6 +83,17 @@ export default defineConfig({
               link: '/getting-started/',
             },
             { label: 'Installation', translations: { ru: 'Установка' }, link: '/installation/' },
+          ],
+        },
+        {
+          label: 'Agent Workflow',
+          translations: { ru: 'Работа с агентами' },
+          items: [
+            {
+              label: 'AI Agents',
+              translations: { ru: 'AI-агенты' },
+              link: '/agents/',
+            },
           ],
         },
         {
