@@ -6,24 +6,22 @@ interface Props {
 
 const { id, class: className } = Astro.props;
 
-// The moon's outer arc sits on the badge's rim, so there is no blue ring
-// between the moon and the edge. It is filled with the contrast colour
-// instead of being a cut-out, otherwise the crescent would merge with the
-// page background where it touches the rim. The inner arc is flatter than
-// the rim (45 against 43), so the crescent takes just under half the badge.
+// The Eclipse mark: a 15/54 crescent cut from a 54-unit disc, opening at 28°.
+// The tips are filleted at 1.8 units, and the cut is transparent rather than
+// filled with the page colour, so the mark sits on any surface without a halo.
+// The group recentres the ink bounds inside the 64-unit box.
 const MOON =
-  "M 86.29 73.07 A 43 43 0 1 1 39.26 8.36 A 45 45 0 0 0 86.29 73.07 Z";
+  "M 46.6 54.71 A 27 27 0 1 1 21.33 7.2 A 1.8 1.8 0 0 1 23.49 9.92 A 26 26 0 0 0 45.54 51.4 A 1.8 1.8 0 0 1 46.6 54.71 Z";
 ---
 
 <svg
   id={id}
   class={className}
-  viewBox="0 0 100 100"
+  viewBox="0 0 64 64"
   aria-hidden="true"
   focusable="false"
 >
-  <circle cx="50" cy="50" r="43" fill="currentColor"></circle>
-  <path
-    d={MOON}
-    fill="var(--accent-ink, var(--nc-accent-ink, #fff))"></path>
+  <g transform="translate(5.79 -1.02)">
+    <path d={MOON} fill="currentColor"></path>
+  </g>
 </svg>

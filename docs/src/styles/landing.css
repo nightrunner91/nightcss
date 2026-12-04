@@ -466,15 +466,15 @@ svg {
   transition: transform var(--island-dur) var(--ease-island);
 }
 
-/* Inside the island the brand eases a touch off the rounded corner and steps
-   down a size, so it sits in the slab rather than on its edge. */
+/* Inside the island the brand eases a touch off the rounded corner, so it
+   sits in the slab rather than on its edge. */
 .site-header.is-scrolled .brand {
   transform: translateX(4px);
 }
 
 .brand-mark {
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: 24px;
+  block-size: 24px;
   flex: none;
   color: var(--accent);
 }
@@ -486,11 +486,6 @@ svg {
   font-weight: 500;
   letter-spacing: 0.03em;
   line-height: 1;
-  transition: font-size var(--island-dur) var(--ease-island);
-}
-
-.site-header.is-scrolled .brand-name {
-  font-size: 16px;
 }
 
 .brand-tail {
@@ -1865,19 +1860,16 @@ main>section.section--screen {
   transform: scale(0.92);
 }
 
+/* The token console borrows the proof window's shell: a themed surface inside
+   a strong hairline, so it reads as another panel in the specimen book rather
+   than an editor pasted in from another product. */
 .token-code {
-  --code-bg: #1e1e1e;
-  --code-surface: #252526;
-  --code-line: #3c3c3c;
-  --code-ink: #d4d4d4;
-  --code-muted: #9d9d9d;
-
   margin-block-start: 0;
   overflow: hidden;
-  border: 1px solid var(--code-line);
-  border-radius: var(--r-md);
-  background: var(--code-bg);
-  color: var(--code-ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .token-code-head {
@@ -1886,12 +1878,12 @@ main>section.section--screen {
   justify-content: space-between;
   gap: 12px;
   padding: 9px 12px;
-  border-block-end: 1px solid var(--code-line);
-  background: var(--code-surface);
+  border-block-end: 1px solid var(--line);
+  background: var(--surface-2);
 }
 
 .token-code-head .mono {
-  color: var(--code-muted);
+  color: var(--muted);
   font-size: 12px;
 }
 
@@ -1901,23 +1893,13 @@ main>section.section--screen {
   gap: 12px;
 }
 
-.token-code .copy {
-  color: var(--code-muted);
-  text-decoration-color: var(--code-line);
-}
-
-.token-code .copy:hover {
-  color: var(--code-ink);
-  text-decoration-color: var(--accent);
-}
-
 .token-code pre {
   margin: 0;
   padding: 12px;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--code-ink);
+  color: var(--ink);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.6;
@@ -2187,21 +2169,6 @@ main>section.section--screen {
   letter-spacing: 0.06em;
 }
 
-.measure-version {
-  margin-block-start: 16px;
-  color: var(--muted);
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  text-transform: none;
-}
-
-.measure-secondary {
-  color: var(--muted);
-  font-size: 18px;
-  letter-spacing: 0.01em;
-  text-transform: none;
-}
-
 .measure-chart {
   min-inline-size: 0;
 }
@@ -2218,6 +2185,7 @@ main>section.section--screen {
   display: block;
   inline-size: var(--w);
   background: color-mix(in srgb, var(--accent) calc(var(--tint) * 1%), var(--line));
+  cursor: pointer;
   transition:
     inline-size 0.6s var(--ease),
     background-color 0.2s var(--ease),
@@ -2245,6 +2213,7 @@ main>section.section--screen {
   display: grid;
   gap: 3px;
   min-inline-size: 0;
+  cursor: pointer;
   transition: opacity 0.2s var(--ease);
 }
 
@@ -2272,7 +2241,7 @@ main>section.section--screen {
   overflow: hidden;
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2280,7 +2249,7 @@ main>section.section--screen {
 .measure-value {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 17px;
   font-variant-numeric: tabular-nums;
   transition: color 0.2s var(--ease);
 }
@@ -3746,10 +3715,6 @@ main>section.section--screen {
 
   .cascade-stack {
     --step: 5px;
-  }
-
-  .brand-name {
-    font-size: 18px;
   }
 
   .site-header .pref-toggles {

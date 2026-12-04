@@ -140,8 +140,8 @@ header.header {
 
 .site-title .brand-mark {
   flex: none;
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   color: var(--nc-accent);
 }
 

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightCSS brand — preview</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f4f4f2;
+    --ink: #0a0d14;
+    --muted: #6b6b66;
+    --line: #dcdcd7;
+    --blue: #1c46b8;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--muted); margin: 48px 0 14px; }
+  .panel { border: 1px solid var(--line); border-radius: 10px; padding: 28px; background: #fff; }
+  .panel--dark { background: #0a0d14; border-color: #202838; }
+  .panel--dark h2 { color: #93a0b3; }
+  .checks { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 34px; }
+  .check { display: grid; gap: 10px; justify-items: center; }
+  .check span { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .panel--dark .check span { color: #93a0b3; }
+  .sizes img { display: block; }
+  .lockups { display: grid; gap: 30px; }
+  .lockups img { display: block; }
+  .h-lockup { height: 44px; width: auto; }
+  .h-lockup-lg { height: 72px; width: auto; }
+  .s-lockup { height: 120px; width: auto; }
+  .badge-16 { width: 16px; height: 16px; }
+  .badge-24 { width: 24px; height: 24px; }
+  .badge-32 { width: 32px; height: 32px; }
+  .badge-48 { width: 48px; height: 48px; }
+  .badge-96 { width: 96px; height: 96px; }
+  .header { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-radius: 10px; background: #fff; border: 1px solid var(--line); width: max-content; }
+  .header--dark { background: #0a0d14; border-color: #202838; }
+  .header img { width: 20px; height: 20px; display: block; }
+  .header b { font-weight: 500; font-size: 20px; letter-spacing: .03em; line-height: 1; color: #0a0d14; }
+  .header--dark b { color: #e9edf3; }
+  .header b i { font-style: normal; color: var(--blue); }
+  .header--dark b i { color: #5ab9fc; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .swatch { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; width: 150px; }
+  .swatch div { height: 54px; }
+  .swatch p { margin: 0; padding: 8px 10px; font-size: 11px; line-height: 1.4; color: var(--muted); }
+  .swatch code { color: var(--ink); font-size: 11px; }
+  .note { font-size: 12px; line-height: 1.6; color: var(--muted); max-width: 62ch; }
+  footer { margin-top: 56px; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>NightCSS — brand preview</h1>
+  <p class="note">Eclipse mark: a 15/54 crescent cut from a 54&nbsp;unit disc, opening at 28°, tips filleted at 1.8. Wordmark is Geist Medium 500 outlined to paths, <em>CSS</em> in the accent. Badge is the social mark; favicon uses a thicker 17/54 cut and a larger 2-unit fillet for 16px.
+
+  <h2>Badge &amp; mark at real sizes</h2>
+  <div class="panel">
+    <div class="checks sizes">
+      <div class="check"><img class="badge-16" src="badge.svg" alt=""><span>16</span></div>
+      <div class="check"><img class="badge-24" src="badge.svg" alt=""><span>24</span></div>
+      <div class="check"><img class="badge-32" src="badge.svg" alt=""><span>32</span></div>
+      <div class="check"><img class="badge-48" src="badge.svg" alt=""><span>48</span></div>
+      <div class="check"><img class="badge-96" src="badge.svg" alt=""><span>96</span></div>
+      <div class="check"><img src="mark.svg" width="16" alt=""><span>16</span></div>
+      <div class="check"><img src="mark.svg" width="24" alt=""><span>24</span></div>
+      <div class="check"><img src="mark.svg" width="32" alt=""><span>32</span></div>
+      <div class="check"><img src="mark.svg" width="48" alt=""><span>48</span></div>
+      <div class="check"><img src="mark.svg" width="96" alt=""><span>96</span></div>
+    </div>
+    <div class="checks sizes" style="margin-top: 26px">
+      <div class="check"><img src="favicon.svg" width="16" alt=""><span>favicon 16</span></div>
+      <div class="check"><img src="favicon.svg" width="24" alt=""><span>24</span></div>
+      <div class="check"><img src="favicon.svg" width="32" alt=""><span>32</span></div>
+      <div class="check"><img src="favicon.svg" width="48" alt=""><span>48</span></div>
+    </div>
+  </div>
+
+  <h2>On night</h2>
+  <div class="panel panel--dark">
+    <div class="checks sizes">
+      <div class="check"><img class="badge-16" src="badge.svg" alt=""><span>16</span></div>
+      <div class="check"><img class="badge-24" src="badge.svg" alt=""><span>24</span></div>
+      <div class="check"><img class="badge-32" src="badge.svg" alt=""><span>32</span></div>
+      <div class="check"><img class="badge-48" src="badge.svg" alt=""><span>48</span></div>
+      <div class="check"><img src="mark-night.svg" width="16" alt=""><span>16</span></div>
+      <div class="check"><img src="mark-night.svg" width="24" alt=""><span>24</span></div>
+      <div class="check"><img src="mark-night.svg" width="32" alt=""><span>32</span></div>
+      <div class="check"><img src="mark-night.svg" width="48" alt=""><span>48</span></div>
+      <div class="check"><img src="mark-night.svg" width="96" alt=""><span>96</span></div>
+    </div>
+  </div>
+
+  <h2>Horizontal lockup</h2>
+  <div class="panel">
+    <div class="lockups">
+      <img class="h-lockup-lg" src="lockup-horizontal.svg" alt="NightCSS">
+      <img class="h-lockup" src="lockup-horizontal.svg" alt="NightCSS">
+    </div>
+  </div>
+  <div class="panel panel--dark" style="margin-top: 16px">
+    <div class="lockups">
+      <img class="h-lockup-lg" src="lockup-horizontal-dark.svg" alt="NightCSS">
+      <img class="h-lockup" src="lockup-horizontal-dark.svg" alt="NightCSS">
+    </div>
+  </div>
+
+  <h2>Stacked lockup</h2>
+  <div class="panel">
+    <div class="checks">
+      <img class="s-lockup" src="lockup-stacked.svg" alt="NightCSS">
+    </div>
+  </div>
+  <div class="panel panel--dark" style="margin-top: 16px">
+    <div class="checks">
+      <img class="s-lockup" src="lockup-stacked-dark.svg" alt="NightCSS">
+    </div>
+  </div>
+
+  <h2>Header simulation</h2>
+  <div class="checks">
+    <div class="header">
+      <img src="mark.svg" alt="">
+      <b>Night<i>CSS</i></b>
+    </div>
+    <div class="header header--dark">
+      <img src="mark-night.svg" alt="">
+      <b>Night<i>CSS</i></b>
+    </div>
+  </div>
+
+  <h2>Palette</h2>
+  <div class="swatches">
+    <div class="swatch"><div style="background:#0a0d14"></div><p>Night<br><code>#0A0D14</code></p></div>
+    <div class="swatch"><div style="background:#e9edf3"></div><p>Moonlight<br><code>#E9EDF3</code></p></div>
+    <div class="swatch"><div style="background:#1c46b8"></div><p>Accent (light)<br><code>#1C46B8</code></p></div>
+    <div class="swatch"><div style="background:#5ab9fc"></div><p>Accent (dark)<br><code>#5AB9FC</code></p></div>
+  </div>
+
+  <footer>Geist Medium, outlined. Assets: docs/public/brand/.</footer>
+</main>
+</body>
+</html>

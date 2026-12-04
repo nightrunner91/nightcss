@@ -51,6 +51,7 @@ export default defineConfig({
     starlight({
       title: 'NightCSS',
       description: 'Zero-build CSS foundation: layers, tokens, reset, utilities, and layout primitives.',
+      favicon: '/brand/favicon.svg?v=2',
       head: fontPreloads,
       defaultLocale: 'root',
       locales: {

@@ -1,4 +1,9 @@
-# <p align="center">NightCSS</p>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/public/brand/lockup-horizontal-dark.svg">
+    <img src="docs/public/brand/lockup-horizontal.svg" alt="NightCSS" width="260">
+  </picture>
+</h1>
 
 <p align="center">
   <strong>A design system in a single CSS file.</strong>
