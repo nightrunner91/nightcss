@@ -26,12 +26,14 @@ const layerKeys = ["utilities", "layout", "base", "tokens", "reset"] as const;
 const moduleKey = (name: string) => name.replace(/\.css$/, "");
 const chartLabel = `${c.size.chartLabel}: ${moduleRows
   .map((row) => `${row[0]} ${num(row[4])} KB`)
-  .join(', ')}`;
+  .join(", ")}`;
 const brandWord = c.close.word;
 const brandStem = brandWord.slice(0, -3);
 const brandTail = brandWord.slice(-3);
 const base = import.meta.env.BASE_URL;
 const homeHref = locale === "ru" ? `${base}ru/` : base;
+const docsHref =
+  locale === "ru" ? `${base}ru/getting-started/` : `${base}getting-started/`;
 
 const languageLinks = [
   {
@@ -119,7 +121,7 @@ const tokenCode = (
 
 const initialCode = tokenCode(264, 4, 16, 55);
 const initialCodeHtml = highlightCss(initialCode);
-const treeHtml = highlightTree(c.size.tree.join('\n'));
+const treeHtml = highlightTree(c.size.tree.join("\n"));
 
 /* The closing wave is RGBJOY's "Pure SVG wave" (codepen.io/rgbjoy/pen/KGjKMr):
    a striped tile clipped by a sine path that drifts sideways. The stripes run
@@ -160,17 +162,17 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={locale === "ru" ? "ru_RU" : "en_US"} />
     <link rel="canonical" href={canonical} />
-    <link
-      rel="alternate"
-      hreflang="en"
-      href="https://nightcss.vercel.app/"
-    />
+    <link rel="alternate" hreflang="en" href="https://nightcss.vercel.app/" />
     <link
       rel="alternate"
       hreflang="ru"
       href="https://nightcss.vercel.app/ru/"
     />
-    <link rel="icon" type="image/svg+xml" href={`${base}brand/favicon.svg?v=3`} />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href={`${base}brand/favicon.svg?v=3`}
+    />
     <link
       rel="preload"
       href={`${base}fonts/geist-latin.woff2`}
@@ -223,13 +225,13 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         <a class="skip-link" href="#main">{c.skip}</a>
         <a class="brand" href={homeHref} aria-label="nightcss">
           <MoonMark id="brand-moon" class="brand-mark" />
-          <span class="brand-name">{brandStem}<span class="brand-tail">{brandTail}</span></span>
+          <span class="brand-name"
+            >{brandStem}<span class="brand-tail">{brandTail}</span></span
+          >
         </a>
 
         <div class="nav-actions">
-          <a class="nav-link nav-docs" href={c.hero.primary.href}
-            >{c.nav.docs}</a
-          >
+          <a class="nav-link nav-docs" href={docsHref}>{c.nav.docs}</a>
           <HeaderPreferences
             toLight={c.nav.themeToLight}
             toDark={c.nav.themeToDark}
@@ -337,8 +339,9 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
 
             <div class="agent-bar">
               <code class="agent-cmd"
-                ><span class="agent-prompt" aria-hidden="true">$</span
-                >{c.agent.command}</code
+                ><span class="agent-prompt" aria-hidden="true">$</span>{
+                  c.agent.command
+                }</code
               >
               <div
                 class="agent-switch"
@@ -357,7 +360,7 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                 <i aria-hidden="true"></i>{c.agent.errors}
               </span>
               <span class="agent-status agent-status--clean">
-                <span class="ph ph-check" aria-hidden="true"></span>{c.agent.clean}
+                {c.agent.clean}
               </span>
             </div>
 
@@ -405,14 +408,23 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                     <div class="compare-head">
                       <div class="compare-meta">
                         <span class="mono">{c.install.compare.rawLabel}</span>
-                        <span class="compare-subnote">{c.install.compare.rawNote}</span>
+                        <span class="compare-subnote"
+                          >{c.install.compare.rawNote}</span
+                        >
                       </div>
                       <div class="compare-meta compare-meta--end">
-                        <span class="mono">{c.install.compare.styledLabel}</span>
-                        <span class="compare-subnote">{c.install.compare.styledNote}</span>
+                        <span class="mono">{c.install.compare.styledLabel}</span
+                        >
+                        <span class="compare-subnote"
+                          >{c.install.compare.styledNote}</span
+                        >
                       </div>
                     </div>
-                    <div class="compare-frame" data-compare-frame style="--pos: 50%">
+                    <div
+                      class="compare-frame"
+                      data-compare-frame
+                      style="--pos: 50%"
+                    >
                       <span class="compare-line" aria-hidden="true"></span>
                       <div
                         class="compare-handle"
@@ -438,11 +450,13 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                         data-specimen="raw"
                         aria-hidden="true"
                         inert
-                      ></div>
+                      >
+                      </div>
                       <div
                         class="compare-layer compare-layer--styled"
                         data-specimen="styled"
-                      ></div>
+                      >
+                      </div>
                     </div>
                     <p class="sr-only" id="compare-hint">
                       {c.install.compare.dividerHint}
@@ -473,8 +487,9 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                   class="cascade-slab cascade-slab--yours"
                   style="--i: 5; --level: 0"
                 >
-                  <span class="cascade-slab-index ph ph-arrow-up" aria-hidden="true"
-                    />
+                  <span
+                    class="cascade-slab-index ph ph-arrow-up"
+                    aria-hidden="true"></span>
                   <span class="cascade-slab-name">{c.cascade.yours.name}</span>
                 </li>
                 {
@@ -527,12 +542,16 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                     value={control.value}
                     data-unit={control.unit}
                     data-output={`${control.id}-out`}
-                    data-track={control.id === 'accent' ? 'hue' : undefined}
+                    data-track={control.id === "accent" ? "hue" : undefined}
                   />
                 </div>
               ))
             }
-            <button class="text-button token-reset" type="button" data-token-reset>
+            <button
+              class="text-button token-reset"
+              type="button"
+              data-token-reset
+            >
               {c.tokens.reset}</button
             >
           </div>
@@ -555,8 +574,7 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
 
               <div class="specimen-rails" aria-hidden="true">
                 <div class="rail">
-                  <span class="rail-label mono"
-                    >{c.tokens.specimen.colour}</span
+                  <span class="rail-label mono">{c.tokens.specimen.colour}</span
                   >
                   <div class="rail-swatches">
                     <span class="swatch swatch--accent"></span>
@@ -566,8 +584,7 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                   </div>
                 </div>
                 <div class="rail">
-                  <span class="rail-label mono"
-                    >{c.tokens.specimen.radius}</span
+                  <span class="rail-label mono">{c.tokens.specimen.radius}</span
                   >
                   <div class="rail-radii">
                     <span></span><span></span><span></span>
@@ -895,7 +912,6 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
           </div>
         </div>
       </section>
-
     </main>
 
     <footer class="closing" id="close" aria-labelledby="close-title">
@@ -914,11 +930,10 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                 x="0"
                 y="0"
                 width="50"
-                height="200"
-              />
+                height="200"></rect>
             </pattern>
           </defs>
-          <path class="closing-wave-path" fill="url(#wave-stripes)" d="" />
+          <path class="closing-wave-path" fill="url(#wave-stripes)" d=""></path>
         </svg>
       </div>
       <div class="wrap">
@@ -943,7 +958,9 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
             </div>
           </div>
 
-          <div class="closing-word" aria-hidden="true">{brandStem}<span class="brand-tail">{brandTail}</span></div>
+          <div class="closing-word" aria-hidden="true">
+            {brandStem}<span class="brand-tail">{brandTail}</span>
+          </div>
 
           <div class="closing-links">
             <nav
@@ -984,11 +1001,14 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
                 class="menu-links"
                 aria-label={locale === "ru" ? "Мобильная навигация" : "Mobile"}
               >
-                <a href={c.hero.primary.href}>{c.nav.docs}</a>
+                <a href={docsHref}>{c.nav.docs}</a>
               </nav>
               <div class="menu-preferences">
                 <div class="pref-cluster">
-                  <LanguageSwitch label={c.nav.language} links={languageLinks} />
+                  <LanguageSwitch
+                    label={c.nav.language}
+                    links={languageLinks}
+                  />
                   <ThemeSwitch
                     label={c.nav.theme}
                     light={c.nav.themeLight}
@@ -1208,9 +1228,7 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
         measureBarEl instanceof HTMLElement &&
         "IntersectionObserver" in window
       ) {
-        const measureSegments = [
-          ...measureBarEl.querySelectorAll("span"),
-        ];
+        const measureSegments = [...measureBarEl.querySelectorAll("span")];
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         const drawOnce = new IntersectionObserver(
           (entries) => {

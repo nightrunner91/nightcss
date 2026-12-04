@@ -37,7 +37,7 @@
   --font-text: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --t-display: clamp(44px, 8.9vw, 132px);
+  --t-display: clamp(42px, 8.2vw, 120px);
   --t-h2: clamp(38px, 4.8vw, 68px);
   --t-h3: clamp(19px, 1.6vw, 24px);
   --t-lead: clamp(17px, 1.25vw, 20px);
@@ -218,7 +218,7 @@
     --gut: 24px;
     --padt: 96px;
     --padb: 48px;
-    --t-display: 42px;
+    --t-display: 40px;
     --t-h2: 36px;
     --t-lead: 17px;
     --t-body: 16px;
@@ -442,10 +442,8 @@ svg {
    ones. Height, horizontal padding and vertical padding all resolve from the
    control size, so the row sits identically on every side. */
 .site-header.is-scrolled .header-inner {
-  inline-size: min(
-    100% - 2 * var(--gut) - 2 * var(--island-inset),
-    var(--island-max)
-  );
+  inline-size: min(100% - 2 * var(--gut) - 2 * var(--island-inset),
+      var(--island-max));
   block-size: calc(var(--control) + 2 * var(--island-pad));
   margin-block-start: var(--island-rise);
   padding: var(--island-pad);
@@ -1181,7 +1179,7 @@ svg {
 }
 
 :lang(ru) .hero h1 {
-  font-size: clamp(40px, 7.6vw, 116px);
+  font-size: clamp(38px, 7vw, 106px);
   letter-spacing: -0.035em;
 }
 
@@ -1310,7 +1308,7 @@ main>section.section--screen {
 .sec-head h2,
 .closing-copy h2 {
   margin: 0;
-  max-inline-size: 18ch;
+  max-inline-size: 24ch;
   font-family: var(--font-display);
   font-size: var(--t-h2);
   font-weight: 400;
@@ -2725,7 +2723,7 @@ main>section.section--screen {
   transition: background-color 0.35s var(--ease);
 }
 
-.native-card + .native-card {
+.native-card+.native-card {
   border-inline-start: 1px solid var(--line);
 }
 
@@ -3503,6 +3501,7 @@ main>section.section--screen {
     opacity: 0;
     transform: translateY(5px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -3970,7 +3969,7 @@ main>section.section--screen {
     gap: 10px;
   }
 
-  .native-card + .native-card {
+  .native-card+.native-card {
     border-inline-start: 0;
     border-block-start: 1px solid var(--line);
   }

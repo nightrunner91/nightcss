@@ -6,8 +6,8 @@ const docs = {
 };
 
 const agents = {
-  en: '/agents/',
-  ru: '/ru/agents/',
+  en: '/getting-started/#agents',
+  ru: '/ru/getting-started/#agents',
 };
 
 const github = 'https://github.com/nightrunner91/nightcss';
@@ -24,7 +24,7 @@ const sizeRows = [
   ['base.css', '2.4', '0.8', '0.6', '0.8'],
   ['layout.css', '3.5', '0.9', '0.6', '0.9'],
   ['utilities.css', '73.3', '9.7', '5.9', '9.7'],
-  ['nightcss.css', '84.9', '13.0', '8.3', '13.0'],
+  ['nightcss.css', '84.9', '13.0', '8.4', '13.0'],
 ];
 
 const tree = [
@@ -84,12 +84,12 @@ const checkNotes = [
 const en = {
   lang: 'en',
   meta: {
-    title: 'NightCSS — the CSS foundation for agent-built pages',
+    title: 'NightCSS — clean CSS for agent-built pages',
     description:
-      'Clean CSS, even when an agent writes it. Tokens, reset, layout primitives and utilities in 13.0 KB gzip, plus a contract and a checker.',
-    ogTitle: 'NightCSS — the CSS foundation for agent-built pages',
+      'One 13 KB stylesheet with tokens, reset, layout primitives and utilities. A contract your agent can follow, and nightcss-check to enforce it.',
+    ogTitle: 'NightCSS — clean CSS for agent-built pages',
     ogDescription:
-      'Clean CSS, even when an agent writes it. One 13.0 KB stylesheet, a contract agents can follow, and nightcss-check.',
+      'One 13 KB stylesheet with tokens, reset, layout primitives and utilities. A contract your agent can follow, and nightcss-check to enforce it.',
   },
   skip: 'Skip to content',
   nav: {
@@ -101,7 +101,7 @@ const en = {
     agents: 'Agents',
     docs: 'Docs',
     github: 'GitHub',
-    getStarted: 'Get started',
+    getStarted: 'Get Started',
     theme: 'Theme',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -110,22 +110,22 @@ const en = {
     language: 'Language',
   },
   hero: {
-    kicker: 'Agent-native CSS foundation',
-    titleBefore: 'The CSS foundation',
-    titleAccent: 'for agent-built pages.',
-    lede: 'Clean CSS, even when an agent writes it. One stylesheet, no config, no build step.',
-    primary: { label: 'Get started', href: docs.en },
-    secondary: { label: 'Docs on GitHub', href: github },
+    kicker: 'A CSS foundation for agent-built pages',
+    titleBefore: 'Clean CSS,',
+    titleAccent: 'even when an agent writes it.',
+    lede: 'A contract your agent can follow, and check to enforce it.',
+    primary: { label: 'Get Started', href: docs.en },
+    secondary: { label: 'Source on GitHub', href: github },
     facts: [
       { value: '13.0 KB', label: 'gzip' },
       { value: '0', label: 'dependencies' },
-      { value: '6', label: 'modules' },
+      { value: '0', label: 'JavaScript' },
       { value: 'MIT', label: 'licence' },
     ],
   },
   agent: {
     title: 'A contract the build can enforce.',
-    lede: 'Agent skills explain how to write code. NightCSS **checks** it.',
+    lede: 'A skill tells your agent the rules. **NightCSS** verifies it actually follows them.',
     command: 'npx nightcss-check',
     file: 'src/styles/card.css',
     switchLabel: 'File state',
@@ -141,7 +141,7 @@ const en = {
   },
   cascade: {
     title: 'The layer under your CSS.',
-    lede: 'Five layers in one file. Unlayered CSS — yours — always wins.',
+    lede: 'Five layers in one file. Your own CSS sits outside them, so it always wins.',
     yours: { name: 'your CSS' },
     layers: [
       {
@@ -254,7 +254,7 @@ const en = {
     rows: [
       {
         name: 'Tailwind CSS',
-        cells: ['config or CDN', '—', 'theme config', '✓', '✓', '~3–15 KB, used classes'],
+        cells: ['config or CDN', '—', 'CSS @theme', '✓', '✓', '~3–15 KB, used classes'],
       },
       {
         name: 'Bootstrap',
@@ -270,7 +270,7 @@ const en = {
       },
       {
         name: 'NightCSS',
-        cells: ['—', '—', '--nc-*', '✓', '✓', '13.0 KB'],
+        cells: ['—', '—', '--nc-*', '✓', '—', '13.0 KB'],
       },
     ],
     note: 'Sizes are approximate gzip for the latest major versions.',
@@ -319,9 +319,9 @@ const en = {
   },
   close: {
     title: 'One line, then your own CSS.',
-    lede: 'Link the file, override a token, and let the agent write the rest.',
-    primary: { label: 'Get started', href: docs.en },
-    secondary: { label: 'For AI agents', href: agents.en },
+    lede: 'Link the file, override a token, and let your agent write the rest.',
+    primary: { label: 'Get Started', href: docs.en },
+    secondary: { label: 'Source on GitHub', href: github },
     word: 'nightcss',
   },
   footer: {
@@ -372,12 +372,12 @@ const en = {
 const ru = {
   lang: 'ru',
   meta: {
-    title: 'NightCSS — CSS-фундамент для страниц, которые собирают агенты',
+    title: 'NightCSS — чистый CSS для страниц, собранных агентами',
     description:
-      'Чистый CSS, даже когда его пишет агент. Токены, сброс, layout-примитивы и утилиты в 13,0 КБ gzip, плюс контракт и проверка.',
-    ogTitle: 'NightCSS — CSS-фундамент для страниц, которые собирают агенты',
+      'Один файл на 13 КБ: токены, сброс, layout-примитивы и утилиты. Контракт для агента и nightcss-check, который его проверяет.',
+    ogTitle: 'NightCSS — чистый CSS для страниц, собранных агентами',
     ogDescription:
-      'Чистый CSS, даже когда его пишет агент. Один файл на 13,0 КБ, контракт для агентов и nightcss-check.',
+      'Один файл на 13 КБ: токены, сброс, layout-примитивы и утилиты. Контракт для агента и nightcss-check, который его проверяет.',
   },
   skip: 'Перейти к содержимому',
   nav: {
@@ -398,29 +398,29 @@ const ru = {
     language: 'Язык',
   },
   hero: {
-    kicker: 'CSS-фундамент для агентов',
-    titleBefore: 'CSS-фундамент',
-    titleAccent: 'для страниц, которые собирают агенты.',
-    lede: 'Чистый CSS, даже когда его пишет агент. Один файл, без конфига, без сборки.',
+    kicker: 'CSS-фундамент для страниц, собранных агентами',
+    titleBefore: 'Чистый CSS,',
+    titleAccent: 'даже когда его пишет агент.',
+    lede: 'Контракт для агента и проверка, которая его соблюдает.',
     primary: { label: 'Начать', href: docs.ru },
-    secondary: { label: 'Документация на GitHub', href: github },
+    secondary: { label: 'Исходники на GitHub', href: github },
     facts: [
       { value: '13,0 КБ', label: 'gzip' },
       { value: '0', label: 'зависимостей' },
-      { value: '6', label: 'модулей' },
+      { value: '0', label: 'JavaScript' },
       { value: 'MIT', label: 'лицензия' },
     ],
   },
   agent: {
     title: 'Контракт, который проверяет сборка.',
-    lede: 'Агентские скиллы объясняют агенту, как писать код. NightCSS **проверяет**.',
+    lede: 'Скилл объясняет агенту правила. **NightCSS** проверяет, что он правда следует им.',
     command: 'npx nightcss-check',
     file: 'src/styles/card.css',
     switchLabel: 'Состояние файла',
     beforeLabel: 'До',
     afterLabel: 'После',
-    errors: '2 errors · 1 warning',
-    clean: 'No problems found',
+    errors: '2 ошибки · 1 предупреждение',
+    clean: 'Проблем не найдено',
     notes: checkNotes,
     before: cardBefore,
     after: cardAfter,
@@ -429,7 +429,7 @@ const ru = {
   },
   cascade: {
     title: 'Слой под вашим CSS.',
-    lede: 'Пять слоёв в одном файле. Ваш CSS вне слоёв лежит сверху и всегда побеждает.',
+    lede: 'Пять слоёв в одном файле. Ваш CSS лежит вне слоёв и всегда побеждает.',
     yours: { name: 'ваш CSS' },
     layers: [
       {
@@ -520,7 +520,7 @@ const ru = {
     total: '13,0',
     unit: 'КБ gzip',
     chartLabel: 'Бандл по модулям, gzip',
-    headers: ['Модуль', 'Raw', 'gzip', 'brotli', 'gzip'],
+    headers: ['Модуль', 'Raw', 'gzip', 'brotli', 'gzip, шкала'],
     rows: sizeRows,
     note: 'Импортируйте один модуль — остальное не попадёт в браузер.',
     details: 'Все цифры',
@@ -536,13 +536,13 @@ const ru = {
       'JavaScript',
       'Токены',
       'Слои',
-      'Container queries',
+      'Контейнерные запросы',
       'gzip',
     ],
     rows: [
       {
         name: 'Tailwind CSS',
-        cells: ['конфиг или CDN', '—', 'тема в конфиге', '✓', '✓', '~3–15 КБ, используемые классы'],
+        cells: ['конфиг или CDN', '—', 'CSS @theme', '✓', '✓', '~3–15 КБ, используемые классы'],
       },
       {
         name: 'Bootstrap',
@@ -558,7 +558,7 @@ const ru = {
       },
       {
         name: 'NightCSS',
-        cells: ['—', '—', '--nc-*', '✓', '✓', '13,0 КБ'],
+        cells: ['—', '—', '--nc-*', '✓', '—', '13,0 КБ'],
       },
     ],
     note: 'Размеры — примерный gzip последних мажорных версий.',
@@ -609,7 +609,7 @@ const ru = {
     title: 'Одна строка, дальше ваш CSS.',
     lede: 'Подключите файл, переопределите токен и дайте агенту написать остальное.',
     primary: { label: 'Начать', href: docs.ru },
-    secondary: { label: 'Для AI-агентов', href: agents.ru },
+    secondary: { label: 'Исходники на GitHub', href: github },
     word: 'nightcss',
   },
   footer: {
