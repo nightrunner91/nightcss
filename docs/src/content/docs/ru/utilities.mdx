@@ -8,6 +8,13 @@ description: Справочник классов — семейства утил
 `nightcss.utilities`. Слой идёт последним в порядке каскада, поэтому утилиты
 побеждают сброс и базовые стили, а ваш собственный CSS вне слоёв побеждает и их.
 
+:::caution[Классам для брейкпоинтов нужен второй импорт]
+В лёгком дефолтном бандле только базовые классы. Классы вроде `p-md-4`,
+`d-lg-none` и `radius-md-large` лежат в `nightcss/utilities/responsive`.
+Подключите этот файл после базового stylesheet или возьмите `nightcss/full`.
+Готовые рецепты — в разделе [«Установка»](../installation/).
+:::
+
 <div class="flex items-center justify-between gap-4 rounded-lg border" style="padding: var(--nc-space-4); margin-block: var(--nc-space-4)">
   <span class="text-lg font-semibold">Собрано из утилит</span>
   <span class="text-sm text-muted">flex &middot; gap-4 &middot; rounded-lg</span>
@@ -113,8 +120,32 @@ Sass-аксессор, когда правило живёт в стилях ко
 
 Правила брейкпоинтов идут в stylesheet позже базовых, в том же слое, поэтому
 побеждают без `!important`. Класс с брейкпоинтом всегда использует значение
-шкалы; короткий knob действует на базовый класс. Семейства без строки
-`Responsive` — базовые: для адаптива напишите media query.
+шкалы; короткий knob действует на базовый класс. Семейства с **«Нет»** в
+колонке «Брейкпоинты» — базовые: для адаптива напишите media query.
+
+Вариантов для брейкпоинтов нет в лёгком дефолтном бандле. В карте семейств ниже
+**«Да»** в колонке «Брейкпоинты» значит, что хотя бы часть классов семейства
+лежит в responsive-файле. Чтобы их использовать, добавьте импорт после базового
+stylesheet:
+
+```css
+/* npm */
+@import "nightcss";
+@import "nightcss/utilities/responsive";
+```
+
+```html
+<!-- CDN: две ссылки, в таком порядке -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/utilities.responsive.min.css">
+```
+
+Либо возьмите `nightcss/full` для сборки одним импортом. Если собираете утилиты
+по семействам, подключайте `responsive`-компаньон после самого семейства:
+например, `nightcss/utilities/spacing`, затем
+`nightcss/utilities/spacing/responsive`. Брейкпоинты есть только у семейств
+display, flex, grid, opacity, position, radius, sizing, spacing, typography и z;
+остальные — базовые.
 
 ## Карта семейств
 

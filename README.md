@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/Version-2.0.0-blue?style=for-the-badge" alt="Version">
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
   <img src="https://img.shields.io/badge/Node.js-%3E%3D18-6da55f?style=for-the-badge&logo=node.js" alt="Node Version">
 </p>
@@ -54,7 +54,7 @@ NightCSS is a drop-in CSS foundation. Link one stylesheet and your page gets a m
 It sits between a bare reset and a full framework — more than a reset, because of the tokens and theming, and less than Bootstrap, because there are no components and no JavaScript.
 
 > [!NOTE]
-> `1.0.0` is the first stable release. Class names, `--nc-*` tokens, layer names, and package exports are now frozen public API: a rename or removal is a major release. The API is enforced by `tests/api-snapshot.json` in CI.
+> `2.0.0` makes the default bundle lean: core plus base utilities, with breakpoint variants and per-family modules as separate imports. Class names, `--nc-*` tokens, layer names, and package exports remain frozen public API: a rename or removal is a major release. The API is enforced by `tests/api-snapshot.json` in CI.
 
 ## Features
 
@@ -161,15 +161,35 @@ npm install
 npm run build
 ```
 
-This writes the compiled CSS to `dist/`, including the full bundle (`nightcss.css`) and minified modules.
+This writes the compiled CSS to `dist/`, including the lean default bundle (`nightcss.css`), the full bundle (`nightcss.full.css`), and the per-family utility modules.
 
 ## Usage
+
+There are four setups. The default is lean; breakpoint classes are opt-in.
+
+| You want | Import |
+| --- | --- |
+| Default (13.0 KB gzip) | `nightcss` |
+| Default plus breakpoint classes | `nightcss`, then `nightcss/utilities/responsive` |
+| Everything in one file (23.1 KB gzip) | `nightcss/full` |
+| Foundation without utilities | `nightcss/core` |
 
 From a CDN, pin the major version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
 ```
+
+That link is the lean default. Breakpoint classes need the responsive file after
+it:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/utilities.responsive.min.css">
+```
+
+The order matters: `.p-md-4` and `.p-4` have the same specificity. If a class like
+`p-md-4` or `d-lg-none` does nothing, the responsive file is missing.
 
 Or add the compiled stylesheet from a local build:
 
@@ -187,14 +207,40 @@ npm install nightcss
 @import "nightcss";
 ```
 
+The default import is lean: core plus base utilities. Breakpoint variants
+(`p-md-4`, `d-lg-none`, …) ship separately:
+
+```css
+@import "nightcss";
+@import "nightcss/utilities/responsive";
+```
+
+Or take the full bundle, which is the pre-2.0 one-import file:
+
+```css
+@import "nightcss/full";
+```
+
 Individual modules are exported too:
 
 ```css
+@import "nightcss/core";                  /* without utilities */
 @import "nightcss/reset";
 @import "nightcss/tokens";
 @import "nightcss/base";
 @import "nightcss/layout";
-@import "nightcss/utilities";
+@import "nightcss/utilities";             /* base utilities */
+@import "nightcss/utilities/responsive";  /* breakpoints */
+@import "nightcss/utilities/full";        /* base + breakpoints */
+```
+
+Per-family utilities are available as `nightcss/utilities/<family>`, with a
+`<family>/responsive` companion for breakpoint variants:
+
+```css
+@import "nightcss/core";
+@import "nightcss/utilities/spacing";
+@import "nightcss/utilities/spacing/responsive";
 ```
 
 ### Sass subpackage
@@ -277,7 +323,8 @@ The theme follows the operating system's `color-scheme` automatically via `light
 
 ## Roadmap
 
-- **`1.0.0` (current)** — first stable release: tokens, reset, base styles, theming, utility classes, layout primitives, the Sass subpackage, and a bilingual documentation site with a landing page and live Theme Lab. The class and token API is frozen.
+- **`2.0.0` (current)** — lean default: core plus base utilities, breakpoint variants and per-family modules as separate imports, and the pre-2.0 one-import bundle kept as `nightcss/full`.
+- **`1.0.0`** — first stable release: tokens, reset, base styles, theming, utility classes, layout primitives, the Sass subpackage, and a bilingual documentation site. The class and token API is frozen.
 - **Next** — adoption work: directory listings, CDN catalogs, and write-ups on the zero-build approach. Additive changes ship as minor releases; any rename or removal is a major release.
 
 ## Lineage
@@ -302,6 +349,7 @@ The migration guide in the [documentation](https://nightrunner91.github.io/night
 | `npm test` | Run the size, layer, Sass, and API-freeze checks |
 | `npm run test:size` | Check the gzip size budget |
 | `npm run test:layers` | Verify layer order, `!important`-freedom, and no duplicate selectors |
+| `npm run test:modules` | Verify per-family files cover every class in the full utility bundle |
 | `npm run test:scss` | Compile the Sass subpackage and verify it is modernized |
 | `npm run test:api` | Compare the compiled classes and `--nc-*` tokens with the frozen snapshot |
 | `npm run test:docs` | Run axe accessibility checks and Playwright screenshots on the built docs |
@@ -315,7 +363,7 @@ The migration guide in the [documentation](https://nightrunner91.github.io/night
 npm test
 ```
 
-The suite asserts the core bundle stays under 8 KB gzip, the full bundle stays under 25 KB gzip, and that the layer order, `!important`-free guarantee, and duplicate-free output hold in the compiled CSS. It also compiles the Sass subpackage and compares every compiled class and `--nc-*` token with `tests/api-snapshot.json`, so an accidental rename or removal fails before it ships.
+The suite asserts the core bundle stays under 8 KB gzip, the lean default under 16 KB, the full bundle under 25 KB, and that the layer order, `!important`-free guarantee, duplicate-free output, and per-family module coverage hold in the compiled CSS. It also compiles the Sass subpackage and compares every compiled class and `--nc-*` token with `tests/api-snapshot.json`, so an accidental rename or removal fails before it ships.
 
 ### Releasing
 

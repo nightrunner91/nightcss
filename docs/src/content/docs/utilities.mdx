@@ -8,6 +8,13 @@ reads a `--nc-*` token for its value, and lives in the `nightcss.utilities` laye
 Because the layer comes last in the cascade order, utilities beat the reset and
 the base styles, while your own unlayered CSS still beats both.
 
+:::caution[Breakpoint classes need a second import]
+The lean default bundle contains base classes only. Classes like `p-md-4`,
+`d-lg-none`, and `radius-md-large` ship in `nightcss/utilities/responsive`. Add
+it after the base stylesheet, or use `nightcss/full`. See
+[Installation](../installation/) for copy-paste recipes.
+:::
+
 <div class="flex items-center justify-between gap-4 rounded-lg border" style="padding: var(--nc-space-4); margin-block: var(--nc-space-4)">
   <span class="text-lg font-semibold">Built from utilities</span>
   <span class="text-sm text-muted">flex &middot; gap-4 &middot; rounded-lg</span>
@@ -112,8 +119,31 @@ Generated families accept a breakpoint between the prefix and the value:
 
 Breakpoint rules sit later in the stylesheet than the base rules, in the same
 layer, so they win without `!important`. A breakpoint class always uses the scale
-value; the short knob applies to the base class. Families that do not list a
-`Responsive` row are base-only — write a media query when you need one.
+value; the short knob applies to the base class. Families whose Breakpoints column
+is **No** are base-only — write a media query when you need one.
+
+Breakpoint variants are not in the lean default bundle. In the family map below, a
+**Yes** in the Breakpoints column means at least some classes in that family live
+in the responsive file. To use them, add the import after the base stylesheet:
+
+```css
+/* npm */
+@import "nightcss";
+@import "nightcss/utilities/responsive";
+```
+
+```html
+<!-- CDN: two links, in this order -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/utilities.responsive.min.css">
+```
+
+Or take `nightcss/full` for the one-import build. If you compose per-family
+modules, import the family's `responsive` companion after the family itself, for
+example `nightcss/utilities/spacing` then
+`nightcss/utilities/spacing/responsive`. Only the display, flex, grid, opacity,
+position, radius, sizing, spacing, typography, and z families have breakpoint
+companions; the rest are base-only.
 
 ## Family map
 

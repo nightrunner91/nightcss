@@ -16,7 +16,7 @@ no JavaScript, no build step).
 The fastest path is a single `<link>` in your page:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
 ```
 
 Or install from npm and import it:
@@ -29,7 +29,17 @@ npm install nightcss
 @import "nightcss";
 ```
 
-See [Installation](../installation/) for Vite, Next.js, and CDN details.
+That import is the lean default: everything except breakpoint classes. If you use
+`p-md-4`, `d-lg-none`, or any other breakpoint variant, add the responsive file
+after it:
+
+```css
+@import "nightcss";
+@import "nightcss/utilities/responsive";
+```
+
+Or take the full bundle with `@import "nightcss/full";`. See
+[Installation](../installation/) for the CDN versions of both.
 
 ## What you get
 
@@ -65,8 +75,9 @@ Read [Design Tokens](../tokens/) for the full token reference and
 [Theming](../theming/) for light/dark and `data-theme` overrides.
 
 :::note
-NightCSS `1.0.0` freezes the public class and token API. Additions ship as minor
-releases; a rename or removal is a major release.
+NightCSS `2.0.0` makes the lean bundle the default and keeps the class and token
+API frozen. Additions ship as minor releases; a rename or removal is a major
+release.
 :::
 
 ## Next steps

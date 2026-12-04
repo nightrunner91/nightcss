@@ -17,7 +17,7 @@ NightCSS находится между голым сбросом и полноц
 Самый быстрый путь — один `<link>` на странице:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
 ```
 
 Или установите из npm и импортируйте:
@@ -30,7 +30,17 @@ npm install nightcss
 @import "nightcss";
 ```
 
-Подробности для Vite, Next.js и CDN — в разделе [Установка](../installation/).
+Этот импорт — лёгкий дефолт: всё, кроме классов для брейкпоинтов. Если вы
+используете `p-md-4`, `d-lg-none` или любой другой вариант для брейкпоинта,
+добавьте responsive-файл после него:
+
+```css
+@import "nightcss";
+@import "nightcss/utilities/responsive";
+```
+
+Либо возьмите полный бандл: `@import "nightcss/full";`. Версии обоих для CDN —
+в разделе [«Установка»](../installation/).
 
 ## Что вы получаете
 
@@ -66,8 +76,9 @@ npm install nightcss
 тема и переопределения через `data-theme` — в [Темизации](../theming/).
 
 :::note
-NightCSS `1.0.0` замораживает публичный API классов и токенов. Дополнения
-выходят минорными релизами; переименование или удаление — мажорный релиз.
+NightCSS `2.0.0` делает лёгкий бандл дефолтным, а API классов и токенов остаётся
+замороженным. Дополнения выходят минорными релизами; переименование или
+удаление — мажорный релиз.
 :::
 
 ## Дальше

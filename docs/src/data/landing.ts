@@ -18,8 +18,8 @@ const sizeRows = [
   ['tokens.css', '5.3', '1.7', '1.4', '1.7'],
   ['base.css', '2.4', '0.8', '0.6', '0.8'],
   ['layout.css', '3.5', '0.9', '0.6', '0.9'],
-  ['utilities.css', '158.5', '19.8', '8.7', '19.8'],
-  ['nightcss.css', '170.2', '23.1', '11.2', '23.1'],
+  ['utilities.css', '73.3', '9.7', '5.9', '9.7'],
+  ['nightcss.css', '84.9', '13.0', '8.3', '13.0'],
 ];
 
 const tree = [
@@ -29,6 +29,8 @@ const tree = [
   '├── base/            3 files',
   '├── layout/          8 files',
   '├── utilities/      12 files + generated',
+  '├── core.css',
+  '├── full.css',
   '└── index.css',
 ];
 
@@ -37,10 +39,10 @@ const en = {
   meta: {
     title: 'NightCSS — the CSS foundation in one file',
     description:
-      'A reset, design tokens, layout primitives and utilities in 23.1 KB gzip. One stylesheet, no config, no JavaScript, no build step.',
+      'A reset, design tokens, layout primitives and utilities in 13.0 KB gzip. One stylesheet, no config, no JavaScript, no build step.',
     ogTitle: 'NightCSS — the CSS foundation in one file',
     ogDescription:
-      'A reset, design tokens, layout primitives and utilities in one 23.1 KB CSS file. No config, no JavaScript, no build step.',
+      'A reset, design tokens, layout primitives and utilities in one 13.0 KB CSS file. No config, no JavaScript, no build step.',
   },
   skip: 'Skip to content',
   nav: {
@@ -67,7 +69,7 @@ const en = {
     primary: { label: 'Get started', href: docs.en },
     secondary: { label: 'View source', href: github },
     facts: [
-      { value: '23.1 KB', label: 'gzip' },
+      { value: '13.0 KB', label: 'gzip' },
       { value: '0', label: 'dependencies' },
       { value: '6', label: 'modules' },
       { value: 'MIT', label: 'licence' },
@@ -80,7 +82,7 @@ const en = {
     layers: [
       {
         name: 'Utilities',
-        size: '19.8 KB',
+        size: '9.7 KB',
         body: 'Spacing, flex, grid, type, colour, borders, motion.',
         icon: 'squares-four',
       },
@@ -166,12 +168,12 @@ const en = {
   },
   size: {
     title: 'The bundle, module by module.',
-    total: '23.1',
+    total: '13.0',
     unit: 'KB gzip',
     chartLabel: 'Bundle by module, gzip',
     headers: ['Module', 'Raw', 'gzip', 'brotli', 'gzip bar'],
     rows: sizeRows,
-    note: 'Import one module and the rest never reaches the browser. Module sizes are measured separately; the total is one concatenated file.',
+    note: 'Import one module and the rest never reaches the browser.',
     details: 'All the numbers',
     treeLabel: 'Source tree',
     tree,
@@ -207,10 +209,12 @@ const en = {
       },
       {
         name: 'NightCSS',
-        cells: ['—', '—', '--nc-*', '✓', '✓', '23.1 KB'],
+        cells: ['—', '—', '--nc-*', '✓', '✓', '13.0 KB'],
       },
     ],
-    note: 'Sizes are approximate full-bundle gzip for the latest major versions; NightCSS is measured.',
+    note: 'Sizes are approximate gzip for the latest major versions; NightCSS is measured for its lean default (the full bundle is 23.1 KB).',
+    link: 'Read the installation guide',
+    href: '/nightcss/installation/',
   },
   native: {
     title: 'The widgets were already there.',
@@ -286,7 +290,7 @@ const en = {
         links: [
           { label: 'GitHub', href: github },
           { label: 'npm', href: npm },
-          { label: 'CDN', href: 'https://cdn.jsdelivr.net/npm/nightcss@1/' },
+          { label: 'CDN', href: 'https://cdn.jsdelivr.net/npm/nightcss@2/' },
           { label: 'MIT licence', href: 'https://github.com/nightrunner91/nightcss/blob/main/LICENSE' },
         ],
       },
@@ -308,10 +312,10 @@ const ru = {
   meta: {
     title: 'NightCSS — CSS-фундамент в одном файле',
     description:
-      'Сброс, дизайн-токены, layout-примитивы и утилиты в 23,1 КБ gzip. Один файл стилей, без конфига, без JavaScript, без сборки.',
+      'Сброс, дизайн-токены, layout-примитивы и утилиты в 13,0 КБ gzip. Один файл стилей, без конфига, без JavaScript, без сборки.',
     ogTitle: 'NightCSS — CSS-фундамент в одном файле',
     ogDescription:
-      'Сброс, дизайн-токены, layout-примитивы и утилиты в одном CSS-файле на 23,1 КБ. Без конфига, без JavaScript, без сборки.',
+      'Сброс, дизайн-токены, layout-примитивы и утилиты в одном CSS-файле на 13,0 КБ. Без конфига, без JavaScript, без сборки.',
   },
   skip: 'Перейти к содержимому',
   nav: {
@@ -338,7 +342,7 @@ const ru = {
     primary: { label: 'Начать', href: docs.ru },
     secondary: { label: 'Исходники', href: github },
     facts: [
-      { value: '23,1 КБ', label: 'gzip' },
+      { value: '13,0 КБ', label: 'gzip' },
       { value: '0', label: 'зависимостей' },
       { value: '6', label: 'модулей' },
       { value: 'MIT', label: 'лицензия' },
@@ -351,7 +355,7 @@ const ru = {
     layers: [
       {
         name: 'Утилиты',
-        size: '19,8 КБ',
+        size: '9,7 КБ',
         body: 'Отступы, flex, grid, типографика, цвет, границы.',
         icon: 'squares-four',
       },
@@ -437,12 +441,12 @@ const ru = {
   },
   size: {
     title: 'Бандл по модулям.',
-    total: '23,1',
+    total: '13,0',
     unit: 'КБ gzip',
     chartLabel: 'Бандл по модулям, gzip',
     headers: ['Модуль', 'Raw', 'gzip', 'brotli', 'gzip'],
     rows: sizeRows,
-    note: 'Импортируйте один модуль — остальное не попадёт в браузер. Размеры модулей измерены отдельно; итог — один склеенный файл.',
+    note: 'Импортируйте один модуль — остальное не попадёт в браузер.',
     details: 'Все цифры',
     treeLabel: 'Дерево исходников',
     tree,
@@ -478,10 +482,12 @@ const ru = {
       },
       {
         name: 'NightCSS',
-        cells: ['—', '—', '--nc-*', '✓', '✓', '23,1 КБ'],
+        cells: ['—', '—', '--nc-*', '✓', '✓', '13,0 КБ'],
       },
     ],
-    note: 'Размеры — примерный полный бандл в gzip для последних мажорных версий; NightCSS измерен.',
+    note: 'Размеры — примерный gzip последних мажорных версий; NightCSS измерен для лёгкого дефолта (полный бандл — 23,1 КБ).',
+    link: 'Открыть руководство по установке',
+    href: '/nightcss/ru/installation/',
   },
   native: {
     title: 'Виджеты уже были в браузере.',
@@ -557,7 +563,7 @@ const ru = {
         links: [
           { label: 'GitHub', href: github },
           { label: 'npm', href: npm },
-          { label: 'CDN', href: 'https://cdn.jsdelivr.net/npm/nightcss@1/' },
+          { label: 'CDN', href: 'https://cdn.jsdelivr.net/npm/nightcss@2/' },
           { label: 'Лицензия MIT', href: 'https://github.com/nightrunner91/nightcss/blob/main/LICENSE' },
         ],
       },

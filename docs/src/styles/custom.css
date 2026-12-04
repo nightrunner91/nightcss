@@ -3,7 +3,7 @@
    content pages run on the real layout and utility classes; the rules below
    keep Starlight's own shell out of the way. */
 
-@import '../../../dist/nightcss.css';
+@import '../../../dist/nightcss.full.css';
 @import './fonts.css';
 @import './icons.css';
 @import './preferences.css';

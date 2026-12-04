@@ -15,6 +15,23 @@ scales — and modernizes the implementation: `@layer` instead of `!important`,
 `--nc-*` tokens instead of compile-time hex values, and `color-mix()` instead of a
 precomputed shade matrix.
 
+## Upgrading to NightCSS 2
+
+The default bundle is now the lean one: core plus base utilities. Breakpoint
+variants live in a separate module, so `p-md-*`, `d-lg-*`, `radius-md-large` and
+the responsive row/column classes need one extra import:
+
+```css
+@import "nightcss";
+@import "nightcss/utilities/responsive";
+```
+
+The responsive import must come after the base one. Breakpoint rules do not raise
+specificity, so source order is what makes `.p-md-4` win over `.p-4`. If you
+prefer a single file, import `nightcss/full` instead — it is the pre-2.0 bundle.
+To take only the families you use, start from `nightcss/core` and add
+`nightcss/utilities/spacing`, `nightcss/utilities/typography`, and so on.
+
 ## Legacy demos
 
 The NightVue gh-pages demo is preserved as a historical artifact at

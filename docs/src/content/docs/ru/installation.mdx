@@ -6,18 +6,59 @@ description: Варианты установки через CDN, npm и Sass-с�
 NightCSS поставляется как готовый CSS плюс опциональный Sass-сабпакет. Нет шага
 сборки, нет файла конфигурации, нет рантайм-зависимостей.
 
+## Что входит в дефолтный бандл
+
+`nightcss` — это **лёгкий дефолт**: сброс, дизайн-токены, базовые стили
+элементов, layout-примитивы и **только базовые utility-классы**. Вариантов для
+брейкпоинтов — вроде `p-md-4`, `d-lg-none`, `radius-md-large` — в нём нет. Они
+поставляются отдельным файлом, чтобы дефолт оставался маленьким.
+
+:::caution
+Если класс с суффиксом брейкпоинта как будто ничего не делает — не подключён
+responsive-файл. Импортируйте `nightcss/utilities/responsive` после `nightcss`
+или возьмите бандл `nightcss/full`.
+:::
+
+## Какой импорт выбрать
+
+| Что нужно | Импорт |
+| --- | --- |
+| Лёгкий дефолт (13,0 КБ gzip) | `nightcss` |
+| Лёгкий дефолт плюс классы для брейкпоинтов | `nightcss`, затем `nightcss/utilities/responsive` |
+| Один файл со всем (поведение до 2.0, 23,1 КБ gzip) | `nightcss/full` |
+| Фундамент без утилит | `nightcss/core` |
+| Только нужные семейства утилит | `nightcss/core`, затем `nightcss/utilities/<family>` и его `/responsive` |
+
+Всё это — обычные CSS-импорты. Бандлер с поддержкой CSS разрешает их из `dist/`;
+на обычной странице можно подключать собранные файлы напрямую.
+
 ## CDN
 
-Подключите минифицированный бандл напрямую. Суффикс `@1` фиксирует мажорную
+Подключите минифицированный бандл напрямую. Суффикс `@2` фиксирует мажорную
 версию и получает обратносовместимые исправления и дополнения; для точной
-версии укажите `@1.0.0`.
+версии укажите `@2.0.0`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@1/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
 ```
 
-Бандл также доступен как обычный (не минифицированный) файл
-`dist/nightcss.css`.
+Это лёгкий дефолт: ядро плюс базовые утилиты. Чтобы использовать классы для
+брейкпоинтов, подключите responsive-файл после него:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/nightcss.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nightcss@2/dist/utilities.responsive.min.css">
+```
+
+Порядок важен: responsive-файл должен идти после базового бандла, потому что
+`.p-md-4` и `.p-4` имеют одинаковую специфичность.
+
+Если нужен старый файл «всё сразу», подключите `dist/nightcss.full.min.css`;
+не добавляйте к нему responsive-файл, иначе классы брейкпоинтов попадут в CSS
+дважды.
+
+Оба бандла также доступны как обычные (не минифицированные) файлы
+`dist/nightcss.css` и `dist/nightcss.full.css`.
 
 ## npm
 
@@ -25,26 +66,81 @@ NightCSS поставляется как готовый CSS плюс опцио�
 npm install nightcss
 ```
 
-Импортируйте весь фундамент из бандлера или из обычной CSS-точки входа:
+Импортируйте лёгкий фундамент из бандлера или из обычной CSS-точки входа:
 
 ```css
 @import "nightcss";
 ```
+
+Полный бандл в одном импорте (поведение до 2.0):
+
+```css
+@import "nightcss/full";
+```
+
+Или добавьте брейкпоинты к лёгкому бандлу:
+
+```css
+@import "nightcss";
+@import "nightcss/utilities/responsive";
+```
+
+Responsive-файл должен идти после базовых утилит. Правила брейкпоинтов не
+повышают специфичность, поэтому `.p-md-4` побеждает `.p-4` именно за счёт
+порядка в файле. Бандлер сохраняет порядок `@import`; если импортируете NightCSS
+из JavaScript, импортируйте базовую точку входа раньше responsive.
+
+С такой парой импортов эта разметка работает как написано — отступ растёт на
+`768px`:
+
+```html
+<div class="p-2 p-md-4 p-lg-6">Растёт вместе с вьюпортом</div>
+```
+
+С одним `@import "nightcss"` классы `p-md-4` и `p-lg-6` не делают ничего: их
+просто нет в файле.
 
 ### Отдельные модули
 
 Каждый модуль — отдельный экспорт, поэтому можно подключать только нужное:
 
 ```css
-@import "nightcss/reset";       /* только современный сброс */
-@import "nightcss/tokens";      /* только дизайн-токены */
-@import "nightcss/base";        /* базовые стили элементов */
-@import "nightcss/layout";      /* layout-примитивы */
-@import "nightcss/utilities";   /* utility-классы */
+@import "nightcss/core";                  /* сброс + токены + base + layout */
+@import "nightcss/reset";                 /* только современный сброс */
+@import "nightcss/tokens";                /* только дизайн-токены */
+@import "nightcss/base";                  /* базовые стили элементов */
+@import "nightcss/layout";                /* layout-примитивы */
+@import "nightcss/utilities";             /* базовые utility-классы */
+@import "nightcss/utilities/responsive";  /* варианты для брейкпоинтов */
+@import "nightcss/utilities/full";        /* база + брейкпоинты */
 ```
 
 Экспорты модулей соответствуют собранным файлам в `dist/`, поэтому импорт
 `nightcss/reset` подтягивает `dist/reset.css` и ничего больше.
+
+### Утилиты по семействам
+
+У каждого семейства есть свой базовый файл и, если есть брейкпоинты,
+`responsive`-компаньон:
+
+```css
+@import "nightcss/core";
+@import "nightcss/utilities/spacing";
+@import "nightcss/utilities/spacing/responsive";
+```
+
+Семейства: `opacity`, `motion`, `radius`, `shadow`, `gradient`, `z`, `rotation`,
+`typography`, `spacing`, `sizing`, `display`, `flex`, `position`, `color`,
+`border`, `overflow`, `interaction`, `a11y`, `grid`.
+
+Брейкпоинты есть только у этих семейств: `display`, `flex`, `grid`, `opacity`,
+`position`, `radius`, `sizing`, `spacing`, `typography`, `z`. Остальные — только
+базовые; импорт несуществующего `responsive`-файла — ошибка резолва, загружать
+нечего.
+
+Подключайте `responsive` после базового файла семейства — по той же причине
+порядка. Не смешивайте агрегатный бандл с файлами семейств: одни и те же классы
+попадут в CSS дважды.
 
 ## Vite
 
