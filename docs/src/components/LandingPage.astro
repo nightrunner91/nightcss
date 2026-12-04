@@ -156,7 +156,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
     />
     <link
       rel="preload"
-      href={`${base}fonts/phosphor-regular.woff2`}
+      href={`${base}fonts/phosphor-bold.woff2`}
       as="font"
       type="font/woff2"
       crossorigin
@@ -248,6 +248,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
                     aria-label={c.hero.primary.label}
                   >
                     {c.hero.primary.label}
+                    <span class="ph ph-arrow-right" aria-hidden="true"></span>
                   </a>
                   <a class="btn btn-ghost" href={c.hero.secondary.href}
                     >{c.hero.secondary.label}</a
@@ -368,9 +369,8 @@ const initialCode = tokenCode(225, 4, 16, 55);
                   class="cascade-slab cascade-slab--yours"
                   style="--i: 5; --level: 0"
                 >
-                  <span class="cascade-slab-index mono" aria-hidden="true"
-                    >↑</span
-                  >
+                  <span class="cascade-slab-index ph ph-arrow-up" aria-hidden="true"
+                    />
                   <span class="cascade-slab-name">{c.cascade.yours.name}</span>
                   <span class="cascade-slab-meta">{c.cascade.yours.note}</span>
                 </li>
@@ -575,7 +575,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
                     ? "Открыть скрипт сборки"
                     : "Open the build script"
                 }
-                <span aria-hidden="true">→</span>
+                <span class="ph ph-arrow-right" aria-hidden="true"></span>
               </a>
             </p>
           </div>
@@ -719,7 +719,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
             <p class="fine">{c.native.note}</p>
             <a class="more-link" href={c.native.href}>
               {c.native.link}
-              <span aria-hidden="true">→</span>
+              <span class="ph ph-arrow-right" aria-hidden="true"></span>
             </a>
           </div>
         </div>
@@ -762,7 +762,18 @@ const initialCode = tokenCode(225, 4, 16, 55);
                             "is-code": cell.startsWith("--"),
                           }}
                         >
-                          {cell.startsWith("--") ? <code>{cell}</code> : cell}
+                          {cell.startsWith("--") ? (
+                            <code>{cell}</code>
+                          ) : cell === "✓" ? (
+                            <>
+                              <span class="ph ph-check" aria-hidden="true" />
+                              <span class="sr-only">
+                                {locale === "ru" ? "да" : "yes"}
+                              </span>
+                            </>
+                          ) : (
+                            cell
+                          )}
                         </td>
                       ))}
                     </tr>
@@ -812,6 +823,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
                   aria-label={c.close.primary.label}
                 >
                   {c.close.primary.label}
+                  <span class="ph ph-arrow-right" aria-hidden="true"></span>
                 </a>
                 <a class="btn btn-ghost" href={c.close.secondary.href}
                   >{c.close.secondary.label}</a

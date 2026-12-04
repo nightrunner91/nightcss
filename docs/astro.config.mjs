@@ -30,7 +30,7 @@ const fontPreloads = [
   'geist-latin',
   'geist-cyrillic',
   'geist-mono-latin',
-  'phosphor-regular',
+  'phosphor-bold',
 ].map((name) => ({
   tag: 'link',
   attrs: {

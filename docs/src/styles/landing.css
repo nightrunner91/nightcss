@@ -785,14 +785,11 @@ svg {
   transform: translateY(1px);
 }
 
-.btn--arrow::after {
-  content: '→';
-  display: inline-block;
-  margin-inline-start: 10px;
+.btn--arrow .ph {
   transition: transform var(--dur) var(--ease);
 }
 
-.btn--arrow:hover::after {
+.btn--arrow:hover .ph {
   transform: translateX(4px);
 }
 
@@ -2422,14 +2419,17 @@ main>section.section--screen {
 }
 
 .size-details summary::after {
-  content: '+';
+  content: '\e3d4';
   color: var(--accent);
+  font-family: 'Phosphor';
   font-size: 16px;
+  font-weight: 700;
   letter-spacing: 0;
+  line-height: 1;
 }
 
 .size-details[open] summary::after {
-  content: '−';
+  content: '\e32a';
 }
 
 .size-details-body {
@@ -2964,14 +2964,16 @@ main>section.section--screen {
 }
 
 .native-details summary::after {
-  content: '+';
+  content: '\e3d4';
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: 'Phosphor';
   font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .native-details[open] summary::after {
-  content: '−';
+  content: '\e32a';
 }
 
 .native-details p {
