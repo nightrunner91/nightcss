@@ -1684,15 +1684,8 @@ main>section.section--screen {
 }
 
 .token-reset {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   margin-block-end: 2px;
   white-space: nowrap;
-}
-
-.token-reset .ph {
-  font-size: 14px;
 }
 
 .field {
@@ -1873,11 +1866,18 @@ main>section.section--screen {
 }
 
 .token-code {
+  --code-bg: #1e1e1e;
+  --code-surface: #252526;
+  --code-line: #3c3c3c;
+  --code-ink: #d4d4d4;
+  --code-muted: #9d9d9d;
+
   margin-block-start: 0;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--code-line);
   border-radius: var(--r-md);
-  background: var(--surface);
+  background: var(--code-bg);
+  color: var(--code-ink);
 }
 
 .token-code-head {
@@ -1886,11 +1886,12 @@ main>section.section--screen {
   justify-content: space-between;
   gap: 12px;
   padding: 9px 12px;
-  border-block-end: 0;
-  background: var(--surface-2);
+  border-block-end: 1px solid var(--code-line);
+  background: var(--code-surface);
 }
 
 .token-code-head .mono {
+  color: var(--code-muted);
   font-size: 12px;
 }
 
@@ -1900,13 +1901,23 @@ main>section.section--screen {
   gap: 12px;
 }
 
+.token-code .copy {
+  color: var(--code-muted);
+  text-decoration-color: var(--code-line);
+}
+
+.token-code .copy:hover {
+  color: var(--code-ink);
+  text-decoration-color: var(--accent);
+}
+
 .token-code pre {
   margin: 0;
   padding: 12px;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--code-ink);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.6;
