@@ -1,0 +1,9 @@
+/* Breakpoint variants for every generated utility family.
+   Load this after the base utilities:
+
+   "nightcss/utilities" first, then "nightcss/utilities/responsive".
+
+   Breakpoint rules do not raise specificity, so source order is what makes
+   `.p-md-4` win over `.p-4`. */
+
+@import "virtual:utilities-responsive";

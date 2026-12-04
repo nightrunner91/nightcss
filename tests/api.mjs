@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 // change: `node tests/api.mjs --update`.
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const css = readFileSync(path.join(root, 'dist', 'nightcss.css'), 'utf8');
+const css = readFileSync(path.join(root, 'dist', 'nightcss.full.css'), 'utf8');
 const snapshotPath = path.join(root, 'tests', 'api-snapshot.json');
 
 const classPattern = /(?<![\w-])\.([a-z][a-z0-9_-]*)/g;

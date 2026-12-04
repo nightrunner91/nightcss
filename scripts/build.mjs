@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { transform } from 'lightningcss';
-import { renderUtilities } from './utilities.mjs';
+import { hasResponsive, renderUtilities, UTILITY_MODULES } from './utilities.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const srcDir = path.join(root, 'src');
@@ -11,11 +11,15 @@ const distDir = path.join(root, 'dist');
 // Entry (relative to src) → output (relative to dist)
 const entries = [
   { file: 'index.css', out: 'nightcss.css' },
+  { file: 'full.css', out: 'nightcss.full.css' },
+  { file: 'core.css', out: 'core.css' },
   { file: 'reset.css', out: 'reset.css' },
   { file: 'tokens.css', out: 'tokens.css' },
   { file: 'base.css', out: 'base.css' },
   { file: 'layout.css', out: 'layout.css' },
   { file: 'utilities.css', out: 'utilities.css' },
+  { file: 'utilities.responsive.css', out: 'utilities.responsive.css' },
+  { file: 'utilities.full.css', out: 'utilities.full.css' },
   { file: 'themes/light.css', out: 'themes/light.css' },
   { file: 'themes/dark.css', out: 'themes/dark.css' },
 ];
@@ -32,14 +36,18 @@ const targets = {
 
 // Inline @import statements recursively. A tiny, predictable resolver beats
 // a bundler here: it preserves the @layer order statement and import order.
-// `virtual:utilities` is generated from the utility manifest at build time;
+// `virtual:*` modules are generated from the utility manifest at build time;
 // the source tree stays free of generated files.
-let generatedUtilities;
+const virtualModules = {
+  'virtual:utilities': () => renderUtilities({ mode: 'base' }),
+  'virtual:utilities-responsive': () => renderUtilities({ mode: 'responsive' }),
+};
 
 function resolveImports(filename, seen = new Set()) {
-  if (filename === 'virtual:utilities') {
-    generatedUtilities ??= renderUtilities();
-    return generatedUtilities;
+  if (filename.startsWith('virtual:')) {
+    const render = virtualModules[filename];
+    if (!render) throw new Error(`Unknown virtual module: ${filename}`);
+    return render();
   }
 
   filename = path.resolve(filename);
@@ -58,19 +66,19 @@ function resolveImports(filename, seen = new Set()) {
   return src;
 }
 
-for (const { file, out } of entries) {
-  const filename = path.join(srcDir, file);
-  const bundled = resolveImports(filename);
-
-  const { code: minBuf } = transform({
+function minify(filename, bundled) {
+  const { code } = transform({
     filename,
     code: Buffer.from(bundled),
     minify: true,
     targets,
   });
-  const minified = Buffer.from(minBuf).toString('utf8');
+  return Buffer.from(code).toString('utf8');
+}
 
+function writeBundle(out, bundled) {
   const fullOut = path.join(distDir, out);
+  const minified = minify(fullOut, bundled);
   const minOut = path.join(distDir, out.replace(/\.css$/, '.min.css'));
 
   mkdirSync(path.dirname(fullOut), { recursive: true });
@@ -80,4 +88,31 @@ for (const { file, out } of entries) {
   console.log(
     `${out}: ${Buffer.byteLength(bundled)} B -> ${out.replace(/\.css$/, '.min.css')}: ${Buffer.byteLength(minified)} B`,
   );
+}
+
+for (const { file, out } of entries) {
+  writeBundle(out, resolveImports(path.join(srcDir, file)));
+}
+
+// One base file per family, plus an optional responsive file. The hand-written
+// part comes first so the generated long-form names keep their relative order,
+// exactly as they do in the aggregate `utilities.css`.
+for (const module of UTILITY_MODULES) {
+  const parts = [];
+
+  if (module.hand) {
+    parts.push(resolveImports(path.join(srcDir, 'utilities', module.hand)));
+  }
+  if (module.generator) {
+    parts.push(renderUtilities({ names: [module.name], mode: 'base' }));
+  }
+
+  writeBundle(`utilities/${module.name}.css`, parts.filter(Boolean).join('\n\n'));
+
+  if (module.generator && hasResponsive(module.name)) {
+    writeBundle(
+      `utilities/${module.name}/responsive.css`,
+      renderUtilities({ names: [module.name], mode: 'responsive' }),
+    );
+  }
 }

@@ -1,7 +1,11 @@
 /* Utility classes, bundled.
    The enumerable families (opacity, motion, radius sides, palette, responsive
    variants, …) are generated at build time from `scripts/utilities.mjs`; the
-   rest are hand-written files below. */
+   rest are hand-written files below.
+
+   This is the base bundle: no breakpoint variants. Import
+   `nightcss/utilities/responsive` after it when you need `p-md-*` and friends,
+   or use `nightcss/utilities/full` for both. */
 
 @import "./utilities/display.css";
 @import "./utilities/flex.css";

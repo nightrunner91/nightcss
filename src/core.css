@@ -1,0 +1,27 @@
+/* NightCSS core — layer order, tokens, reset, base elements, and layout.
+   This is the foundation without utilities. Use it with the per-family
+   `nightcss/utilities/*` modules for an a-la-carte build. */
+
+@layer nightcss.reset, nightcss.tokens, nightcss.base, nightcss.layout, nightcss.utilities;
+
+@import "./reset.css";
+@import "./tokens/color.css";
+@import "./tokens/gradient.css";
+@import "./tokens/type.css";
+@import "./tokens/space.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadow.css";
+@import "./tokens/motion.css";
+@import "./tokens/z.css";
+@import "./tokens/breakpoint.css";
+@import "./base/elements.css";
+@import "./base/forms.css";
+@import "./base/media.css";
+@import "./layout/container.css";
+@import "./layout/grid.css";
+@import "./layout/stack.css";
+@import "./layout/cluster.css";
+@import "./layout/sidebar.css";
+@import "./layout/switcher.css";
+@import "./layout/cover.css";
+@import "./layout/frame.css";

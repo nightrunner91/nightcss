@@ -1,0 +1,5 @@
+/* NightCSS full — core plus every utility, including breakpoint variants.
+   This is the pre-split one-import bundle. */
+
+@import "./core.css";
+@import "./utilities.full.css";

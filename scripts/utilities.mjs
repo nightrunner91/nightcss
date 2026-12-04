@@ -12,6 +12,10 @@
 // Values come from `--nc-*` tokens wherever the value is themeable. Literal
 // scales (opacity, rotation, numeric z-index) stay literal but still accept a
 // short knob, e.g. `style="--opacity: .4"`.
+//
+// Each family is rendered independently: the build emits one base file and one
+// optional responsive file per family, plus aggregate base / responsive / full
+// bundles. Keep the family names in sync with `UTILITY_MODULES`.
 
 const BREAKPOINTS = {
   sm: 640,
@@ -204,6 +208,7 @@ function render(selector, declarations) {
 const families = [
   // --- Opacity -----------------------------------------------------------
   {
+    name: 'opacity',
     base: () => OPACITIES.map(([key, percent]) => rule(`.opacity-${key}`, `opacity: var(--opacity, ${percent / 100});`)),
     responsive: (bp) =>
       OPACITIES.map(([key, percent]) => rule(`.opacity-${bp}-${key}`, `opacity: ${percent / 100};`)),
@@ -211,6 +216,7 @@ const families = [
 
   // --- Motion ------------------------------------------------------------
   {
+    name: 'motion',
     base: () => [
       ...SPEEDS.map((key) => rule(`.speed-${key}`, `transition-duration: var(--speed, var(--nc-speed-${key}));`)),
       ...TIMINGS.map((key) => rule(`.timing-${key}`, `transition-timing-function: var(--timing, var(--nc-timing-${key}));`)),
@@ -220,6 +226,7 @@ const families = [
 
   // --- Radius ------------------------------------------------------------
   {
+    name: 'radius',
     base: () =>
       RADIUS_SIZES.flatMap((size) =>
         Object.entries(RADIUS_SIDES).map(([side, properties]) => {
@@ -244,6 +251,7 @@ const families = [
 
   // --- Shadows -----------------------------------------------------------
   {
+    name: 'shadow',
     base: () =>
       SHADE_LEVELS.map(([level]) =>
         rule(`.shadow-level-${level}`, `box-shadow: var(--shadow, var(--nc-shadow-level-${level}));`),
@@ -253,6 +261,7 @@ const families = [
 
   // --- Gradients ---------------------------------------------------------
   {
+    name: 'gradient',
     base: () =>
       GRADIENTS.map(([name, token]) =>
         rule(`.gradient-${name}`, `background-image: var(--gradient, var(--nc-gradient-${token}));`),
@@ -262,6 +271,7 @@ const families = [
 
   // --- Z-index -----------------------------------------------------------
   {
+    name: 'z',
     base: () => {
       const rules = [];
       for (let i = -1; i <= 12; i += 1) {
@@ -282,6 +292,7 @@ const families = [
 
   // --- Rotation ----------------------------------------------------------
   {
+    name: 'rotation',
     base: () =>
       ROTATIONS.map((angle) => {
         const selector =
@@ -293,6 +304,7 @@ const families = [
 
   // --- Typography --------------------------------------------------------
   {
+    name: 'typography',
     base: () => [
       ...LINE_HEIGHTS.map((key) =>
         rule(`.line-height-${key}`, `line-height: var(--line-height, var(--nc-line-height-${key}));`),
@@ -338,6 +350,7 @@ const families = [
 
   // --- Spacing sides and offsets -----------------------------------------
   {
+    name: 'spacing',
     base: () => {
       const rules = [];
       const sides = [
@@ -423,6 +436,7 @@ const families = [
 
   // --- Sizing ------------------------------------------------------------
   {
+    name: 'sizing',
     base: () => {
       const rules = [];
       const percentProperties = [
@@ -498,10 +512,17 @@ const families = [
     },
   },
 
-  // --- Display, flex, position -------------------------------------------
+  // --- Display -----------------------------------------------------------
   {
+    name: 'display',
+    base: () => DISPLAYS.map((value) => rule(`.d-${value}`, `display: ${value};`)),
+    responsive: (bp) => DISPLAYS.map((value) => rule(`.d-${bp}-${value}`, `display: ${value};`)),
+  },
+
+  // --- Flex --------------------------------------------------------------
+  {
+    name: 'flex',
     base: () => [
-      ...DISPLAYS.map((value) => rule(`.d-${value}`, `display: ${value};`)),
       ...['column', 'column-reverse'].map((value) => rule(`.flex-${value}`, `flex-direction: ${value};`)),
       ...JUSTIFIES.map((value) =>
         rule(
@@ -519,10 +540,8 @@ const families = [
         rule(`.flex-shrink-${value}`, `flex-shrink: ${value};`),
       ]),
       rule('.flex-center', 'display: flex; justify-content: center; align-items: center;'),
-      ...POSITIONS.map((value) => rule(`.position-${value}`, `position: ${value};`)),
     ],
     responsive: (bp) => [
-      ...DISPLAYS.map((value) => rule(`.d-${bp}-${value}`, `display: ${value};`)),
       ...DIRECTIONS.map((value) => rule(`.flex-${bp}-${value}`, `flex-direction: ${value};`)),
       ...JUSTIFIES.map((value) =>
         rule(
@@ -541,12 +560,19 @@ const families = [
         rule(`.flex-${bp}-shrink-${value}`, `flex-shrink: ${value};`),
       ]),
       rule(`.flex-${bp}-center`, 'display: flex; justify-content: center; align-items: center;'),
-      ...POSITIONS.map((value) => rule(`.position-${bp}-${value}`, `position: ${value};`)),
     ],
+  },
+
+  // --- Position ----------------------------------------------------------
+  {
+    name: 'position',
+    base: () => POSITIONS.map((value) => rule(`.position-${value}`, `position: ${value};`)),
+    responsive: (bp) => POSITIONS.map((value) => rule(`.position-${bp}-${value}`, `position: ${value};`)),
   },
 
   // --- Palette -----------------------------------------------------------
   {
+    name: 'color',
     base: () => {
       const rules = [];
       for (const name of PALETTE) {
@@ -573,6 +599,7 @@ const families = [
 
   // --- Legacy flex grid --------------------------------------------------
   {
+    name: 'grid',
     base: () => {
       const rules = [
         rule('.row', 'display: flex; flex-wrap: wrap; margin-inline: calc(var(--nc-space-2) * -1);'),
@@ -610,35 +637,100 @@ const families = [
   },
 ];
 
-export function renderUtilities() {
-  const base = [];
-  const media = [];
+const familyByName = new Map(families.map((family) => [family.name, family]));
 
-  for (const family of families) {
-    base.push(...family.base());
-    for (const [breakpoint, minWidth] of Object.entries(BREAKPOINTS)) {
-      media.push({
-        breakpoint,
-        minWidth,
-        rules: family.responsive(breakpoint),
-      });
-    }
+// Order of the generated families in the aggregate bundles. The hand-written
+// files keep their own order in `src/utilities.css`; this order only covers the
+// generated families and matches the pre-split output.
+export const GENERATOR_ORDER = [
+  'opacity',
+  'motion',
+  'radius',
+  'shadow',
+  'gradient',
+  'z',
+  'rotation',
+  'typography',
+  'spacing',
+  'sizing',
+  'display',
+  'flex',
+  'position',
+  'color',
+  'grid',
+];
+
+// Public family modules. `hand` is a file under `src/utilities/`, `generator`
+// marks a family rendered by `renderUtilities`. Exported for the build and the
+// module-boundary test.
+export const UTILITY_MODULES = [
+  { name: 'a11y', hand: 'a11y.css' },
+  { name: 'border', hand: 'border.css' },
+  { name: 'color', hand: 'color.css', generator: true },
+  { name: 'display', hand: 'display.css', generator: true },
+  { name: 'flex', hand: 'flex.css', generator: true },
+  { name: 'gradient', generator: true },
+  { name: 'grid', generator: true },
+  { name: 'interaction', hand: 'interaction.css' },
+  { name: 'motion', generator: true },
+  { name: 'opacity', generator: true },
+  { name: 'overflow', hand: 'overflow.css' },
+  { name: 'position', hand: 'position.css', generator: true },
+  { name: 'radius', generator: true },
+  { name: 'rotation', generator: true },
+  { name: 'shadow', hand: 'shadow.css', generator: true },
+  { name: 'sizing', hand: 'sizing.css', generator: true },
+  { name: 'spacing', hand: 'spacing.css', generator: true },
+  { name: 'typography', hand: 'typography.css', generator: true },
+  { name: 'z', generator: true },
+];
+
+export { BREAKPOINTS };
+
+function assertFamily(name) {
+  const family = familyByName.get(name);
+  if (!family) {
+    throw new Error(`Unknown utility family: ${name}`);
   }
+  return family;
+}
 
+function renderBase(names) {
+  return names.flatMap((name) => assertFamily(name).base()).join('\n');
+}
+
+function renderResponsive(names) {
   const blocks = [];
-  blocks.push('@layer nightcss.utilities {');
-  blocks.push(...base);
-  blocks.push('');
 
   for (const [breakpoint, minWidth] of Object.entries(BREAKPOINTS)) {
-    const rules = media.filter((entry) => entry.breakpoint === breakpoint).flatMap((entry) => entry.rules);
+    const rules = names.flatMap((name) => assertFamily(name).responsive(breakpoint));
     if (!rules.length) continue;
-    blocks.push(`@media (min-width: ${minWidth}px) {`);
-    blocks.push(...rules);
-    blocks.push('}');
-    blocks.push('');
+    blocks.push(`@media (min-width: ${minWidth}px) {`, ...rules, '}', '');
   }
 
-  blocks.push('}');
   return blocks.join('\n');
+}
+
+function wrapInLayer(body) {
+  return body ? `@layer nightcss.utilities {\n${body}\n}` : '';
+}
+
+/**
+ * Render the generated utilities.
+ *
+ * mode: "base" | "responsive" | "full"
+ * names: which generated families to include (defaults to all).
+ */
+export function renderUtilities({ names = GENERATOR_ORDER, mode = 'full' } = {}) {
+  const parts = [];
+
+  if (mode !== 'responsive') parts.push(renderBase(names));
+  if (mode !== 'base') parts.push(renderResponsive(names));
+
+  return wrapInLayer(parts.filter(Boolean).join('\n\n'));
+}
+
+/** True when the family emits any breakpoint rules. */
+export function hasResponsive(name) {
+  return Object.keys(BREAKPOINTS).some((breakpoint) => assertFamily(name).responsive(breakpoint).length > 0);
 }
