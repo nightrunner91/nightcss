@@ -677,10 +677,22 @@ svg {
   z-index: 90;
   display: grid;
   background: var(--bg);
+  opacity: 1;
+  transition:
+    opacity 200ms var(--ease),
+    display 200ms var(--ease);
+  transition-behavior: allow-discrete;
 }
 
 .menu-wrap[hidden] {
   display: none;
+  opacity: 0;
+}
+
+@starting-style {
+  .menu-wrap:not([hidden]) {
+    opacity: 0;
+  }
 }
 
 .menu-panel {
