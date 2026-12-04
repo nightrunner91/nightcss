@@ -6,10 +6,10 @@ interface Props {
 
 const { id, class: className } = Astro.props;
 
-// The Eclipse mark: a 15/54 crescent cut from a 54-unit disc, opening at 28°.
-// The tips are filleted at 1.8 units, and the cut is transparent rather than
-// filled with the page colour, so the mark sits on any surface without a halo.
-// The group recentres the ink bounds inside the 64-unit box.
+// The Eclipse mark: a 15/54 crescent cut from a 54-unit disc, opening at 28°,
+// tips filleted at 1.8 units, inset in a rounded-square tile. The tile takes
+// the accent (currentColor) and the crescent takes the accent's contrast ink,
+// so the chip reads on both themes without a halo.
 const MOON =
   "M 46.6 54.71 A 27 27 0 1 1 21.33 7.2 A 1.8 1.8 0 0 1 23.49 9.92 A 26 26 0 0 0 45.54 51.4 A 1.8 1.8 0 0 1 46.6 54.71 Z";
 ---
@@ -21,7 +21,11 @@ const MOON =
   aria-hidden="true"
   focusable="false"
 >
-  <g transform="translate(5.79 -1.02)">
-    <path d={MOON} fill="currentColor"></path>
+  <rect width="64" height="64" rx="14" fill="currentColor"></rect>
+  <g
+    fill="var(--accent-ink, var(--nc-accent-contrast, #fff))"
+    transform="translate(32 32) scale(0.9) translate(-32 -32) translate(5.79 -1.02)"
+  >
+    <path d={MOON}></path>
   </g>
 </svg>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">NightCSS</title>
-  <g fill="#5AB9FC" transform="translate(5.79 -1.02) scale(1)"><path d="M 46.6 54.71 A 27 27 0 1 1 21.33 7.2 A 1.8 1.8 0 0 1 23.49 9.92 A 26 26 0 0 0 45.54 51.4 A 1.8 1.8 0 0 1 46.6 54.71 Z"/></g>
+  <rect width="64" height="64" rx="14" fill="#5AB9FC"/>
+  <g fill="#0A0D14" transform="translate(32 32) scale(0.9) translate(-32 -32) translate(5.79 -1.02)"><path d="M 46.6 54.71 A 27 27 0 1 1 21.33 7.2 A 1.8 1.8 0 0 1 23.49 9.92 A 26 26 0 0 0 45.54 51.4 A 1.8 1.8 0 0 1 46.6 54.71 Z"/></g>
 </svg>
