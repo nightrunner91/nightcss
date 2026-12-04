@@ -1,0 +1,46 @@
+name: Publish Checker
+
+# Publishes `packages/nightcss-check` on its own schedule, separate from the
+# `nightcss` package release. Run it manually or push a `nightcss-check-v*` tag:
+#
+#   npm version --prefix packages/nightcss-check 0.1.0 --no-git-tag-version
+#   git tag nightcss-check-v0.1.0
+#   git push origin nightcss-check-v0.1.0
+#
+# The package is not a workspace member: it versions and ships independently of
+# the CSS package, and `nightcss-check` stays a dev-only tool.
+
+on:
+  push:
+    tags: ['nightcss-check-v*']
+  workflow_dispatch:
+
+concurrency:
+  group: publish-checker-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    if: github.repository == 'nightrunner91/nightcss'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      # The root build and suite cover the frozen CSS API the checker reads.
+      - run: npm run build
+      - run: npm test
+      - run: npm run check -- --strict
+      - name: Publish nightcss-check
+        working-directory: packages/nightcss-check
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
