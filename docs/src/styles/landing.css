@@ -95,6 +95,15 @@
   --text-aurora-3: #0891b2;
   --text-aurora-4: #b8860b;
 
+  /* One hue per layer, borrowed from the hero aurora. The cascade stack and
+     the bundle chart both read from this palette, so a module keeps the same
+     colour wherever it appears. */
+  --layer-utilities: #7c3aed;
+  --layer-layout: #15803d;
+  --layer-base: #b8860b;
+  --layer-tokens: #d21f9c;
+  --layer-reset: #1c46b8;
+
   --nc-surface: var(--bg);
   --nc-surface-raised: var(--surface);
   --nc-text: var(--ink);
@@ -153,6 +162,12 @@
   --text-aurora-2: #f472b6;
   --text-aurora-3: #22d3ee;
   --text-aurora-4: #fcd34d;
+
+  --layer-utilities: #a78bfa;
+  --layer-layout: #4ade80;
+  --layer-base: #fcd34d;
+  --layer-tokens: #f472b6;
+  --layer-reset: #5ab9fc;
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
@@ -1264,6 +1279,13 @@ main>section.section--screen {
   --plate-muted: #9aa6b8;
   --plate-accent: #7cb8ff;
 
+  /* The plate is dark in both themes, so it always uses the lit palette. */
+  --layer-utilities: #a78bfa;
+  --layer-layout: #4ade80;
+  --layer-base: #fcd34d;
+  --layer-tokens: #f472b6;
+  --layer-reset: #5ab9fc;
+
   border-block: 1px solid var(--plate-line);
   background: var(--plate-bg);
   color: var(--plate-ink);
@@ -1280,7 +1302,7 @@ main>section.section--screen {
 .cascade-layout {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 64px;
+  gap: clamp(80px, 9vw, 160px);
   align-items: center;
 }
 
@@ -1334,6 +1356,8 @@ main>section.section--screen {
    above it, mirroring the staircase. The reserved step space keeps the last
    slab inside the column. */
 .cascade-slab {
+  --slab: var(--plate-accent);
+
   display: grid;
   grid-template-columns: 48px 116px minmax(0, 1fr) auto;
   gap: 16px;
@@ -1343,31 +1367,38 @@ main>section.section--screen {
   margin-inline-end: calc(var(--level, 0) * var(--step));
   min-block-size: 62px;
   padding: 10px 20px;
-  border: 1px solid var(--plate-line);
+  border: 1px solid color-mix(in srgb, var(--slab) 26%, var(--plate-line));
   border-radius: var(--r-md);
-  background: var(--plate-raised);
-  transition: border-color 0.3s var(--ease);
+  background: color-mix(in srgb, var(--slab) 6%, var(--plate-raised));
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease);
 }
 
 .cascade-slab:hover {
-  border-color: color-mix(in srgb, var(--plate-accent) 45%, var(--plate-line));
+  border-color: color-mix(in srgb, var(--slab) 65%, var(--plate-line));
+  background: color-mix(in srgb, var(--slab) 11%, var(--plate-raised));
 }
 
+/* The unlayered layer sits outside the palette: it is the reader's own CSS,
+   not one of the shipped modules, so it stays neutral. */
 .cascade-slab--yours {
+  --slab: var(--plate-ink);
+
   grid-template-columns: 48px minmax(0, 1fr) auto;
   margin-block-end: 18px;
-  border-color: var(--plate-accent);
-  background: color-mix(in srgb, var(--plate-accent) 14%, var(--plate-raised));
+  border-color: color-mix(in srgb, var(--plate-ink) 26%, var(--plate-line));
+  background: color-mix(in srgb, var(--plate-ink) 7%, var(--plate-raised));
 }
 
 .cascade-slab-index {
-  color: var(--plate-muted);
+  color: var(--slab);
   font-size: 24px;
   letter-spacing: 0;
 }
 
 .cascade-slab--yours .cascade-slab-index {
-  color: var(--plate-accent);
+  color: var(--plate-ink);
   font-size: 22px;
   letter-spacing: 0;
 }
@@ -1381,7 +1412,7 @@ main>section.section--screen {
 }
 
 .cascade-slab--yours .cascade-slab-name {
-  color: var(--plate-accent);
+  color: var(--plate-ink);
 }
 
 .cascade-slab-meta {
@@ -1392,11 +1423,11 @@ main>section.section--screen {
 }
 
 .cascade-slab--yours .cascade-slab-meta {
-  color: var(--plate-ink);
+  color: var(--plate-muted);
 }
 
 .cascade-slab-size {
-  color: var(--plate-muted);
+  color: color-mix(in srgb, var(--slab) 62%, var(--plate-muted));
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -2184,7 +2215,7 @@ main>section.section--screen {
 .measure-bar span {
   display: block;
   inline-size: var(--w);
-  background: color-mix(in srgb, var(--accent) calc(var(--tint) * 1%), var(--line));
+  background: color-mix(in srgb, var(--layer, var(--accent)) 70%, var(--line));
   cursor: pointer;
   transition:
     inline-size 0.6s var(--ease),
@@ -2193,7 +2224,7 @@ main>section.section--screen {
 }
 
 .measure-bar span.is-active {
-  background: var(--accent);
+  background: var(--layer, var(--accent));
 }
 
 .measure-bar:has(span.is-active) span:not(.is-active) {
@@ -2226,14 +2257,14 @@ main>section.section--screen {
   block-size: 10px;
   margin-block-end: 4px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--accent) calc(var(--tint) * 1%), var(--line));
+  background: color-mix(in srgb, var(--layer, var(--accent)) 82%, var(--line));
   transition:
     background-color 0.2s var(--ease),
     transform 0.2s var(--ease);
 }
 
 .measure-legend li.is-active .measure-dot {
-  background: var(--accent);
+  background: var(--layer, var(--accent));
   transform: scale(1.15);
 }
 
@@ -2255,7 +2286,7 @@ main>section.section--screen {
 }
 
 .measure-legend li.is-active .measure-value {
-  color: var(--accent);
+  color: var(--layer, var(--accent));
   font-weight: 500;
 }
 
