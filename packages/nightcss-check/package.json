@@ -19,7 +19,7 @@
     "provenance": true
   },
   "bin": {
-    "nightcss-check": "./bin/nightcss-check.mjs"
+    "nightcss-check": "bin/nightcss-check.mjs"
   },
   "exports": {
     ".": "./src/index.mjs",
