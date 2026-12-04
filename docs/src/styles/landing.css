@@ -3041,6 +3041,27 @@ main>section.section--screen {
   background: var(--bg);
   color: var(--ink);
   box-shadow: 0 18px 48px color-mix(in srgb, var(--ink) 18%, transparent);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    display var(--dur) var(--ease),
+    overlay var(--dur) var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+.popover-menu:popover-open {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .popover-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
 }
 
 .popover-menu .mono {
@@ -3112,11 +3133,47 @@ main>section.section--screen {
   border-radius: var(--r-xl);
   background: var(--bg);
   color: var(--ink);
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 200ms var(--ease),
+    transform 200ms var(--ease),
+    display 200ms var(--ease),
+    overlay 200ms var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+.native-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .native-dialog[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
 }
 
 .native-dialog::backdrop {
   background: color-mix(in srgb, #0a0d14 62%, transparent);
   backdrop-filter: blur(2px);
+  opacity: 0;
+  transition:
+    opacity 200ms var(--ease),
+    overlay 200ms var(--ease),
+    display 200ms var(--ease);
+  transition-behavior: allow-discrete;
+}
+
+.native-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .native-dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .native-dialog h2 {
