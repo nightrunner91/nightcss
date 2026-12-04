@@ -1284,9 +1284,18 @@ main>section.section--screen {
 
 .cascade-layout {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 64px;
   align-items: center;
+}
+
+/* Mirrored composition: the stack sits on the left, the copy on the right. */
+.cascade-copy {
+  order: 2;
+}
+
+.cascade-visual {
+  order: 1;
 }
 
 .cascade-label {
@@ -1320,30 +1329,29 @@ main>section.section--screen {
   --depth: 5;
 
   display: grid;
-  gap: 6px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Each slab is the same width and sits one step further right than the one
-   above it. The reserved step space keeps the last slab inside the column. */
+/* Each slab is the same width and sits one step further left than the one
+   above it, mirroring the staircase. The reserved step space keeps the last
+   slab inside the column. */
 .cascade-slab {
   display: grid;
-  grid-template-columns: 44px 104px minmax(0, 1fr) auto;
+  grid-template-columns: 48px 116px minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
-  justify-self: start;
+  justify-self: end;
   inline-size: calc(100% - var(--step) * var(--depth));
-  margin-inline-start: calc(var(--level, 0) * var(--step));
+  margin-inline-end: calc(var(--level, 0) * var(--step));
   min-block-size: 62px;
   padding: 10px 20px;
   border: 1px solid var(--plate-line);
   border-radius: var(--r-md);
   background: var(--plate-raised);
-  transition:
-    border-color 0.3s var(--ease),
-    transform 0.3s var(--ease);
+  transition: border-color 0.3s var(--ease);
 }
 
 .cascade-slab:hover {
@@ -1351,7 +1359,7 @@ main>section.section--screen {
 }
 
 .cascade-slab--yours {
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   margin-block-end: 18px;
   border-color: var(--plate-accent);
   background: color-mix(in srgb, var(--plate-accent) 14%, var(--plate-raised));
@@ -1359,20 +1367,20 @@ main>section.section--screen {
 
 .cascade-slab-index {
   color: var(--plate-muted);
-  font-size: 18px;
+  font-size: 24px;
   letter-spacing: 0;
 }
 
 .cascade-slab--yours .cascade-slab-index {
   color: var(--plate-accent);
-  font-size: 16px;
+  font-size: 22px;
   letter-spacing: 0;
 }
 
 .cascade-slab-name {
   color: var(--plate-ink);
   font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -1418,10 +1426,6 @@ main>section.section--screen {
 .m-enter .cascade-stack.is-settled .cascade-slab {
   animation: slab-settle 0.55s var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 60ms);
-}
-
-.cascade-stack.is-settled .cascade-slab:hover {
-  transform: translateY(-2px);
 }
 
 /* ---------------------------------------------------------------- proof */
@@ -3310,6 +3314,11 @@ main>section.section--screen {
     grid-template-columns: 1fr;
     gap: 32px;
     block-size: auto;
+  }
+
+  .cascade-copy,
+  .cascade-visual {
+    order: 0;
   }
 
   .sec-head--split .lead {
