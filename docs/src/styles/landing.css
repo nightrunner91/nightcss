@@ -785,12 +785,8 @@ svg {
   transform: translateY(1px);
 }
 
-.btn--arrow .ph {
-  transition: transform var(--dur) var(--ease);
-}
-
-.btn--arrow:hover .ph {
-  transform: translateX(4px);
+.btn--arrow {
+  gap: 8px;
 }
 
 .copy {
@@ -3076,7 +3072,10 @@ main>section.section--screen {
 }
 
 .more-link {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: 8px;
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -3087,15 +3086,6 @@ main>section.section--screen {
 
 .more-link:hover {
   color: var(--accent);
-}
-
-.more-link span {
-  display: inline-block;
-  transition: transform var(--dur) var(--ease);
-}
-
-.more-link:hover span {
-  transform: translateX(4px);
 }
 
 /* ---------------------------------------------------------------- dialog + popover */
