@@ -1,16 +1,16 @@
 export type Locale = 'en' | 'ru';
 
 const docs = {
-  en: '/nightcss/getting-started/',
-  ru: '/nightcss/ru/getting-started/',
+  en: '/getting-started/',
+  ru: '/ru/getting-started/',
 };
 
 const github = 'https://github.com/nightrunner91/nightcss';
 const npm = 'https://www.npmjs.com/package/nightcss';
 
 const nativeHref = {
-  en: '/nightcss/native-patterns/',
-  ru: '/nightcss/ru/native-patterns/',
+  en: '/native-patterns/',
+  ru: '/ru/native-patterns/',
 };
 
 const sizeRows = [
@@ -166,7 +166,7 @@ const en = {
     copied: 'Copied',
     copyFailed: 'Select and copy',
     link: 'Read the design token reference',
-    href: '/nightcss/tokens/',
+    href: '/tokens/',
   },
   size: {
     title: 'The bundle, module by module.',
@@ -216,7 +216,7 @@ const en = {
     ],
     note: 'Sizes are approximate gzip for the latest major versions; NightCSS is measured for its lean default (the full bundle is 23.1 KB).',
     link: 'Read the installation guide',
-    href: '/nightcss/installation/',
+    href: '/installation/',
   },
   native: {
     title: 'The widgets were already there.',
@@ -271,20 +271,20 @@ const en = {
         title: 'Read',
         links: [
           { label: 'Getting started', href: docs.en },
-          { label: 'Installation', href: '/nightcss/installation/' },
-          { label: 'Design tokens', href: '/nightcss/tokens/' },
-          { label: 'Layout primitives', href: '/nightcss/layout/' },
+          { label: 'Installation', href: '/installation/' },
+          { label: 'Design tokens', href: '/tokens/' },
+          { label: 'Layout primitives', href: '/layout/' },
         ],
       },
       {
         title: 'Use',
         links: [
-          { label: 'Utilities', href: '/nightcss/utilities/' },
-          { label: 'Reset & base', href: '/nightcss/reset-and-base/' },
-          { label: 'Theming', href: '/nightcss/theming/' },
+          { label: 'Utilities', href: '/utilities/' },
+          { label: 'Reset & base', href: '/reset-and-base/' },
+          { label: 'Theming', href: '/theming/' },
           { label: 'Native patterns', href: nativeHref.en },
-          { label: 'Sass package', href: '/nightcss/sass/' },
-          { label: 'Migration', href: '/nightcss/migration/' },
+          { label: 'Sass package', href: '/sass/' },
+          { label: 'Migration', href: '/migration/' },
         ],
       },
       {
@@ -302,7 +302,7 @@ const en = {
           { label: 'NightVue', href: 'https://github.com/nightrunner91/nightvue' },
           { label: 'NightPack', href: 'https://github.com/nightrunner91/nightpack' },
           { label: 'Changelog', href: 'https://github.com/nightrunner91/nightcss/blob/main/CHANGELOG.md' },
-          { label: 'Русский', href: '/nightcss/ru/' },
+          { label: 'Русский', href: '/ru/' },
         ],
       },
     ],
@@ -441,7 +441,7 @@ const ru = {
     copied: 'Скопировано',
     copyFailed: 'Скопируйте вручную',
     link: 'Открыть документацию по токенам',
-    href: '/nightcss/ru/tokens/',
+    href: '/ru/tokens/',
   },
   size: {
     title: 'Бандл по модулям.',
@@ -491,7 +491,7 @@ const ru = {
     ],
     note: 'Размеры — примерный gzip последних мажорных версий; NightCSS измерен для лёгкого дефолта (полный бандл — 23,1 КБ).',
     link: 'Открыть руководство по установке',
-    href: '/nightcss/ru/installation/',
+    href: '/ru/installation/',
   },
   native: {
     title: 'Виджеты уже были в браузере.',
@@ -546,20 +546,20 @@ const ru = {
         title: 'Читать',
         links: [
           { label: 'С чего начать', href: docs.ru },
-          { label: 'Установка', href: '/nightcss/ru/installation/' },
-          { label: 'Дизайн-токены', href: '/nightcss/ru/tokens/' },
-          { label: 'Layout-примитивы', href: '/nightcss/ru/layout/' },
+          { label: 'Установка', href: '/ru/installation/' },
+          { label: 'Дизайн-токены', href: '/ru/tokens/' },
+          { label: 'Layout-примитивы', href: '/ru/layout/' },
         ],
       },
       {
         title: 'Использовать',
         links: [
-          { label: 'Утилиты', href: '/nightcss/ru/utilities/' },
-          { label: 'Сброс и база', href: '/nightcss/ru/reset-and-base/' },
-          { label: 'Темы', href: '/nightcss/ru/theming/' },
+          { label: 'Утилиты', href: '/ru/utilities/' },
+          { label: 'Сброс и база', href: '/ru/reset-and-base/' },
+          { label: 'Темы', href: '/ru/theming/' },
           { label: 'Нативные паттерны', href: nativeHref.ru },
-          { label: 'Sass-пакет', href: '/nightcss/ru/sass/' },
-          { label: 'Миграция', href: '/nightcss/ru/migration/' },
+          { label: 'Sass-пакет', href: '/ru/sass/' },
+          { label: 'Миграция', href: '/ru/migration/' },
         ],
       },
       {
@@ -577,7 +577,7 @@ const ru = {
           { label: 'NightVue', href: 'https://github.com/nightrunner91/nightvue' },
           { label: 'NightPack', href: 'https://github.com/nightrunner91/nightpack' },
           { label: 'Changelog', href: 'https://github.com/nightrunner91/nightcss/blob/main/CHANGELOG.md' },
-          { label: 'English', href: '/nightcss/' },
+          { label: 'English', href: '/' },
         ],
       },
     ],

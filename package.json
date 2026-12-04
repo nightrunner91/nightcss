@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/nightrunner91/nightcss.git"
   },
-  "homepage": "https://nightrunner91.github.io/nightcss/",
+  "homepage": "https://nightcss.vercel.app/",
   "bugs": {
     "url": "https://github.com/nightrunner91/nightcss/issues"
   },

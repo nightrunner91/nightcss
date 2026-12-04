@@ -51,8 +51,8 @@ const languageLinks = [
 ];
 const canonical =
   locale === "ru"
-    ? "https://nightrunner91.github.io/nightcss/ru/"
-    : "https://nightrunner91.github.io/nightcss/";
+    ? "https://nightcss.vercel.app/ru/"
+    : "https://nightcss.vercel.app/";
 
 const otherLanguage = locale === "en" ? languageLinks[1] : languageLinks[0];
 
@@ -128,12 +128,12 @@ const treeHtml = highlightTree(c.size.tree.join('\n'));
     <link
       rel="alternate"
       hreflang="en"
-      href="https://nightrunner91.github.io/nightcss/"
+      href="https://nightcss.vercel.app/"
     />
     <link
       rel="alternate"
       hreflang="ru"
-      href="https://nightrunner91.github.io/nightcss/ru/"
+      href="https://nightcss.vercel.app/ru/"
     />
     <link rel="icon" type="image/svg+xml" href={`${base}brand/favicon.svg?v=3`} />
     <link

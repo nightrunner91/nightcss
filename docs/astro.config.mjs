@@ -6,7 +6,9 @@ import starlight from '@astrojs/starlight';
 //
 // Docs are bilingual (EN root + RU under /ru/); the landing page is a custom
 // Astro page at the site root (see src/pages/), not a Starlight template.
-const base = '/nightcss/';
+//
+// The site is hosted on Vercel at the domain root, so no subpath base is set.
+const base = '/';
 
 // Old combined pages, kept as redirects so inbound links keep working after the
 // split into one page per utility.
@@ -21,8 +23,8 @@ const utilitiesRedirects = {
 
 const redirects = Object.fromEntries(
   Object.entries(utilitiesRedirects).flatMap(([from, to]) => [
-    [from, `${base}${to.slice(1)}`],
-    [`/ru${from}`, `${base}ru/${to.slice(1)}`],
+    [from, to],
+    [`/ru${from}`, `/ru/${to.slice(1)}`],
   ]),
 );
 
@@ -43,7 +45,7 @@ const fontPreloads = [
 }));
 
 export default defineConfig({
-  site: 'https://nightrunner91.github.io',
+  site: 'https://nightcss.vercel.app',
   base,
   redirects,
   devToolbar: { enabled: false },

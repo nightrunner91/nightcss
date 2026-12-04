@@ -15,7 +15,7 @@ import AxeBuilder from '@axe-core/playwright';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'docs', 'dist');
 const shotsDir = path.join(root, 'test-results', 'screenshots');
-const BASE = '/nightcss';
+const BASE = '';
 
 if (!existsSync(distDir)) {
   console.error('docs/dist not found — run `npm run docs:build` first.');

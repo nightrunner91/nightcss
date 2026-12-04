@@ -20,8 +20,8 @@
 </p>
 
 <p align="center">
-  <a href="https://nightrunner91.github.io/nightcss/"><strong>Documentation</strong></a> ·
-  <a href="https://nightrunner91.github.io/nightcss/ru/">Документация на русском</a>
+  <a href="https://nightcss.vercel.app/"><strong>Documentation</strong></a> ·
+  <a href="https://nightcss.vercel.app/ru/">Документация на русском</a>
 </p>
 
 ## Table of Contents
@@ -336,7 +336,7 @@ NightCSS is a reimagining of the author's earlier projects for modern CSS. It ke
 | [NightVue](https://github.com/nightrunner91/nightvue) | Archived (Vue 2 EOL) | [nightrunner91.github.io/nightvue](https://nightrunner91.github.io/nightvue/) |
 | [NightPack](https://github.com/nightrunner91/nightpack) | Archived (Webpack 4) | No public demo |
 
-The migration guide in the [documentation](https://nightrunner91.github.io/nightcss/migration/) maps the old classes, breakpoints, and Sass helpers to NightCSS.
+The migration guide in the [documentation](https://nightcss.vercel.app/migration/) maps the old classes, breakpoints, and Sass helpers to NightCSS.
 
 ## Development
 
