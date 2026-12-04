@@ -24,6 +24,17 @@ const { toLight, toDark, language, link } = Astro.props;
 ---
 
 <div class="pref-toggles">
+  <a
+    class="pref-toggle lang-toggle"
+    href={link.href}
+    hreflang={link.lang}
+    lang={link.lang}
+    aria-label={`${link.short} — ${link.label}`}
+    title={`${language}: ${link.label}`}
+  >
+    <Flag lang={link.lang} />
+    <span class="lang-toggle-label">{link.short}</span>
+  </a>
   <button
     class="pref-toggle theme-toggle"
     type="button"
@@ -37,17 +48,6 @@ const { toLight, toDark, language, link } = Astro.props;
     <span class="ph ph-sun theme-icon-sun" aria-hidden="true"></span>
     <span class="ph ph-moon theme-icon-moon" aria-hidden="true"></span>
   </button>
-  <a
-    class="pref-toggle lang-toggle"
-    href={link.href}
-    hreflang={link.lang}
-    lang={link.lang}
-    aria-label={`${link.short} — ${link.label}`}
-    title={`${language}: ${link.label}`}
-  >
-    <Flag lang={link.lang} />
-    <span class="lang-toggle-label">{link.short}</span>
-  </a>
 </div>
 
 <script>

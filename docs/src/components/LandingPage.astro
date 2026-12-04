@@ -156,7 +156,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
     />
     <link
       rel="preload"
-      href={`${base}fonts/phosphor-bold.woff2`}
+      href={`${base}fonts/phosphor-regular.woff2`}
       as="font"
       type="font/woff2"
       crossorigin
@@ -192,6 +192,12 @@ const initialCode = tokenCode(225, 4, 16, 55);
           <a class="nav-link nav-docs" href={c.hero.primary.href}
             >{c.nav.docs}</a
           >
+          <HeaderPreferences
+            toLight={c.nav.themeToLight}
+            toDark={c.nav.themeToDark}
+            language={c.nav.language}
+            link={otherLanguage}
+          />
           <a
             class="nav-github"
             href="https://github.com/nightrunner91/nightcss"
@@ -200,12 +206,6 @@ const initialCode = tokenCode(225, 4, 16, 55);
           >
             <span class="ph ph-github-logo" aria-hidden="true"></span>
           </a>
-          <HeaderPreferences
-            toLight={c.nav.themeToLight}
-            toDark={c.nav.themeToDark}
-            language={c.nav.language}
-            link={otherLanguage}
-          />
           <a class="btn btn-primary nav-cta" href={c.hero.primary.href}
             >{c.nav.getStarted}</a
           >
@@ -783,6 +783,10 @@ const initialCode = tokenCode(225, 4, 16, 55);
             </table>
           </div>
           <p class="fine compare-note">{c.compare.note}</p>
+          <a class="more-link compare-more" href={c.compare.href}>
+            {c.compare.link}
+            <span class="ph ph-arrow-right" aria-hidden="true"></span>
+          </a>
         </div>
       </section>
     </main>
@@ -874,18 +878,23 @@ const initialCode = tokenCode(225, 4, 16, 55);
                 aria-label={locale === "ru" ? "Мобильная навигация" : "Mobile"}
               >
                 <a href={c.hero.primary.href}>{c.nav.docs}</a>
-                <a href="https://github.com/nightrunner91/nightcss"
-                  >{c.nav.github}</a
-                >
               </nav>
               <div class="menu-preferences">
                 <div class="pref-cluster">
+                  <LanguageSwitch label={c.nav.language} links={languageLinks} />
                   <ThemeSwitch
                     label={c.nav.theme}
                     light={c.nav.themeLight}
                     dark={c.nav.themeDark}
                   />
-                  <LanguageSwitch label={c.nav.language} links={languageLinks} />
+                  <a
+                    class="pref-toggle menu-github"
+                    href="https://github.com/nightrunner91/nightcss"
+                    aria-label="GitHub"
+                    title="GitHub"
+                  >
+                    <span class="ph ph-github-logo" aria-hidden="true"></span>
+                  </a>
                 </div>
               </div>
               <a class="btn btn-primary menu-cta" href={c.hero.primary.href}
