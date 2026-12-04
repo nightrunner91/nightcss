@@ -165,6 +165,8 @@ const en = {
     copy: 'Copy tokens',
     copied: 'Copied',
     copyFailed: 'Select and copy',
+    link: 'Read the design token reference',
+    href: '/nightcss/tokens/',
   },
   size: {
     title: 'The bundle, module by module.',
@@ -438,6 +440,8 @@ const ru = {
     copy: 'Копировать токены',
     copied: 'Скопировано',
     copyFailed: 'Скопируйте вручную',
+    link: 'Открыть документацию по токенам',
+    href: '/nightcss/ru/tokens/',
   },
   size: {
     title: 'Бандл по модулям.',

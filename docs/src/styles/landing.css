@@ -1714,6 +1714,11 @@ main>section.section--screen {
   min-inline-size: 0;
 }
 
+.tokens-more {
+  align-self: flex-start;
+  margin-block-start: 12px;
+}
+
 .token-console {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
