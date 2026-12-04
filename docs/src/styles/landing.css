@@ -104,6 +104,16 @@
   --layer-tokens: #d21f9c;
   --layer-reset: #1c46b8;
 
+  /* Syntax colours for the sample code. Close to a stock editor light theme,
+     but tuned to clear 4.5:1 on the code surface and the tree panel. */
+  --tok-selector: #7a3ea0;
+  --tok-prop: #0451a5;
+  --tok-func: #8a5a00;
+  --tok-num: #0b6b3a;
+  --tok-var: #a31515;
+  --tok-comment: #61676f;
+  --tok-punct: #4a4a46;
+
   --nc-surface: var(--bg);
   --nc-surface-raised: var(--surface);
   --nc-text: var(--ink);
@@ -168,6 +178,15 @@
   --layer-base: #fcd34d;
   --layer-tokens: #f472b6;
   --layer-reset: #5ab9fc;
+
+  /* The same highlighter, lit for the night surface. */
+  --tok-selector: #c678dd;
+  --tok-prop: #61afef;
+  --tok-func: #e5c07b;
+  --tok-num: #d19a66;
+  --tok-var: #e06c75;
+  --tok-comment: #7f8b9e;
+  --tok-punct: #8b98a9;
 }
 
 @media (min-width: 1024px) and (max-width: 1199px) {
@@ -1968,6 +1987,52 @@ main>section.section--screen {
   padding: 0;
   background: none;
   font-size: 1em;
+}
+
+/* Syntax colour for the two sample panels. The palette lives in --tok-* above;
+   everything the highlighter does not name keeps the panel's ink. */
+:is(.token-code, .tree) .tok-selector {
+  color: var(--tok-selector);
+}
+
+:is(.token-code, .tree) .tok-prop {
+  color: var(--tok-prop);
+}
+
+:is(.token-code, .tree) .tok-var {
+  color: var(--tok-var);
+}
+
+:is(.token-code, .tree) .tok-func {
+  color: var(--tok-func);
+}
+
+:is(.token-code, .tree) .tok-num {
+  color: var(--tok-num);
+}
+
+:is(.token-code, .tree) .tok-comment {
+  color: var(--tok-comment);
+}
+
+:is(.token-code, .tree) .tok-punct {
+  color: var(--tok-punct);
+}
+
+:is(.token-code, .tree) .tok-dir {
+  color: var(--tok-prop);
+}
+
+:is(.token-code, .tree) .tok-file {
+  color: var(--ink);
+}
+
+:is(.token-code, .tree) .tok-ext {
+  color: var(--tok-func);
+}
+
+:is(.token-code, .tree) .tok-guide {
+  color: color-mix(in srgb, var(--muted) 55%, var(--bg));
 }
 
 .token-board {

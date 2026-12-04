@@ -6,6 +6,7 @@ import NativeCardFx from "./NativeCardFx.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 import LanguageSwitch from "./LanguageSwitch.astro";
 import HeaderPreferences from "./HeaderPreferences.astro";
+import { highlightCss, highlightTree } from "../scripts/highlight";
 import { landing, type Locale } from "../data/landing";
 
 interface Props {
@@ -82,6 +83,8 @@ const tokenCode = (
 };
 
 const initialCode = tokenCode(225, 4, 16, 55);
+const initialCodeHtml = highlightCss(initialCode);
+const treeHtml = highlightTree(c.size.tree.join('\n'));
 
 /* The closing wave is RGBJOY's "Pure SVG wave" (codepen.io/rgbjoy/pen/KGjKMr):
    a striped tile clipped by a sine path that drifts sideways. The stripes run
@@ -513,7 +516,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
                     >
                   </div>
                 </div>
-                <pre><code data-token-css>{initialCode}</code></pre>
+                <pre><code data-token-css set:html={initialCodeHtml} /></pre>
               </div>
               <a class="more-link tokens-more" href={c.tokens.href}>
                 {c.tokens.link}
@@ -630,7 +633,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
               </div>
               <div class="tree-block">
                 <span class="mono">{c.size.treeLabel}</span>
-                <pre class="tree"><code>{c.size.tree.join('\n')}</code></pre>
+                <pre class="tree"><code set:html={treeHtml} /></pre>
               </div>
             </div>
           </details>
@@ -993,6 +996,8 @@ const initialCode = tokenCode(225, 4, 16, 55);
     >
 
     <script>
+      import { highlightCss } from "../scripts/highlight";
+
       const copyStatus = document.querySelector("[data-copy-status]");
 
       /* The landing bar rests on the page while the page is at the top and
@@ -1290,7 +1295,7 @@ const initialCode = tokenCode(225, 4, 16, 55);
           `light-dark(oklch(${Math.round(86 - tokens.contrast * 0.08)}% 0 0), oklch(${Math.round(22 + tokens.contrast * 0.16)}% 0 0))`,
         );
         const code = tokenOutput();
-        if (tokenCode) tokenCode.textContent = code;
+        if (tokenCode) tokenCode.innerHTML = highlightCss(code);
         if (tokenCopy instanceof HTMLButtonElement)
           tokenCopy.dataset.copy = code;
       };
