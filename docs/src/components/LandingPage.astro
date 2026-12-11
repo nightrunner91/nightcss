@@ -1,5 +1,6 @@
 ---
 import bundleCss from "../../../dist/nightcss.min.css?raw";
+import "lenis/dist/lenis.css";
 import "../styles/landing.css";
 import MoonMark from "./MoonMark.astro";
 import NativeCardFx from "./NativeCardFx.astro";
@@ -1117,6 +1118,9 @@ const treeHtml = highlightTree(c.size.tree.join("\n"));
 
     <script>
       import { highlightCss } from "../scripts/highlight";
+      import { initSmoothScroll } from "../scripts/smooth-scroll";
+
+      const lenis = initSmoothScroll();
 
       const copyStatus = document.querySelector("[data-copy-status]");
 
@@ -1489,12 +1493,17 @@ const treeHtml = highlightTree(c.size.tree.join("\n"));
           menu.hidden = false;
           menuToggle.setAttribute("aria-expanded", "true");
           document.body.classList.add("menu-open");
+          /* The overlay covers the viewport: smooth scrolling underneath it
+             would keep moving the page the user just left. body.menu-open
+             already blocks the page scroll, this stops the wheel handler. */
+          lenis.lock();
           menuClose?.focus();
         };
         const closeMenu = () => {
           menu.hidden = true;
           menuToggle.setAttribute("aria-expanded", "false");
           document.body.classList.remove("menu-open");
+          lenis.unlock();
           menuToggle.focus();
         };
         menuToggle.addEventListener("click", () => {
