@@ -1,5 +1,43 @@
 # Changelog
 
+## 2.0.0
+
+### Major Changes
+
+- e2583e8: Make the default bundle lean and split utilities by role and family.
+
+  `nightcss` and `nightcss/utilities` now ship core plus base utilities; breakpoint
+  variants move to `nightcss/utilities/responsive`. The pre-2.0 one-import bundle is
+  still available as `nightcss/full`, and every utility family has its own entry
+  point (`nightcss/utilities/spacing`, `nightcss/utilities/spacing/responsive`,
+  `nightcss/utilities/color`, …). `nightcss/core` is the foundation without any
+  utilities.
+
+### Minor Changes
+
+- 097dd6c: Add the agent-native layer: an installable skill, the contract, an `AGENTS.md`
+  snippet, `llms.txt`, and a separate `nightcss-check` package.
+
+  The CSS API is unchanged. Agents get a small vocabulary — tokens, layout
+  primitives, utilities — and an enforceable contract: semantic HTML, `--nc-*`
+  tokens, no `!important` or utility soup, and a declaration order that goes from
+  general to specific. `nightcss-check` reads CSS and built HTML, fails on hard
+  errors, and reports taste problems as warnings.
+
+  The base and reset declarations were reordered to follow that contract. No
+  selector, token, or computed value changed.
+
+- 4893867: Expand the utility layer into a complete toolkit: `opacity-*`, `speed-*` /
+  `timing-*`, `radius-*` (including sides), `shadow-level-*`, `gradient-*`,
+  `z-minus/plus-*`, `rotate-*`, the extended typography helpers, side spacing and
+  offsets, percentage / viewport sizing, `d-*` / `justify-content-*` / `align-*` /
+  `position-*`, the named palette with `bg-*` / `clr-*` / `fill-*` and light/dark
+  shades, the row/col grid, and breakpoint suffixes for the families that need them.
+  Values are backed by `--nc-*` tokens and documented across the bilingual Utilities
+  section. The new Sass maps and functions (`nc-palette`,
+  `nc-gradient`, `nc-opacity`, `nc-speed`, `nc-timing`, `nc-motion`,
+  `nc-shade-level`, `nc-line-height`) mirror the CSS API.
+
 All notable changes to NightCSS are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
