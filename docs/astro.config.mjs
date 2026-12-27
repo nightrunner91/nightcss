@@ -60,7 +60,7 @@ export default defineConfig({
     starlight({
       title: 'NightCSS',
       description: 'The CSS foundation for agent-built pages: tokens, reset, layout primitives, utilities, and a checkable contract.',
-      favicon: '/brand/favicon.svg?v=3',
+      favicon: '/brand/favicon.svg?v=7',
       head: fontPreloads,
       defaultLocale: 'root',
       locales: {
