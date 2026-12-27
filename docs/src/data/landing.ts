@@ -322,7 +322,7 @@ const en = {
     lede: 'Link the file, override a token, and let your agent write the rest.',
     primary: { label: 'Get Started', href: docs.en },
     secondary: { label: 'Source on GitHub', href: github },
-    word: 'nightcss',
+    word: 'NightCSS',
   },
   footer: {
     columns: [
@@ -610,7 +610,7 @@ const ru = {
     lede: 'Подключите файл, переопределите токен и дайте агенту написать остальное.',
     primary: { label: 'Начать', href: docs.ru },
     secondary: { label: 'Исходники на GitHub', href: github },
-    word: 'nightcss',
+    word: 'NightCSS',
   },
   footer: {
     columns: [
